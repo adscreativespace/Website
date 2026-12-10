@@ -210,6 +210,25 @@ input:focus-visible,button:focus-visible,.chk input:focus-visible{outline:2px so
   </div>
   <div class="bar sec"><button class="btn" id="sClear" disabled>Clear pages</button></div>
 </section>
+<div class="ed" id="cropEd" hidden>
+  <header><b>Crop</b><div class="ratios" id="ratios" role="group" aria-label="Crop shape"></div></header>
+  <div class="area" id="cArea"><canvas id="cCv"></canvas><div class="cbox" id="cBox"><i data-h="tl"></i><i data-h="tr"></i><i data-h="br"></i><i data-h="bl"></i></div></div>
+  <footer><button class="btn" id="cReset">Reset</button><span style="margin-left:auto"></span><button class="btn" id="cCancel">Cancel</button><button class="btn pri" id="cDone">Done</button></footer>
+</div>
+<style>
+.ratios{display:flex;gap:6px;overflow-x:auto;flex:1 1 100%;order:3;padding-bottom:2px}
+.ratios button{flex:none;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid #333;background:#1c1c1c;color:#ddd;font-weight:600;font-size:14px;cursor:pointer}
+.ratios button[aria-pressed=true]{background:var(--gold);color:#1a1a1a;border-color:var(--gold)}
+.cbox{position:absolute;border:2px solid var(--gold);box-shadow:0 0 0 9999px rgba(0,0,0,.55);cursor:move;touch-action:none;
+  background-image:linear-gradient(rgba(255,255,255,.25) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.25) 1px,transparent 1px);background-size:33.33% 33.33%;background-position:-1px -1px}
+.cbox i{position:absolute;width:30px;height:30px;border:3px solid var(--gold);background:rgba(197,157,95,.3);border-radius:50%;touch-action:none}
+.cbox i[data-h=tl]{left:-16px;top:-16px;cursor:nwse-resize}.cbox i[data-h=tr]{right:-16px;top:-16px;cursor:nesw-resize}
+.cbox i[data-h=br]{right:-16px;bottom:-16px;cursor:nwse-resize}.cbox i[data-h=bl]{left:-16px;bottom:-16px;cursor:nesw-resize}
+#cArea{overflow:hidden}
+.card .row{display:grid;grid-template-columns:1fr 1fr auto}
+.card .crop-tag{position:absolute;margin:6px;font-size:11px;font-weight:700;background:var(--gold);color:#1a1a1a;border-radius:4px;padding:1px 6px}
+.card{position:relative}
+</style>
 <div class="ed" id="ed" hidden>
   <header><b>Adjust corners</b><span id="edMsg" class="edmsg" hidden>Couldn’t find the page edges clearly — drag the 4 circles to the page corners.</span><button class="btn" id="eAuto">Auto-detect</button><button class="btn" id="eFull">Whole photo</button></header>
   <div class="area" id="eArea"><canvas id="eCv"></canvas></div>
@@ -271,7 +290,7 @@ p.status{margin:0;text-align:right}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script>
 {
-const APP_VERSION = '1.9.1', UPDATES = [["1.9.1", "10 Dec 2026", ["Fixed: the Watermark size slider had no effect, and the Project details, Artistic impression and Show view name checkboxes weren't applied, since v1.6.0."]], ["1.9.0", "10 Dec 2026", ["One Download button with choices: Download as Image, PDF or ZIP; then Image type (JPG, JPEG, PNG, WebP, TIFF) or PDF page (same as image, A4, A3); Quality: High or Compressed; and Size."]], ["1.8.0", "10 Dec 2026", ["Download Image button (one image, or each image when there are several); ZIP moved under your images as All as ZIP.", "Image format: JPG, JPEG, PNG, WebP or TIFF (300 dpi, uncompressed, for print). PDF pages stay JPEG."]], ["1.7.0", "10 Dec 2026", ["Separate slider for the bottom band's darkness (0–100%, default 63%).", "Update log: tap the version number at the bottom to see what changed."]], ["1.6.0", "10 Dec 2026", ["Watermark strength slider (5–200%, default 33%) and watermark size slider (15–90% of the width, default 42%).", "Output size: Original, 4K, 2560, Full HD, WhatsApp (1600) or Instagram (1080). Applies to single images, ZIP and PDF."]], ["1.5.0", "10 Dec 2026", ["Scan to PDF: OpenCV page finder, which finds the page on busy or bright backgrounds, white-on-white and in uneven light."]], ["1.4.0", "10 Dec 2026", ["Scan to PDF: better page finding, and the corner screen opens by itself when the edges aren't clear."]], ["1.3.0", "10 Dec 2026", ["Phone layout: bottom tab bar, main buttons fixed at the bottom, preview first."]], ["1.2.0", "10 Dec 2026", ["Scan to PDF tab: camera or gallery, auto crop and straighten, Clean / Original / Greyscale / B&W, \"Scanned with ADS\" mark.", "Installable on Android and iPhone; works offline."]], ["1.1.0", "10 Dec 2026", ["Download PDF of framed renders at full resolution (image size, A4 or A3).", "Merge PDFs tab: PDFs and images, reorder, turn pages, all landscape or portrait."]], ["1.0.0", "10 Dec 2026", ["ADS brand frame on renders and site photos: glass watermark, project details and \"Artistic impression\" note as checkboxes; view names from file names; ZIP download; settings remembered."]]];
+const APP_VERSION = '1.10.0', UPDATES = [["1.10.0", "10 Dec 2026", ["Crop: tap Crop under any image. Drag the box or its corners; shapes Free, Original, 16:9, 4:3, 3:2, 1:1, 4:5 (Instagram portrait), 9:16 (Story). The frame is added after cropping, at full resolution."]], ["1.9.1", "10 Dec 2026", ["Fixed: the Watermark size slider had no effect, and the Project details, Artistic impression and Show view name checkboxes weren't applied, since v1.6.0."]], ["1.9.0", "10 Dec 2026", ["One Download button with choices: Download as Image, PDF or ZIP; then Image type (JPG, JPEG, PNG, WebP, TIFF) or PDF page (same as image, A4, A3); Quality: High or Compressed; and Size."]], ["1.8.0", "10 Dec 2026", ["Download Image button (one image, or each image when there are several); ZIP moved under your images as All as ZIP.", "Image format: JPG, JPEG, PNG, WebP or TIFF (300 dpi, uncompressed, for print). PDF pages stay JPEG."]], ["1.7.0", "10 Dec 2026", ["Separate slider for the bottom band's darkness (0–100%, default 63%).", "Update log: tap the version number at the bottom to see what changed."]], ["1.6.0", "10 Dec 2026", ["Watermark strength slider (5–200%, default 33%) and watermark size slider (15–90% of the width, default 42%).", "Output size: Original, 4K, 2560, Full HD, WhatsApp (1600) or Instagram (1080). Applies to single images, ZIP and PDF."]], ["1.5.0", "10 Dec 2026", ["Scan to PDF: OpenCV page finder, which finds the page on busy or bright backgrounds, white-on-white and in uneven light."]], ["1.4.0", "10 Dec 2026", ["Scan to PDF: better page finding, and the corner screen opens by itself when the edges aren't clear."]], ["1.3.0", "10 Dec 2026", ["Phone layout: bottom tab bar, main buttons fixed at the bottom, preview first."]], ["1.2.0", "10 Dec 2026", ["Scan to PDF tab: camera or gallery, auto crop and straighten, Clean / Original / Greyscale / B&W, \"Scanned with ADS\" mark.", "Installable on Android and iPhone; works offline."]], ["1.1.0", "10 Dec 2026", ["Download PDF of framed renders at full resolution (image size, A4 or A3).", "Merge PDFs tab: PDFs and images, reorder, turn pages, all landscape or portrait."]], ["1.0.0", "10 Dec 2026", ["ADS brand frame on renders and site photos: glass watermark, project details and \"Artistic impression\" note as checkboxes; view names from file names; ZIP download; settings remembered."]]];
 const $ = id => document.getElementById(id);
 const GOLD = '#C59D5F', F = 'Montserrat, sans-serif';
 const imgs = []; let sel = -1, dl = null;
@@ -361,10 +380,10 @@ function sampleScene(c, W, H) { // placeholder render: wall, floor, window light
 function viewOf(i) { return i >= 0 ? imgs[i].view : 'Living Room'; }
 function drawPreview() {
   const o = opts(); let W, H;
-  if (sel >= 0) { const im = imgs[sel].img; const k = Math.min(1, 1600 / im.naturalWidth); W = Math.round(im.naturalWidth * k); H = Math.round(im.naturalHeight * k); }
+  if (sel >= 0) { const r = cropOf(imgs[sel]), k = Math.min(1, 1600 / r.w); W = Math.round(r.w * k); H = Math.round(r.h * k); }
   else { W = 1600; H = 900; }
   if (pv.width !== W || pv.height !== H) { pv.width = W; pv.height = H; }
-  if (sel >= 0) pctx.drawImage(imgs[sel].img, 0, 0, W, H); else sampleScene(pctx, W, H);
+  if (sel >= 0) { const r = cropOf(imgs[sel]); pctx.drawImage(imgs[sel].img, r.x, r.y, r.w, r.h, 0, 0, W, H); } else sampleScene(pctx, W, H);
   const demo = sel < 0 && !o.name ? { ...o, name: 'Rudrani Regency', client: o.client || 'Sample client', loc: o.loc || 'Gangarampur' } : o;
   stamp(pctx, W, H, demo, viewOf(sel));
 }
@@ -394,7 +413,10 @@ function refresh() {
     const row = document.createElement('div'); row.className = 'row';
     const b1 = document.createElement('button'); b1.textContent = 'Save'; b1.setAttribute('aria-label', 'Save ' + it.name); b1.onclick = () => saveOne(i);
     const b2 = document.createElement('button'); b2.textContent = '✕'; b2.setAttribute('aria-label', 'Remove ' + it.name); b2.onclick = () => { URL.revokeObjectURL(it.url); imgs.splice(i, 1); sel = Math.min(sel, imgs.length - 1); refresh(); };
-    row.append(b1, b2); inn.append(v, row); c.append(im, inn); strip.append(c);
+    const b3 = document.createElement('button'); b3.textContent = 'Crop'; b3.setAttribute('aria-label', 'Crop ' + it.name); b3.onclick = () => openCrop(i);
+    row.append(b1, b3, b2); inn.append(v, row);
+    if (it.crop) { const tg = document.createElement('span'); tg.className = 'crop-tag'; tg.textContent = 'Cropped'; c.append(tg); }
+    c.append(im, inn); strip.append(c);
   });
   drawPreview();
 }
@@ -404,9 +426,9 @@ function markSel() { [...$('strip').children].forEach((c, i) => c.classList.togg
 const slug = s => s.replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '_');
 function outName(it, i) { const o = opts(); const parts = [o.name, it.view].filter(Boolean).map(slug).filter(Boolean);
   return (parts.length ? parts.join('_') : slug(it.name.replace(/\.[^.]+$/, ''))) + (o.glass ? '_ADS_WM' : '_ADS') + '.' + $('outFmt').value; }
-function frameCanvas(it, pdf) { const cap = +$('outSize').value || (pdf && $('dlQ').value === 'small' ? 2000 : 0), k = cap ? Math.min(1, cap / Math.max(it.img.naturalWidth, it.img.naturalHeight)) : 1;
-  const W = Math.round(it.img.naturalWidth * k), H = Math.round(it.img.naturalHeight * k), c = document.createElement('canvas'); c.width = W; c.height = H;
-  const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(it.img, 0, 0, W, H); stamp(x, W, H, opts(), it.view);
+function frameCanvas(it, pdf) { const r = cropOf(it), cap = +$('outSize').value || (pdf && $('dlQ').value === 'small' ? 2000 : 0), k = cap ? Math.min(1, cap / Math.max(r.w, r.h)) : 1;
+  const W = Math.round(r.w * k), H = Math.round(r.h * k), c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(it.img, r.x, r.y, r.w, r.h, 0, 0, W, H); stamp(x, W, H, opts(), it.view);
   return c; }
 const Q = () => $('dlQ').value === 'small' ? 0.72 : 0.95;
 const jpegOf = c => new Promise(r => c.toBlob(b => r(b), 'image/jpeg', Q()));
@@ -848,6 +870,43 @@ function dlUi() { const t = $('dlType').value, f = $('outFmt').value;
   $('qBox').hidden = t !== 'pdf' && !/^(jpg|jpeg|webp)$/.test(f);
   $('dlWhat').textContent = t === 'pdf' ? 'PDF' : t === 'zip' ? 'ZIP' : 'image' + (imgs.length > 1 ? 's' : ''); }
 $('dlGo').onclick = () => { const t = $('dlType').value; return t === 'pdf' ? savePdf() : t === 'zip' ? saveZip() : saveImages(); };
+
+// ---------- crop ----------
+const cropOf = it => it.crop || { x: 0, y: 0, w: it.img.naturalWidth, h: it.img.naturalHeight };
+const RATIOS = [['Free', 0], ['Original', 'o'], ['16:9', 16 / 9], ['4:3', 4 / 3], ['3:2', 3 / 2], ['1:1', 1], ['4:5', 4 / 5], ['9:16', 9 / 16]];
+const ce = { i: -1, box: null, r: 0, nw: 0, nh: 0 };
+const cCv = $('cCv'), cBox = $('cBox'), cArea = $('cArea');
+function ratioVal(r) { return r === 'o' ? ce.nw / ce.nh : r; }
+function openCrop(i) { const it = imgs[i]; ce.i = i; ce.nw = it.img.naturalWidth; ce.nh = it.img.naturalHeight; ce.box = { ...cropOf(it) }; ce.r = it.cropR ?? 0;
+  const k = Math.min(1, 1600 / Math.max(ce.nw, ce.nh)); cCv.width = Math.round(ce.nw * k); cCv.height = Math.round(ce.nh * k);
+  cCv.getContext('2d').drawImage(it.img, 0, 0, cCv.width, cCv.height); drawRatios(); $('cropEd').hidden = false; requestAnimationFrame(placeBox); }
+function drawRatios() { const g = $('ratios'); g.textContent = '';
+  RATIOS.forEach(([label, r]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.setAttribute('aria-pressed', String(ce.r === r));
+    b.onclick = () => { ce.r = r; fitRatio(); drawRatios(); placeBox(); }; g.append(b); }); }
+function fitRatio() { const r = ratioVal(ce.r); if (!r) return; const b = ce.box, cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+  let w = Math.min(ce.nw, ce.nh * r), h = w / r; w *= 0.9; h *= 0.9; if (b.w * b.h > 0) { const a = Math.min(b.w / w, b.h / h, 1 / 0.9); w *= a; h *= a; }
+  ce.box = { x: Math.max(0, Math.min(ce.nw - w, cx - w / 2)), y: Math.max(0, Math.min(ce.nh - h, cy - h / 2)), w, h }; }
+function scaleK() { return cCv.getBoundingClientRect().width / ce.nw; }
+function placeBox() { const r = cCv.getBoundingClientRect(), ar = cArea.getBoundingClientRect(), k = r.width / ce.nw, b = ce.box;
+  Object.assign(cBox.style, { left: (r.left - ar.left + b.x * k) + 'px', top: (r.top - ar.top + b.y * k) + 'px', width: b.w * k + 'px', height: b.h * k + 'px' }); }
+cBox.onpointerdown = e => { e.preventDefault(); const h = e.target.dataset.h || 'move', st = { ...ce.box }, sx = e.clientX, sy = e.clientY, k = scaleK();
+  cBox.setPointerCapture(e.pointerId);
+  cBox.onpointermove = ev => { const dx = (ev.clientX - sx) / k, dy = (ev.clientY - sy) / k, MIN = Math.max(40, ce.nw / 40);
+    if (h === 'move') { ce.box.x = Math.max(0, Math.min(ce.nw - st.w, st.x + dx)); ce.box.y = Math.max(0, Math.min(ce.nh - st.h, st.y + dy)); }
+    else { const L = h.includes('l'), T = h.includes('t'), ax = L ? st.x + st.w : st.x, ay = T ? st.y + st.h : st.y;
+      let px = Math.max(0, Math.min(ce.nw, (L ? st.x : st.x + st.w) + dx)), py = Math.max(0, Math.min(ce.nh, (T ? st.y : st.y + st.h) + dy));
+      let w = Math.max(MIN, Math.abs(px - ax)), hh = Math.max(MIN, Math.abs(py - ay)); const r = ratioVal(ce.r);
+      if (r) { if (w / hh > r) w = hh * r; else hh = w / r;
+        const maxW = L ? ax : ce.nw - ax, maxH = T ? ay : ce.nh - ay; if (w > maxW) { w = maxW; hh = w / r; } if (hh > maxH) { hh = maxH; w = hh * r; } }
+      ce.box = { x: L ? ax - w : ax, y: T ? ay - hh : ay, w, h: hh }; }
+    placeBox(); };
+  cBox.onpointerup = () => { cBox.onpointermove = null; }; };
+$('cReset').onclick = () => { ce.r = 0; ce.box = { x: 0, y: 0, w: ce.nw, h: ce.nh }; drawRatios(); placeBox(); };
+$('cCancel').onclick = () => { $('cropEd').hidden = true; };
+$('cDone').onclick = () => { const it = imgs[ce.i], b = ce.box, full = b.x < 1 && b.y < 1 && b.w > ce.nw - 2 && b.h > ce.nh - 2;
+  it.crop = full ? null : { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.w), h: Math.round(b.h) }; it.cropR = full ? 0 : ce.r;
+  $('cropEd').hidden = true; sel = ce.i; refresh(); };
+addEventListener('resize', () => { if (!$('cropEd').hidden) placeBox(); });
 // ---------- events ----------
 const drop = $('drop');
 drop.onclick = () => $('file').click(); $('add').onclick = () => $('file').click();
@@ -868,7 +927,7 @@ $('verBtn').onclick = () => { const L = $('logList'); L.textContent = '';
   $('logBox').hidden = false; $('logX').focus(); };
 $('logX').onclick = () => { $('logBox').hidden = true; };
 $('logBox').onclick = e => { if (e.target === $('logBox')) $('logBox').hidden = true; };
-addEventListener('keydown', e => { if (e.key === 'Escape') $('logBox').hidden = true; });
+addEventListener('keydown', e => { if (e.key === 'Escape') { $('logBox').hidden = true; $('cropEd').hidden = true; } });
 if (window.claude && claude.use) claude.use('downloads').then(d => { dl = d; }).catch(() => {});
 }
 </script>
