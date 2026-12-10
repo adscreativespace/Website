@@ -3,6 +3,9 @@
 Installed app: adscreativespace.com/tools/stamp/ · PC file: ADS Render Stamp.html · claude.ai artifact "ADS Render Stamp".
 Source: tools/stamp/src (build with build_offline.py).
 
+## v1.17.0 — 10 Dec 2026
+- Search info now comes from the project: Project type (Hotel, Residence, Hospital… pick or type) and a Description, alongside project name, view and location. Type adds keywords such as "hotel interior design Gangarampur" and goes into the file name. Collages use their Details text as the description.
+
 ## v1.16.0 — 10 Dec 2026
 - Collage: Glass watermark checkbox, with its own strength (5–200%) and size sliders. It sits across the photos, not the text.
 
