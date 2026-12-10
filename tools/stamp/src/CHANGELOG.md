@@ -3,6 +3,9 @@
 Installed app: adscreativespace.com/tools/stamp/ · PC file: ADS Render Stamp.html · claude.ai artifact "ADS Render Stamp".
 Source: tools/stamp/src (build with build_offline.py).
 
+## v1.12.0 — 10 Dec 2026
+- New Collage tab: 1–6 photos in ready layouts, Heading / Sub-heading / Details text at the top or bottom, Dark or Light look, ADS footer. Sizes Portrait 4:5, Square, Story 9:16, Wide 1.91:1 and 16:9 at 2048 px for Instagram, Facebook and WhatsApp. Use Stamp images brings over your stamped photos with their crops.
+
 ## v1.11.0 — 10 Dec 2026
 - Facebook: crop shapes 1.91:1 FB wide (landscape post) and FB cover (1640×624), plus Size Facebook · 2048, the largest Facebook keeps sharp. Post shapes renamed: 1:1 Post, 4:5 Post, 9:16 Story (Instagram and Facebook).
 

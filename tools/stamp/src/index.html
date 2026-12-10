@@ -32,7 +32,7 @@ button,input{font:inherit;color:inherit}
 .side{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:14px}
 .side h2{font-size:13px;font-weight:600;color:var(--goldink);margin:4px 0 -4px}
 label.f{display:grid;gap:4px;font-size:13px;color:var(--mute)}
-label.f input{font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-height:44px}
+label.f input{color:var(--ink);font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-height:44px}
 input:focus-visible,button:focus-visible,.chk input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer;min-height:32px}
 .chk input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--gold);flex:none}
@@ -50,7 +50,7 @@ input:focus-visible,button:focus-visible,.chk input:focus-visible{outline:2px so
 .tabs a[aria-current=page]{color:var(--ink);box-shadow:inset 0 3px 0 var(--gold)}
 [hidden]{display:none!important}
 </style>
-<nav class="tabs"><a href="#stamp" id="tStamp"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15h18"/></svg><span>Stamp<span class="lg"> renders</span></span></a><a href="#merge" id="tMerge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v8"/><path d="M5 7h7l4 4v10H5z"/></svg><span>Merge<span class="lg"> PDFs</span></span></a><a href="#scan" id="tScan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><path d="M8 12h8"/></svg><span>Scan<span class="lg"> to PDF</span></span></a></nav>
+<nav class="tabs"><a href="#stamp" id="tStamp"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15h18"/></svg><span>Stamp<span class="lg"> renders</span></span></a><a href="#collage" id="tCollage"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="1"/><rect x="13" y="3" width="8" height="6" rx="1"/><rect x="13" y="11" width="8" height="10" rx="1"/><rect x="3" y="15" width="8" height="6" rx="1"/></svg><span>Collage</span></a><a href="#merge" id="tMerge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v8"/><path d="M5 7h7l4 4v10H5z"/></svg><span>Merge<span class="lg"> PDFs</span></span></a><a href="#scan" id="tScan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><path d="M8 12h8"/></svg><span>Scan<span class="lg"> to PDF</span></span></a></nav>
 <main class="wrap" id="vStamp">
 <aside class="side">
   <h2>Stamp</h2>
@@ -164,6 +164,51 @@ input:focus-visible,button:focus-visible,.chk input:focus-visible{outline:2px so
 </section>
 
 
+
+<style>
+.col{padding:14px max(4vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start;max-width:1400px}
+@media(max-width:900px){.col{grid-template-columns:minmax(0,1fr)}}
+.cprev{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;place-items:center}
+.cprev canvas{max-width:100%;max-height:72vh;display:block;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.cside{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px}
+.cside h2{font-size:13px;font-weight:600;color:var(--goldink);margin:4px 0 -4px}
+.cphotos{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.cphotos figure{margin:0;flex:0 0 84px;position:relative}
+.cphotos img{width:84px;height:84px;object-fit:cover;border-radius:8px;display:block}
+.cphotos figure div{display:flex;gap:2px;margin-top:3px}.cphotos figure button{flex:1;min-height:30px;font-size:12px;border:1px solid var(--line);border-radius:5px;background:var(--bg);cursor:pointer;padding:0}
+.cphotos i{position:absolute;left:4px;top:4px;font-style:normal;font-size:11px;font-weight:700;background:var(--gold);color:#1a1a1a;border-radius:4px;padding:0 5px}
+.lays{display:flex;gap:6px;flex-wrap:wrap}.lays button{min-width:44px;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-weight:600}
+.lays button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a1a1a}
+.cside textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:70px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+</style>
+<section class="col" id="vCollage" hidden>
+  <div class="cprev"><canvas id="cv" width="1638" height="2048" aria-label="Collage preview"></canvas></div>
+  <div class="cside">
+    <h2>Photos</h2>
+    <div class="bar"><button class="btn" id="cAdd">+ Add photos</button><button class="btn" id="cFromStamp">Use Stamp images</button></div>
+    <input type="file" id="cFile" accept="image/jpeg,image/png,image/webp" multiple hidden>
+    <div class="cphotos" id="cPhotos"></div>
+    <p class="note" id="cHint">Add 1–6 photos. The first photo gets the biggest space.</p>
+    <h2>Layout</h2>
+    <div class="lays" id="cLays"></div>
+    <div class="two">
+      <label class="mini">Post size<select class="sel" id="cFmt"><option value="1638x2048">Portrait 4:5 (best)</option><option value="2048x2048">Square 1:1</option><option value="1152x2048">Story 9:16</option><option value="2048x1072">Wide 1.91:1</option><option value="2048x1152">Landscape 16:9</option></select></label>
+      <label class="mini">Look<select class="sel" id="cTheme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+    </div>
+    <h2>Text</h2>
+    <label class="f">Heading<input id="cTitle" autocomplete="off" placeholder="e.g. Corporate office, delivered"></label>
+    <label class="f">Sub-heading<input id="cSub" autocomplete="off" placeholder="e.g. Ghosh Healthcare · Gangarampur"></label>
+    <label class="f">Details<textarea id="cBody" placeholder="e.g. Fluted wall panelling, backlit display niches and a custom desk."></textarea></label>
+    <div class="two">
+      <label class="mini">Text position<select class="sel" id="cPos"><option value="top">Top</option><option value="bottom">Bottom</option><option value="none">No text</option></select></label>
+      <label class="mini">Image type<select class="sel" id="cOut"><option value="jpg">JPG</option><option value="png">PNG</option></select></label>
+    </div>
+    <label class="chk"><input type="checkbox" id="cBrand" checked><span>ADS footer<small>Logo, tagline and contact along the bottom</small></span></label>
+    <p class="status" id="cStatus"></p>
+    <div class="bar act two"><button class="btn" id="cAdd2">+ Add</button><button class="btn pri" id="cGo" disabled>Download collage</button></div>
+  </div>
+</section>
 <style>
 .scan{padding:14px max(4vw,16px) 40px;display:grid;gap:14px;max-width:1240px}
 .cap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -245,7 +290,7 @@ p.status{margin:0;text-align:right}
   .lg{display:none}
   body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
   .top{padding:14px 16px 4px}.top h1{font-size:22px}.top p{display:none}
-  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:4px;background:var(--panel);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr)}
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:4px;background:var(--panel);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr)}
   .tabs a{flex-direction:column;justify-content:center;border:0;border-radius:10px;min-height:52px;padding:4px;font-size:12px;gap:3px;background:none}
   .tabs svg{margin:0;width:22px;height:22px}
   .tabs a[aria-current=page]{box-shadow:none;color:var(--goldink);background:var(--bg)}
@@ -290,7 +335,7 @@ p.status{margin:0;text-align:right}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script>
 {
-const APP_VERSION = '1.11.0', UPDATES = [["1.11.0", "10 Dec 2026", ["Facebook: crop shapes 1.91:1 FB wide (landscape post) and FB cover (1640×624), plus Size Facebook · 2048, the largest Facebook keeps sharp. Post shapes renamed: 1:1 Post, 4:5 Post, 9:16 Story (Instagram and Facebook)."]], ["1.10.0", "10 Dec 2026", ["Crop: tap Crop under any image. Drag the box or its corners; shapes Free, Original, 16:9, 4:3, 3:2, 1:1, 4:5 (Instagram portrait), 9:16 (Story). The frame is added after cropping, at full resolution."]], ["1.9.1", "10 Dec 2026", ["Fixed: the Watermark size slider had no effect, and the Project details, Artistic impression and Show view name checkboxes weren't applied, since v1.6.0."]], ["1.9.0", "10 Dec 2026", ["One Download button with choices: Download as Image, PDF or ZIP; then Image type (JPG, JPEG, PNG, WebP, TIFF) or PDF page (same as image, A4, A3); Quality: High or Compressed; and Size."]], ["1.8.0", "10 Dec 2026", ["Download Image button (one image, or each image when there are several); ZIP moved under your images as All as ZIP.", "Image format: JPG, JPEG, PNG, WebP or TIFF (300 dpi, uncompressed, for print). PDF pages stay JPEG."]], ["1.7.0", "10 Dec 2026", ["Separate slider for the bottom band's darkness (0–100%, default 63%).", "Update log: tap the version number at the bottom to see what changed."]], ["1.6.0", "10 Dec 2026", ["Watermark strength slider (5–200%, default 33%) and watermark size slider (15–90% of the width, default 42%).", "Output size: Original, 4K, 2560, Full HD, WhatsApp (1600) or Instagram (1080). Applies to single images, ZIP and PDF."]], ["1.5.0", "10 Dec 2026", ["Scan to PDF: OpenCV page finder, which finds the page on busy or bright backgrounds, white-on-white and in uneven light."]], ["1.4.0", "10 Dec 2026", ["Scan to PDF: better page finding, and the corner screen opens by itself when the edges aren't clear."]], ["1.3.0", "10 Dec 2026", ["Phone layout: bottom tab bar, main buttons fixed at the bottom, preview first."]], ["1.2.0", "10 Dec 2026", ["Scan to PDF tab: camera or gallery, auto crop and straighten, Clean / Original / Greyscale / B&W, \"Scanned with ADS\" mark.", "Installable on Android and iPhone; works offline."]], ["1.1.0", "10 Dec 2026", ["Download PDF of framed renders at full resolution (image size, A4 or A3).", "Merge PDFs tab: PDFs and images, reorder, turn pages, all landscape or portrait."]], ["1.0.0", "10 Dec 2026", ["ADS brand frame on renders and site photos: glass watermark, project details and \"Artistic impression\" note as checkboxes; view names from file names; ZIP download; settings remembered."]]];
+const APP_VERSION = '1.12.0', UPDATES = [["1.12.0", "10 Dec 2026", ["New Collage tab: 1–6 photos in ready layouts, Heading / Sub-heading / Details text at the top or bottom, Dark or Light look, ADS footer. Sizes Portrait 4:5, Square, Story 9:16, Wide 1.91:1 and 16:9 at 2048 px for Instagram, Facebook and WhatsApp. Use Stamp images brings over your stamped photos with their crops."]], ["1.11.0", "10 Dec 2026", ["Facebook: crop shapes 1.91:1 FB wide (landscape post) and FB cover (1640×624), plus Size Facebook · 2048, the largest Facebook keeps sharp. Post shapes renamed: 1:1 Post, 4:5 Post, 9:16 Story (Instagram and Facebook)."]], ["1.10.0", "10 Dec 2026", ["Crop: tap Crop under any image. Drag the box or its corners; shapes Free, Original, 16:9, 4:3, 3:2, 1:1, 4:5 (Instagram portrait), 9:16 (Story). The frame is added after cropping, at full resolution."]], ["1.9.1", "10 Dec 2026", ["Fixed: the Watermark size slider had no effect, and the Project details, Artistic impression and Show view name checkboxes weren't applied, since v1.6.0."]], ["1.9.0", "10 Dec 2026", ["One Download button with choices: Download as Image, PDF or ZIP; then Image type (JPG, JPEG, PNG, WebP, TIFF) or PDF page (same as image, A4, A3); Quality: High or Compressed; and Size."]], ["1.8.0", "10 Dec 2026", ["Download Image button (one image, or each image when there are several); ZIP moved under your images as All as ZIP.", "Image format: JPG, JPEG, PNG, WebP or TIFF (300 dpi, uncompressed, for print). PDF pages stay JPEG."]], ["1.7.0", "10 Dec 2026", ["Separate slider for the bottom band's darkness (0–100%, default 63%).", "Update log: tap the version number at the bottom to see what changed."]], ["1.6.0", "10 Dec 2026", ["Watermark strength slider (5–200%, default 33%) and watermark size slider (15–90% of the width, default 42%).", "Output size: Original, 4K, 2560, Full HD, WhatsApp (1600) or Instagram (1080). Applies to single images, ZIP and PDF."]], ["1.5.0", "10 Dec 2026", ["Scan to PDF: OpenCV page finder, which finds the page on busy or bright backgrounds, white-on-white and in uneven light."]], ["1.4.0", "10 Dec 2026", ["Scan to PDF: better page finding, and the corner screen opens by itself when the edges aren't clear."]], ["1.3.0", "10 Dec 2026", ["Phone layout: bottom tab bar, main buttons fixed at the bottom, preview first."]], ["1.2.0", "10 Dec 2026", ["Scan to PDF tab: camera or gallery, auto crop and straighten, Clean / Original / Greyscale / B&W, \"Scanned with ADS\" mark.", "Installable on Android and iPhone; works offline."]], ["1.1.0", "10 Dec 2026", ["Download PDF of framed renders at full resolution (image size, A4 or A3).", "Merge PDFs tab: PDFs and images, reorder, turn pages, all landscape or portrait."]], ["1.0.0", "10 Dec 2026", ["ADS brand frame on renders and site photos: glass watermark, project details and \"Artistic impression\" note as checkboxes; view names from file names; ZIP download; settings remembered."]]];
 const $ = id => document.getElementById(id);
 const GOLD = '#C59D5F', F = 'Montserrat, sans-serif';
 const imgs = []; let sel = -1, dl = null;
@@ -857,10 +902,93 @@ $('sCamIn').onchange = e => { addScans(e.target.files); e.target.value = ''; };
 $('sGalIn').onchange = e => { addScans(e.target.files); e.target.value = ''; };
 $('sFilter').onchange = async () => { for (const p of spages) await processPage(p); drawScans(); };
 
+
+// ---------- collage ----------
+const cimgs = []; let cLay = 0;
+const cv = $('cv'), cx2 = cv.getContext('2d');
+const cIds = ['cFmt', 'cTheme', 'cTitle', 'cSub', 'cBody', 'cPos', 'cOut'];
+try { const c = JSON.parse(localStorage.getItem('adsCollage') || '{}'); cIds.forEach(i => { if (c[i] != null) $(i).value = c[i]; }); if (c.cBrand != null) $('cBrand').checked = c.cBrand; } catch (e) {}
+const cSave = () => { try { const c = {}; cIds.forEach(i => c[i] = $(i).value); c.cBrand = $('cBrand').checked; localStorage.setItem('adsCollage', JSON.stringify(c)); } catch (e) {} };
+// layouts: rows of cells, each row [height share, [cell width shares]]; the first cell is the hero
+const LAYS = {
+  1: [{ rows: [[1, [1]]] }],
+  2: [{ rows: [[1, [1, 1]]] }, { rows: [[1, [1]], [1, [1]]] }],
+  3: [{ rows: [[1.6, [1]], [1, [1, 1]]] }, { cols: [[1.6, [1]], [1, [1, 1]]] }, { rows: [[1, [1, 1, 1]]] }],
+  4: [{ rows: [[1, [1, 1]], [1, [1, 1]]] }, { rows: [[1.8, [1]], [1, [1, 1, 1]]] }, { cols: [[1.8, [1]], [1, [1, 1, 1]]] }],
+  5: [{ rows: [[1.3, [1, 1]], [1, [1, 1, 1]]] }, { rows: [[1.8, [1]], [1, [1, 1, 1, 1]]] }],
+  6: [{ rows: [[1, [1, 1]], [1, [1, 1]], [1, [1, 1]]] }, { rows: [[1, [1, 1, 1]], [1, [1, 1, 1]]] }, { rows: [[2, [1]], [1, [1, 1, 1, 1, 1]]] }],
+};
+function cells(L, x, y, w, h, g) { const out = [], spec = L.rows || L.cols, tot = spec.reduce((a, r) => a + r[0], 0), main = L.rows ? h : w;
+  let p = 0; spec.forEach(([share, parts], ri) => { const len = (main - g * (spec.length - 1)) * share / tot, ptot = parts.reduce((a, b) => a + b, 0), cross = L.rows ? w : h;
+    let q = 0; parts.forEach((ps, ci) => { const clen = (cross - g * (parts.length - 1)) * ps / ptot;
+      out.push(L.rows ? [x + q, y + p, clen, len] : [x + p, y + q, len, clen]); q += clen + g; });
+    p += len + g; });
+  return out; }
+function wrap(ctx, text, maxW) { const lines = []; for (const para of String(text).split(/\n/)) { let line = '';
+    for (const w of para.split(/\s+/).filter(Boolean)) { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; }
+    lines.push(line); } return lines; }
+function drawCollage(c, W, H) {
+  const x = c.getContext('2d'), dark = $('cTheme').value === 'dark', bg = dark ? '#141414' : '#f4f1ea', ink = dark ? '#ffffff' : '#1a1a1a', sub = dark ? '#cfcac0' : '#5f5a52';
+  const u = Math.sqrt(W * H) / 1300, pad = 48 * u, g = 12 * u, side = W / H > 1.5;
+  x.fillStyle = bg; x.fillRect(0, 0, W, H);
+  // footer
+  let fh = 0; if ($('cBrand').checked) { fh = 92 * u; const lg = dark ? logoW : logoD, lh = 40 * u, lw = lh * 845 / 261;
+    if (lg.complete) x.drawImage(lg, pad, H - fh / 2 - lh / 2 - 6 * u, lw, lh);
+    x.font = `italic 500 ${14 * u}px ${F}`; x.fillStyle = GOLD; x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.fillText('Driven by Vision. Defined by Precision.', pad, H - fh / 2 + lh / 2 + 12 * u);
+    x.textAlign = 'right'; x.font = `600 ${13 * u}px ${F}`; x.fillText('ARCHITECTURE  ·  INTERIORS  ·  PLANNING', W - pad, H - fh / 2 - 6 * u);
+    x.font = `500 ${18 * u}px ${F}`; x.fillStyle = ink; x.fillText('+91 70030 71858  |  adscreativespace.com', W - pad, H - fh / 2 + 20 * u);
+    x.fillStyle = GOLD; x.fillRect(pad, H - fh, W - 2 * pad, Math.max(1, 1.5 * u)); }
+  // text block
+  const pos = $('cPos').value, T = $('cTitle').value.trim(), S = $('cSub').value.trim(), B = $('cBody').value.trim(); let th = 0, lines = [];
+  const colW = side ? W * 0.34 : 0;
+  if (pos !== 'none' && (T || S || B)) { const mw = (side ? colW : W) - 2 * pad;
+    x.font = `700 ${46 * u}px ${F}`; const tl = T ? wrap(x, T, mw).slice(0, 3) : [];
+    x.font = `600 ${22 * u}px ${F}`; const sl = S ? wrap(x, S, mw).slice(0, 2) : [];
+    x.font = `400 ${21 * u}px ${F}`; const bl = B ? wrap(x, B, mw).slice(0, 5) : [];
+    lines = [...tl.map(t => [t, 700, 46, ink, 1.12]), ...sl.map(t => [t, 600, 22, GOLD, 1.5]), ...bl.map(t => [t, 400, 21, sub, 1.45])];
+    th = pad * 0.9 + lines.reduce((a, l) => a + l[2] * l[4] * u, 0) + (sl.length && tl.length ? 8 * u : 0) + (bl.length ? 10 * u : 0) + pad * 0.6; }
+  const sideOn = side && th > 0, top = !sideOn && pos === 'top' ? th : 0, bot = !sideOn && pos === 'bottom' ? th : 0, sx = sideOn && pos === 'bottom' ? W - colW : 0;
+  if (th) { const y0 = sideOn ? (H - fh - th) / 2 : (pos === 'top' ? 0 : H - fh - th); let ty = y0 + pad * 0.9; x.textAlign = 'left'; x.textBaseline = 'top'; let prev = 0;
+    for (const [t, wt, sz, col, lh] of lines) { if (prev && prev !== wt) ty += (wt === 400 ? 10 : 8) * u; x.font = `${wt} ${sz * u}px ${F}`; x.fillStyle = col; x.fillText(t, sx + pad, ty); ty += sz * lh * u; prev = wt; }
+    x.fillStyle = GOLD; x.fillRect(sx + pad, y0 + pad * 0.45, 64 * u, Math.max(2, 3 * u)); }
+  // photos
+  const n = Math.min(6, cimgs.length), ax = (sideOn && pos !== 'bottom' ? colW - pad * 0.5 : 0) + pad * 0.5, ay = top + pad * 0.5, aw = W - pad - (sideOn ? colW - pad * 0.5 : 0), ah = H - top - bot - fh - pad;
+  if (!n) { x.strokeStyle = dark ? '#3a3a3a' : '#cfc8ba'; x.setLineDash([12 * u, 10 * u]); x.lineWidth = 2 * u; x.strokeRect(ax, ay, aw, ah); x.setLineDash([]);
+    x.fillStyle = sub; x.font = `500 ${26 * u}px ${F}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('Add photos', W / 2, ay + ah / 2); return; }
+  const opts2 = LAYS[n], L = opts2[Math.min(cLay, opts2.length - 1)];
+  cells(L, ax, ay, aw, ah, g).forEach((r, i) => { const it = cimgs[i]; if (!it) return; const [cx, cy, cw, ch] = r, im = it.img, sx0 = it.crop ? it.crop.x : 0, sy0 = it.crop ? it.crop.y : 0,
+      iw = it.crop ? it.crop.w : im.naturalWidth, ih = it.crop ? it.crop.h : im.naturalHeight, k = Math.max(cw / iw, ch / ih), sw = cw / k, sh = ch / k;
+    x.save(); x.beginPath(); x.rect(cx, cy, cw, ch); x.clip(); x.drawImage(im, sx0 + (iw - sw) / 2, sy0 + (ih - sh) / 2, sw, sh, cx, cy, cw, ch); x.restore(); });
+}
+function cSize() { const [w, h] = $('cFmt').value.split('x').map(Number); return [w, h]; }
+function cDraw() { const [W, H] = cSize(); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } drawCollage(cv, W, H); }
+function cRefresh() {
+  const box = $('cPhotos'); box.textContent = '';
+  cimgs.forEach((it, i) => { const f = document.createElement('figure'); const im = document.createElement('img'); im.src = it.url; im.alt = it.name;
+    const no = document.createElement('i'); no.textContent = i + 1; const d = document.createElement('div');
+    const mk = (t, title, fn, dis) => { const b = document.createElement('button'); b.textContent = t; b.title = title; b.setAttribute('aria-label', title + ' ' + it.name); b.disabled = !!dis; b.onclick = fn; d.append(b); };
+    mk('←', 'Move earlier', () => { [cimgs[i - 1], cimgs[i]] = [cimgs[i], cimgs[i - 1]]; cRefresh(); }, i === 0);
+    mk('→', 'Move later', () => { [cimgs[i + 1], cimgs[i]] = [cimgs[i], cimgs[i + 1]]; cRefresh(); }, i === cimgs.length - 1);
+    mk('✕', 'Remove', () => { cimgs.splice(i, 1); cRefresh(); });
+    f.append(im, no, d); box.append(f); });
+  const n = Math.min(6, cimgs.length), lb = $('cLays'); lb.textContent = '';
+  if (n) LAYS[n].forEach((_, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Layout ' + (i + 1); b.setAttribute('aria-pressed', String(i === Math.min(cLay, LAYS[n].length - 1)));
+    b.onclick = () => { cLay = i; cRefresh(); }; lb.append(b); });
+  $('cHint').textContent = cimgs.length > 6 ? `Only the first 6 photos are used (${cimgs.length} added).` : 'Add 1–6 photos. Photo 1 gets the biggest space; use ← → to reorder.';
+  $('cGo').disabled = !cimgs.length; cDraw(); }
+function cAddFiles(list) { const fs = [...list].filter(f => /^image\/(jpeg|png|webp)$/.test(f.type)); let left = fs.length;
+  fs.forEach(f => { const url = URL.createObjectURL(f), img = new Image(); img.onload = () => { cimgs.push({ img, url, name: f.name }); if (--left === 0) cRefresh(); }; img.onerror = () => { if (--left === 0) cRefresh(); }; img.src = url; }); }
+$('cAdd').onclick = $('cAdd2').onclick = () => $('cFile').click();
+$('cFile').onchange = e => { cAddFiles(e.target.files); e.target.value = ''; };
+$('cFromStamp').onclick = () => { if (!imgs.length) { $('cStatus').textContent = 'No images on the Stamp tab yet.'; return; }
+  imgs.forEach(it => cimgs.push({ img: it.img, url: it.url, name: it.name, crop: it.crop })); $('cStatus').textContent = `${imgs.length} added from Stamp`; cRefresh(); };
+[...cIds, 'cBrand'].forEach(i => { $(i).addEventListener('input', () => { cSave(); cDraw(); }); $(i).addEventListener('change', () => { cSave(); cDraw(); }); });
+$('cGo').onclick = async () => { const fmt = $('cOut').value, b = await new Promise(r => cv.toBlob(r, fmt === 'png' ? 'image/png' : 'image/jpeg', 0.95));
+  const nm = (slug($('cTitle').value) || 'ADS_Collage') + '_' + $('cFmt').selectedOptions[0].text.split(' ')[0] + '.' + fmt; await offer(nm, b, 'cStatus'); };
 // ---------- tabs ----------
-function route() { const v = location.hash === '#merge' ? 'Merge' : location.hash === '#scan' ? 'Scan' : 'Stamp';
+function route() { const v = location.hash === '#merge' ? 'Merge' : location.hash === '#scan' ? 'Scan' : location.hash === '#collage' ? 'Collage' : 'Stamp'; if (v === 'Collage') cRefresh();
   if (v === 'Scan') { const go = () => loadCV(typeof CV_SRC_FN === 'function' ? CV_SRC_FN() : CV_SRC).catch(() => {}); if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true }); }
-  for (const n of ['Stamp', 'Merge', 'Scan']) { $('v' + n).hidden = n !== v; if (n === v) $('t' + n).setAttribute('aria-current', 'page'); else $('t' + n).removeAttribute('aria-current'); } }
+  for (const n of ['Stamp', 'Collage', 'Merge', 'Scan']) { $('v' + n).hidden = n !== v; if (n === v) $('t' + n).setAttribute('aria-current', 'page'); else $('t' + n).removeAttribute('aria-current'); } }
 window.addEventListener('hashchange', route); route(); drawMerge(); drawScans();
 
 
