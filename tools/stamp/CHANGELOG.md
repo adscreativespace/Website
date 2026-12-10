@@ -3,6 +3,9 @@
 Installed app: adscreativespace.com/tools/stamp/ · PC file: ADS Render Stamp.html · claude.ai artifact "ADS Render Stamp".
 Source: tools/stamp/src (build with build_offline.py).
 
+## v1.14.0 — 10 Dec 2026
+- Collage crop: tap a photo in the collage preview, or Crop under its thumbnail, to choose which part shows. "Fit space" matches the exact shape of that photo's space; the other shapes are there too.
+
 ## v1.13.0 — 10 Dec 2026
 - Drag to arrange: Stamp images (sets PDF/ZIP order), Collage photos, Scan pages and the Merge list. On a phone, hold for a moment, then drag. In the Collage preview, drag a photo onto another to swap them.
 

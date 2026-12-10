@@ -182,8 +182,8 @@ input:focus-visible,button:focus-visible,.chk input:focus-visible{outline:2px so
 .cside{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px}
 .cside h2{font-size:13px;font-weight:600;color:var(--goldink);margin:4px 0 -4px}
 .cphotos{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
-.cphotos figure{margin:0;flex:0 0 84px;position:relative}
-.cphotos img{width:84px;height:84px;object-fit:cover;border-radius:8px;display:block}
+.cphotos figure{margin:0;flex:0 0 112px;position:relative}
+.cphotos img{width:112px;height:84px;object-fit:cover;border-radius:8px;display:block}
 .cphotos figure div{display:flex;gap:2px;margin-top:3px}.cphotos figure button{flex:1;min-height:30px;font-size:12px;border:1px solid var(--line);border-radius:5px;background:var(--bg);cursor:pointer;padding:0}
 .cphotos i{position:absolute;left:4px;top:4px;font-style:normal;font-size:11px;font-weight:700;background:var(--gold);color:#1a1a1a;border-radius:4px;padding:0 5px}
 .lays{display:flex;gap:6px;flex-wrap:wrap}.lays button{min-width:44px;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-weight:600}
@@ -379,7 +379,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 </script>
 <script>
 {
-const APP_VERSION = '1.13.0', UPDATES = [["1.13.0", "10 Dec 2026", ["Drag to arrange: Stamp images (sets PDF/ZIP order), Collage photos, Scan pages and the Merge list. On a phone, hold for a moment, then drag. In the Collage preview, drag a photo onto another to swap them."]], ["1.12.0", "10 Dec 2026", ["New Collage tab: 1–6 photos in ready layouts, Heading / Sub-heading / Details text at the top or bottom, Dark or Light look, ADS footer. Sizes Portrait 4:5, Square, Story 9:16, Wide 1.91:1 and 16:9 at 2048 px for Instagram, Facebook and WhatsApp. Use Stamp images brings over your stamped photos with their crops."]], ["1.11.0", "10 Dec 2026", ["Facebook: crop shapes 1.91:1 FB wide (landscape post) and FB cover (1640×624), plus Size Facebook · 2048, the largest Facebook keeps sharp. Post shapes renamed: 1:1 Post, 4:5 Post, 9:16 Story (Instagram and Facebook)."]], ["1.10.0", "10 Dec 2026", ["Crop: tap Crop under any image. Drag the box or its corners; shapes Free, Original, 16:9, 4:3, 3:2, 1:1, 4:5 (Instagram portrait), 9:16 (Story). The frame is added after cropping, at full resolution."]], ["1.9.1", "10 Dec 2026", ["Fixed: the Watermark size slider had no effect, and the Project details, Artistic impression and Show view name checkboxes weren't applied, since v1.6.0."]], ["1.9.0", "10 Dec 2026", ["One Download button with choices: Download as Image, PDF or ZIP; then Image type (JPG, JPEG, PNG, WebP, TIFF) or PDF page (same as image, A4, A3); Quality: High or Compressed; and Size."]], ["1.8.0", "10 Dec 2026", ["Download Image button (one image, or each image when there are several); ZIP moved under your images as All as ZIP.", "Image format: JPG, JPEG, PNG, WebP or TIFF (300 dpi, uncompressed, for print). PDF pages stay JPEG."]], ["1.7.0", "10 Dec 2026", ["Separate slider for the bottom band's darkness (0–100%, default 63%).", "Update log: tap the version number at the bottom to see what changed."]], ["1.6.0", "10 Dec 2026", ["Watermark strength slider (5–200%, default 33%) and watermark size slider (15–90% of the width, default 42%).", "Output size: Original, 4K, 2560, Full HD, WhatsApp (1600) or Instagram (1080). Applies to single images, ZIP and PDF."]], ["1.5.0", "10 Dec 2026", ["Scan to PDF: OpenCV page finder, which finds the page on busy or bright backgrounds, white-on-white and in uneven light."]], ["1.4.0", "10 Dec 2026", ["Scan to PDF: better page finding, and the corner screen opens by itself when the edges aren't clear."]], ["1.3.0", "10 Dec 2026", ["Phone layout: bottom tab bar, main buttons fixed at the bottom, preview first."]], ["1.2.0", "10 Dec 2026", ["Scan to PDF tab: camera or gallery, auto crop and straighten, Clean / Original / Greyscale / B&W, \"Scanned with ADS\" mark.", "Installable on Android and iPhone; works offline."]], ["1.1.0", "10 Dec 2026", ["Download PDF of framed renders at full resolution (image size, A4 or A3).", "Merge PDFs tab: PDFs and images, reorder, turn pages, all landscape or portrait."]], ["1.0.0", "10 Dec 2026", ["ADS brand frame on renders and site photos: glass watermark, project details and \"Artistic impression\" note as checkboxes; view names from file names; ZIP download; settings remembered."]]];
+const APP_VERSION = '1.14.0', UPDATES = [["1.14.0", "10 Dec 2026", ["Collage crop: tap a photo in the collage preview, or Crop under its thumbnail, to choose which part shows. \"Fit space\" matches the exact shape of that photo's space; the other shapes are there too."]], ["1.13.0", "10 Dec 2026", ["Drag to arrange: Stamp images (sets PDF/ZIP order), Collage photos, Scan pages and the Merge list. On a phone, hold for a moment, then drag. In the Collage preview, drag a photo onto another to swap them."]], ["1.12.0", "10 Dec 2026", ["New Collage tab: 1–6 photos in ready layouts, Heading / Sub-heading / Details text at the top or bottom, Dark or Light look, ADS footer. Sizes Portrait 4:5, Square, Story 9:16, Wide 1.91:1 and 16:9 at 2048 px for Instagram, Facebook and WhatsApp. Use Stamp images brings over your stamped photos with their crops."]], ["1.11.0", "10 Dec 2026", ["Facebook: crop shapes 1.91:1 FB wide (landscape post) and FB cover (1640×624), plus Size Facebook · 2048, the largest Facebook keeps sharp. Post shapes renamed: 1:1 Post, 4:5 Post, 9:16 Story (Instagram and Facebook)."]], ["1.10.0", "10 Dec 2026", ["Crop: tap Crop under any image. Drag the box or its corners; shapes Free, Original, 16:9, 4:3, 3:2, 1:1, 4:5 (Instagram portrait), 9:16 (Story). The frame is added after cropping, at full resolution."]], ["1.9.1", "10 Dec 2026", ["Fixed: the Watermark size slider had no effect, and the Project details, Artistic impression and Show view name checkboxes weren't applied, since v1.6.0."]], ["1.9.0", "10 Dec 2026", ["One Download button with choices: Download as Image, PDF or ZIP; then Image type (JPG, JPEG, PNG, WebP, TIFF) or PDF page (same as image, A4, A3); Quality: High or Compressed; and Size."]], ["1.8.0", "10 Dec 2026", ["Download Image button (one image, or each image when there are several); ZIP moved under your images as All as ZIP.", "Image format: JPG, JPEG, PNG, WebP or TIFF (300 dpi, uncompressed, for print). PDF pages stay JPEG."]], ["1.7.0", "10 Dec 2026", ["Separate slider for the bottom band's darkness (0–100%, default 63%).", "Update log: tap the version number at the bottom to see what changed."]], ["1.6.0", "10 Dec 2026", ["Watermark strength slider (5–200%, default 33%) and watermark size slider (15–90% of the width, default 42%).", "Output size: Original, 4K, 2560, Full HD, WhatsApp (1600) or Instagram (1080). Applies to single images, ZIP and PDF."]], ["1.5.0", "10 Dec 2026", ["Scan to PDF: OpenCV page finder, which finds the page on busy or bright backgrounds, white-on-white and in uneven light."]], ["1.4.0", "10 Dec 2026", ["Scan to PDF: better page finding, and the corner screen opens by itself when the edges aren't clear."]], ["1.3.0", "10 Dec 2026", ["Phone layout: bottom tab bar, main buttons fixed at the bottom, preview first."]], ["1.2.0", "10 Dec 2026", ["Scan to PDF tab: camera or gallery, auto crop and straighten, Clean / Original / Greyscale / B&W, \"Scanned with ADS\" mark.", "Installable on Android and iPhone; works offline."]], ["1.1.0", "10 Dec 2026", ["Download PDF of framed renders at full resolution (image size, A4 or A3).", "Merge PDFs tab: PDFs and images, reorder, turn pages, all landscape or portrait."]], ["1.0.0", "10 Dec 2026", ["ADS brand frame on renders and site photos: glass watermark, project details and \"Artistic impression\" note as checkboxes; view names from file names; ZIP download; settings remembered."]]];
 const $ = id => document.getElementById(id);
 const GOLD = '#C59D5F', F = 'Montserrat, sans-serif';
 const imgs = []; let sel = -1, dl = null;
@@ -1006,6 +1006,7 @@ function drawCollage(c, W, H) {
     x.save(); x.beginPath(); x.rect(cx, cy, cw, ch); x.clip(); x.drawImage(im, sx0 + (iw - sw) / 2, sy0 + (ih - sh) / 2, sw, sh, cx, cy, cw, ch); x.restore();
     if (c === cv && (i === cHl || i === cFrom)) { x.save(); x.lineWidth = 10 * u; x.strokeStyle = GOLD; if (i === cFrom) { x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(cx, cy, cw, ch); x.setLineDash([24 * u, 14 * u]); } x.strokeRect(cx + 5 * u, cy + 5 * u, cw - 10 * u, ch - 10 * u); x.restore(); } });
 }
+function cCrop(i) { const c = (window.__cells || [])[i]; openCropFor(cimgs[i], cRefresh, c ? c[2] / c[3] : 0); }
 function cSize() { const [w, h] = $('cFmt').value.split('x').map(Number); return [w, h]; }
 function cDraw(hl = null, fr = null) { cHl = hl; cFrom = fr; const [W, H] = cSize(); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } drawCollage(cv, W, H); }
 function cRefresh() {
@@ -1015,12 +1016,13 @@ function cRefresh() {
     const mk = (t, title, fn, dis) => { const b = document.createElement('button'); b.textContent = t; b.title = title; b.setAttribute('aria-label', title + ' ' + it.name); b.disabled = !!dis; b.onclick = fn; d.append(b); };
     mk('←', 'Move earlier', () => { [cimgs[i - 1], cimgs[i]] = [cimgs[i], cimgs[i - 1]]; cRefresh(); }, i === 0);
     mk('→', 'Move later', () => { [cimgs[i + 1], cimgs[i]] = [cimgs[i], cimgs[i + 1]]; cRefresh(); }, i === cimgs.length - 1);
+    mk('Crop', 'Crop', () => cCrop(i));
     mk('✕', 'Remove', () => { cimgs.splice(i, 1); cRefresh(); });
     f.append(im, no, d); box.append(f); });
   const n = Math.min(6, cimgs.length), lb = $('cLays'); lb.textContent = '';
   if (n) LAYS[n].forEach((_, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Layout ' + (i + 1); b.setAttribute('aria-pressed', String(i === Math.min(cLay, LAYS[n].length - 1)));
     b.onclick = () => { cLay = i; cRefresh(); }; lb.append(b); });
-  $('cHint').textContent = cimgs.length > 6 ? `Only the first 6 photos are used (${cimgs.length} added).` : 'Photo 1 gets the biggest space. Drag photos here, or drag one onto another in the preview, to rearrange.';
+  $('cHint').textContent = cimgs.length > 6 ? `Only the first 6 photos are used (${cimgs.length} added).` : 'Photo 1 gets the biggest space. Drag to rearrange (or drag one onto another in the preview). Tap a photo in the preview, or Crop, to choose which part shows.';
   $('cGo').disabled = !cimgs.length; cDraw(); }
 function cAddFiles(list) { const fs = [...list].filter(f => /^image\/(jpeg|png|webp)$/.test(f.type)); let left = fs.length;
   fs.forEach(f => { const url = URL.createObjectURL(f), img = new Image(); img.onload = () => { cimgs.push({ img, url, name: f.name }); if (--left === 0) cRefresh(); }; img.onerror = () => { if (--left === 0) cRefresh(); }; img.src = url; }); }
@@ -1044,7 +1046,9 @@ sortable($('mlist'), 'li', (a, b) => { moveIn(mitems, a, b); drawMerge(); });
   cv.addEventListener('pointerdown', e => { from = cellAt(e); if (from < 0 || !cimgs[from]) { from = -1; return; } cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
   cv.addEventListener('pointermove', e => { if (from < 0) { const c = cellAt(e); cv.style.cursor = c >= 0 && cimgs[c] ? 'grab' : ''; return; }
     const t = cellAt(e); hl = t >= 0 && t !== from ? t : null; cDraw(hl, from); });
-  const done = () => { if (from >= 0 && hl != null && cimgs[hl]) { [cimgs[from], cimgs[hl]] = [cimgs[hl], cimgs[from]]; } from = -1; hl = null; cv.style.cursor = ''; cRefresh(); };
+  let downXY = null; cv.addEventListener('pointerdown', e => { downXY = [e.clientX, e.clientY]; }, true);
+  const done = e => { const tap = from >= 0 && hl == null && downXY && Math.hypot(e.clientX - downXY[0], e.clientY - downXY[1]) < 8, f = from;
+    if (from >= 0 && hl != null && cimgs[hl]) { [cimgs[from], cimgs[hl]] = [cimgs[hl], cimgs[from]]; } from = -1; hl = null; cv.style.cursor = ''; cRefresh(); if (tap) cCrop(f); };
   cv.addEventListener('pointerup', done); cv.addEventListener('pointercancel', () => { from = -1; hl = null; cDraw(); }); }
 // ---------- tabs ----------
 function route() { const v = location.hash === '#merge' ? 'Merge' : location.hash === '#scan' ? 'Scan' : location.hash === '#collage' ? 'Collage' : 'Stamp'; if (v === 'Collage') cRefresh();
@@ -1091,17 +1095,19 @@ const moveIn = (arr, a, b) => { const [x] = arr.splice(a, 1); arr.splice(b, 0, x
 // ---------- crop ----------
 const cropOf = it => it.crop || { x: 0, y: 0, w: it.img.naturalWidth, h: it.img.naturalHeight };
 const RATIOS = [['Free', 0], ['Original', 'o'], ['1:1 Post', 1], ['4:5 Post', 4 / 5], ['1.91:1 FB wide', 1.91], ['9:16 Story', 9 / 16], ['FB cover', 1640 / 624], ['16:9', 16 / 9], ['4:3', 4 / 3], ['3:2', 3 / 2]];
-const ce = { i: -1, box: null, r: 0, nw: 0, nh: 0 };
+const ce = { it: null, done: null, cellR: 0, box: null, r: 0, nw: 0, nh: 0 };
 const cCv = $('cCv'), cBox = $('cBox'), cArea = $('cArea');
 function ratioVal(r) { return r === 'o' ? ce.nw / ce.nh : r; }
-function openCrop(i) { const it = imgs[i]; ce.i = i; ce.nw = it.img.naturalWidth; ce.nh = it.img.naturalHeight; ce.box = { ...cropOf(it) }; ce.r = it.cropR ?? 0;
+function openCrop(i) { openCropFor(imgs[i], () => { sel = i; refresh(); }); }
+// cellR: shape of the collage space the photo sits in (offered as "Fit space")
+function openCropFor(it, done, cellR) { ce.it = it; ce.done = done; ce.cellR = cellR || 0; ce.nw = it.img.naturalWidth; ce.nh = it.img.naturalHeight; ce.box = { ...cropOf(it) }; ce.r = it.cropR ?? (cellR || 0); if (!it.crop && cellR) fitRatio();
   const k = Math.min(1, 1600 / Math.max(ce.nw, ce.nh)); cCv.width = Math.round(ce.nw * k); cCv.height = Math.round(ce.nh * k);
   cCv.getContext('2d').drawImage(it.img, 0, 0, cCv.width, cCv.height); drawRatios(); $('cropEd').hidden = false; requestAnimationFrame(placeBox); }
 function drawRatios() { const g = $('ratios'); g.textContent = '';
-  RATIOS.forEach(([label, r]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.setAttribute('aria-pressed', String(ce.r === r));
+  (ce.cellR ? [['Fit space', ce.cellR], ...RATIOS] : RATIOS).forEach(([label, r]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.setAttribute('aria-pressed', String(ce.r === r));
     b.onclick = () => { ce.r = r; fitRatio(); drawRatios(); placeBox(); }; g.append(b); }); }
 function fitRatio() { const r = ratioVal(ce.r); if (!r) return; const b = ce.box, cx = b.x + b.w / 2, cy = b.y + b.h / 2;
-  let w = Math.min(ce.nw, ce.nh * r), h = w / r; w *= 0.9; h *= 0.9; if (b.w * b.h > 0) { const a = Math.min(b.w / w, b.h / h, 1 / 0.9); w *= a; h *= a; }
+  const w = Math.min(ce.nw, ce.nh * r), h = w / r;   // largest box of that shape, kept around the current centre
   ce.box = { x: Math.max(0, Math.min(ce.nw - w, cx - w / 2)), y: Math.max(0, Math.min(ce.nh - h, cy - h / 2)), w, h }; }
 function scaleK() { return cCv.getBoundingClientRect().width / ce.nw; }
 function placeBox() { const r = cCv.getBoundingClientRect(), ar = cArea.getBoundingClientRect(), k = r.width / ce.nw, b = ce.box;
@@ -1120,9 +1126,9 @@ cBox.onpointerdown = e => { e.preventDefault(); const h = e.target.dataset.h || 
   cBox.onpointerup = () => { cBox.onpointermove = null; }; };
 $('cReset').onclick = () => { ce.r = 0; ce.box = { x: 0, y: 0, w: ce.nw, h: ce.nh }; drawRatios(); placeBox(); };
 $('cCancel').onclick = () => { $('cropEd').hidden = true; };
-$('cDone').onclick = () => { const it = imgs[ce.i], b = ce.box, full = b.x < 1 && b.y < 1 && b.w > ce.nw - 2 && b.h > ce.nh - 2;
+$('cDone').onclick = () => { const it = ce.it, b = ce.box, full = b.x < 1 && b.y < 1 && b.w > ce.nw - 2 && b.h > ce.nh - 2;
   it.crop = full ? null : { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.w), h: Math.round(b.h) }; it.cropR = full ? 0 : ce.r;
-  $('cropEd').hidden = true; sel = ce.i; refresh(); };
+  $('cropEd').hidden = true; ce.done && ce.done(); };
 addEventListener('resize', () => { if (!$('cropEd').hidden) placeBox(); });
 // ---------- events ----------
 const drop = $('drop');
