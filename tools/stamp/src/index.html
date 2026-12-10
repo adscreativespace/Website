@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ADS Render Stamp</title>
-<meta name="claude:search" content="A studio tool that stamps an architecture firm's brand frame onto rendered images. Drop in renders or site photos, type the project name, client and location, tick whether to add a faint glass watermark logo and project details, then download each framed image, all of them as a ZIP, or one full-resolution PDF, with sliders for bottom band darkness and watermark strength and size and a choice of output size. A second tab merges several PDFs and images into one PDF with reordering and page rotation, and a third scans paper documents with the phone camera into a cropped, cleaned PDF, like a document scanner app. Dark studio-style interface with a large live preview. Also known as a watermark tool or batch image branding tool.">
+<meta name="claude:search" content="A studio tool that stamps an architecture firm's brand frame onto rendered images. Drop in renders or site photos, type the project name, client and location, tick whether to add a faint glass watermark logo and project details, then download each framed image as JPG, PNG, WebP or TIFF, all of them as a ZIP, or one full-resolution PDF, with sliders for bottom band darkness and watermark strength and size and a choice of output size. A second tab merges several PDFs and images into one PDF with reordering and page rotation, and a third scans paper documents with the phone camera into a cropped, cleaned PDF, like a document scanner app. Dark studio-style interface with a large live preview. Also known as a watermark tool or batch image branding tool.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap">
 <style>
@@ -84,6 +84,8 @@ input:focus-visible,button:focus-visible,.chk input:focus-visible{outline:2px so
 .btn.pri{background:var(--gold);border-color:var(--gold);color:#1a1a1a}
 .btn:disabled{opacity:.45;cursor:default}
 .status{font-size:14px;color:var(--mute);margin-left:auto}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.mini{display:grid;gap:4px;font-size:13px;color:var(--mute)}.mini .sel{width:100%}
 .sel{min-height:44px;font-size:15px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid}
@@ -103,16 +105,20 @@ input:focus-visible,button:focus-visible,.chk input:focus-visible{outline:2px so
     <input type="file" id="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
   </div>
   <p class="status" id="status">Sample preview — add your images</p>
-  <div class="bar act">
+  <div class="bar act two">
     <button class="btn" id="add">+ Add<span class="lg"> images</span></button>
-    <button class="btn pri" id="all" disabled><span class="lg">Download all </span>ZIP</button>
-    <button class="btn pri" id="pdf" disabled><span class="lg">Download </span>PDF</button>
+    <button class="btn pri" id="dlGo" disabled>Download <span id="dlWhat">image</span></button>
   </div>
   <div class="fallback" id="fb" hidden></div>
   <div class="strip" id="strip"></div>
+  <div class="dl">
+    <label class="mini">Download as<select class="sel" id="dlType"><option value="image">Image</option><option value="pdf">PDF</option><option value="zip">ZIP (all images)</option></select></label>
+    <label class="mini" id="fmtBox">Image type<select class="sel" id="outFmt"><option value="jpg">JPG</option><option value="jpeg">JPEG</option><option value="png">PNG</option><option value="webp">WebP</option><option value="tiff">TIFF (print)</option></select></label>
+    <label class="mini" id="pageBox" hidden>PDF page<select class="sel" id="pdfSize"><option value="image">Same as image</option><option value="a4">A4</option><option value="a3">A3</option></select></label>
+    <label class="mini" id="qBox">Quality<select class="sel" id="dlQ"><option value="high">High quality</option><option value="small">Compressed</option></select></label>
+    <label class="mini">Size<select class="sel" id="outSize"><option value="0">Original size</option><option value="3840">4K · 3840 px</option><option value="2560">2560 px</option><option value="1920">Full HD · 1920</option><option value="1600">WhatsApp · 1600</option><option value="1080">Instagram · 1080</option></select></label>
+  </div>
   <div class="bar sec">
-    <select class="sel" id="outSize" aria-label="Output image size"><option value="0">Original size</option><option value="3840">4K · 3840 px</option><option value="2560">2560 px</option><option value="1920">Full HD · 1920</option><option value="1600">WhatsApp · 1600</option><option value="1080">Instagram · 1080</option></select>
-    <select class="sel" id="pdfSize" aria-label="PDF page size"><option value="image">PDF: image size</option><option value="a4">PDF: A4</option><option value="a3">PDF: A3</option></select>
     <button class="btn" id="toMerge" disabled>Send to Merge</button>
     <button class="btn" id="clear" disabled>Clear</button>
   </div>
@@ -231,7 +237,7 @@ p.status{margin:0;text-align:right}
   .bar.act{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:14;margin:0;padding:8px 12px;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .bar.act.two{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bar.act .btn{padding:8px 6px;min-height:46px;font-size:15px}
-  .bar.sec{gap:8px}.bar.sec .sel{flex:1 1 45%}.bar.sec .btn{flex:1}
+  .bar.sec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.bar.sec .sel,.bar.sec .btn{width:100%;white-space:nowrap}
   .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:4px}
   .strip .card{flex:0 0 150px;scroll-snap-align:start}
   .card .in{padding:6px}.card input{font-size:14px}
@@ -265,7 +271,7 @@ p.status{margin:0;text-align:right}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script>
 {
-const APP_VERSION = '1.7.0', UPDATES = [["1.7.0", "10 Dec 2026", ["Separate slider for the bottom band's darkness (0–100%, default 63%).", "Update log: tap the version number at the bottom to see what changed."]], ["1.6.0", "10 Dec 2026", ["Watermark strength slider (5–200%, default 33%) and watermark size slider (15–90% of the width, default 42%).", "Output size: Original, 4K, 2560, Full HD, WhatsApp (1600) or Instagram (1080). Applies to single images, ZIP and PDF."]], ["1.5.0", "10 Dec 2026", ["Scan to PDF: OpenCV page finder, which finds the page on busy or bright backgrounds, white-on-white and in uneven light."]], ["1.4.0", "10 Dec 2026", ["Scan to PDF: better page finding, and the corner screen opens by itself when the edges aren't clear."]], ["1.3.0", "10 Dec 2026", ["Phone layout: bottom tab bar, main buttons fixed at the bottom, preview first."]], ["1.2.0", "10 Dec 2026", ["Scan to PDF tab: camera or gallery, auto crop and straighten, Clean / Original / Greyscale / B&W, \"Scanned with ADS\" mark.", "Installable on Android and iPhone; works offline."]], ["1.1.0", "10 Dec 2026", ["Download PDF of framed renders at full resolution (image size, A4 or A3).", "Merge PDFs tab: PDFs and images, reorder, turn pages, all landscape or portrait."]], ["1.0.0", "10 Dec 2026", ["ADS brand frame on renders and site photos: glass watermark, project details and \"Artistic impression\" note as checkboxes; view names from file names; ZIP download; settings remembered."]]];
+const APP_VERSION = '1.9.0', UPDATES = [["1.9.0", "10 Dec 2026", ["One Download button with choices: Download as Image, PDF or ZIP; then Image type (JPG, JPEG, PNG, WebP, TIFF) or PDF page (same as image, A4, A3); Quality: High or Compressed; and Size."]], ["1.8.0", "10 Dec 2026", ["Download Image button (one image, or each image when there are several); ZIP moved under your images as All as ZIP.", "Image format: JPG, JPEG, PNG, WebP or TIFF (300 dpi, uncompressed, for print). PDF pages stay JPEG."]], ["1.7.0", "10 Dec 2026", ["Separate slider for the bottom band's darkness (0–100%, default 63%).", "Update log: tap the version number at the bottom to see what changed."]], ["1.6.0", "10 Dec 2026", ["Watermark strength slider (5–200%, default 33%) and watermark size slider (15–90% of the width, default 42%).", "Output size: Original, 4K, 2560, Full HD, WhatsApp (1600) or Instagram (1080). Applies to single images, ZIP and PDF."]], ["1.5.0", "10 Dec 2026", ["Scan to PDF: OpenCV page finder, which finds the page on busy or bright backgrounds, white-on-white and in uneven light."]], ["1.4.0", "10 Dec 2026", ["Scan to PDF: better page finding, and the corner screen opens by itself when the edges aren't clear."]], ["1.3.0", "10 Dec 2026", ["Phone layout: bottom tab bar, main buttons fixed at the bottom, preview first."]], ["1.2.0", "10 Dec 2026", ["Scan to PDF tab: camera or gallery, auto crop and straighten, Clean / Original / Greyscale / B&W, \"Scanned with ADS\" mark.", "Installable on Android and iPhone; works offline."]], ["1.1.0", "10 Dec 2026", ["Download PDF of framed renders at full resolution (image size, A4 or A3).", "Merge PDFs tab: PDFs and images, reorder, turn pages, all landscape or portrait."]], ["1.0.0", "10 Dec 2026", ["ADS brand frame on renders and site photos: glass watermark, project details and \"Artistic impression\" note as checkboxes; view names from file names; ZIP download; settings remembered."]]];
 const $ = id => document.getElementById(id);
 const GOLD = '#C59D5F', F = 'Montserrat, sans-serif';
 const imgs = []; let sel = -1, dl = null;
@@ -273,7 +279,7 @@ const logoW = new Image(); logoW.src = LOGO_WHITE;
 const logoG = new Image(); logoG.src = LOGO_GLASS;
 
 // ---------- settings (remembered) ----------
-const ids = ['fProj','fClient','fLoc','glassOp','glassSz','outSize','bandOp'], chks = ['optGlass','optProj','optNote','optView'];
+const ids = ['fProj','fClient','fLoc','glassOp','glassSz','outSize','bandOp','outFmt','dlType','dlQ','pdfSize'], chks = ['optGlass','optProj','optNote','optView'];
 try { const s = JSON.parse(localStorage.getItem('adsStamp') || '{}');
   ids.forEach(i => { if (s[i] != null) $(i).value = s[i]; });
   chks.forEach(i => { if (s[i] != null) $(i).checked = s[i]; }); } catch (e) {}
@@ -376,7 +382,7 @@ function addFiles(list) {
 }
 function refresh() {
   $('hint').hidden = imgs.length > 0;
-  $('all').disabled = $('clear').disabled = $('pdf').disabled = $('toMerge').disabled = !imgs.length;
+  $('clear').disabled = $('toMerge').disabled = $('dlGo').disabled = !imgs.length; dlUi();
   $('status').textContent = imgs.length ? `${imgs.length} image${imgs.length > 1 ? 's' : ''} ready` : 'Sample preview — add your images';
   const strip = $('strip'); strip.textContent = '';
   imgs.forEach((it, i) => {
@@ -397,11 +403,34 @@ function markSel() { [...$('strip').children].forEach((c, i) => c.classList.togg
 // ---------- export (full resolution) ----------
 const slug = s => s.replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '_');
 function outName(it, i) { const o = opts(); const parts = [o.name, it.view].filter(Boolean).map(slug).filter(Boolean);
-  return (parts.length ? parts.join('_') : slug(it.name.replace(/\.[^.]+$/, ''))) + (o.glass ? '_ADS_WM' : '_ADS') + '.jpg'; }
-function render(it) { const cap = +$('outSize').value, k = cap ? Math.min(1, cap / Math.max(it.img.naturalWidth, it.img.naturalHeight)) : 1;
+  return (parts.length ? parts.join('_') : slug(it.name.replace(/\.[^.]+$/, ''))) + (o.glass ? '_ADS_WM' : '_ADS') + '.' + $('outFmt').value; }
+function frameCanvas(it, pdf) { const cap = +$('outSize').value || (pdf && $('dlQ').value === 'small' ? 2000 : 0), k = cap ? Math.min(1, cap / Math.max(it.img.naturalWidth, it.img.naturalHeight)) : 1;
   const W = Math.round(it.img.naturalWidth * k), H = Math.round(it.img.naturalHeight * k), c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(it.img, 0, 0, W, H); stamp(x, W, H, opts(), it.view);
-  return new Promise(r => c.toBlob(b => r(b), 'image/jpeg', 0.95)); }
+  return c; }
+const Q = () => $('dlQ').value === 'small' ? 0.72 : 0.95;
+const jpegOf = c => new Promise(r => c.toBlob(b => r(b), 'image/jpeg', Q()));
+const render = it => jpegOf(frameCanvas(it, true));            // PDF and Merge always use JPEG pages
+// uncompressed baseline TIFF (RGB, 8 bit, 300 dpi): opens in Photoshop, Windows Photos, print shops
+function tiffOf(c) {
+  const W = c.width, H = c.height, px = c.getContext('2d').getImageData(0, 0, W, H).data, n = W * H * 3, tags = 13;
+  const ifd = 8, ifdLen = 2 + tags * 12 + 4, bps = ifd + ifdLen, res = bps + 6, data = res + 16, buf = new ArrayBuffer(data + n), v = new DataView(buf), u8 = new Uint8Array(buf);
+  v.setUint16(0, 0x4949); v.setUint16(2, 42, true); v.setUint32(4, ifd, true); v.setUint16(ifd, tags, true);
+  let o = ifd + 2; const T = (tag, type, count, val) => { v.setUint16(o, tag, true); v.setUint16(o + 2, type, true); v.setUint32(o + 4, count, true);
+    if (type === 3 && count === 1) v.setUint16(o + 8, val, true); else v.setUint32(o + 8, val, true); o += 12; };
+  T(256, 4, 1, W); T(257, 4, 1, H); T(258, 3, 3, bps); T(259, 3, 1, 1); T(262, 3, 1, 2); T(273, 4, 1, data); T(277, 3, 1, 3);
+  T(278, 4, 1, H); T(279, 4, 1, n); T(282, 5, 1, res); T(283, 5, 1, res + 8); T(284, 3, 1, 1); T(296, 3, 1, 2); v.setUint32(o, 0, true);
+  for (let i = 0; i < 3; i++) v.setUint16(bps + i * 2, 8, true);
+  v.setUint32(res, 300, true); v.setUint32(res + 4, 1, true); v.setUint32(res + 8, 300, true); v.setUint32(res + 12, 1, true);
+  for (let i = 0, j = data; i < W * H; i++, j += 3) { u8[j] = px[i * 4]; u8[j + 1] = px[i * 4 + 1]; u8[j + 2] = px[i * 4 + 2]; }
+  return new Blob([buf], { type: 'image/tiff' });
+}
+function encode(c) { const f = $('outFmt').value;
+  if (f === 'tiff') return Promise.resolve(tiffOf(c));
+  if (f === 'png') return new Promise(r => c.toBlob(r, 'image/png'));
+  if (f === 'webp') return new Promise(r => c.toBlob(r, 'image/webp', Q()));
+  return jpegOf(c); }
+const renderOut = it => encode(frameCanvas(it));
 
 // ---------- PDF helpers (pdf-lib embeds the JPEG bytes as they are: no resampling, no re-compression) ----------
 const PX2PT = 72 / 150;                       // image pages are sized at 150 dpi: every pixel kept
@@ -416,29 +445,32 @@ async function addImagePage(doc, bytes, isPng, size) {
 }
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 function newDoc(title) { const doc = PDFLib.PDFDocument.create(); return doc.then(d => { d.setTitle(title); d.setAuthor("Atish Dipankar'S Creative Space"); d.setCreator('ADS Render Stamp'); return d; }); }
-function uniq(names) { const seen = {}; return names.map(n => { if (!seen[n]) { seen[n] = 1; return n; } return n.replace(/\.jpg$/, `_${++seen[n]}.jpg`); }); }
+function uniq(names) { const seen = {}; return names.map(n => { if (!seen[n]) { seen[n] = 1; return n; } return n.replace(/(\.\w+)$/, `_${++seen[n]}$1`); }); }
 
 async function offer(filename, blob, st = 'status') {
   if (!window.claude) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); $(st).textContent = 'Saved ' + filename; return; }
   if (dl) { try { await dl.save({ filename, data: blob }); $(st).textContent = 'Saved ' + filename; return; }
     catch (e) { if (e && e.code === 'declined') { $(st).textContent = 'Download cancelled'; return; }
       if (e && e.code === 'rate_limited') { $(st).textContent = 'One moment — try again'; return; } } }
-  if (st !== 'status' || blob.type !== 'image/jpeg') { $(st).textContent = 'Downloads aren’t available in this view — open the page from your Claude sidebar in a browser'; return; }
+  if (st !== 'status' || !/^image\/(jpeg|png|webp)$/.test(blob.type)) { $(st).textContent = 'Downloads aren’t available in this view — open the page from your Claude sidebar in a browser'; return; }
   // fallback: show the file so it can be saved by long-press / right-click
   const fb = $('fb'); fb.hidden = false; fb.textContent = 'Downloads aren’t available here. Right-click (or long-press) the image below and choose Save: ' + filename;
-  if (blob.type === 'image/jpeg') { const im = document.createElement('img'); im.src = URL.createObjectURL(blob); im.alt = filename; fb.append(im); }
+  if (/^image\//.test(blob.type)) { const im = document.createElement('img'); im.src = URL.createObjectURL(blob); im.alt = filename; fb.append(im); }
 }
-async function saveOne(i) { $('status').textContent = 'Preparing…'; const b = await render(imgs[i]); offer(outName(imgs[i], i), b); }
-$('all').onclick = async () => {
+async function saveOne(i) { $('status').textContent = 'Preparing…'; const b = await renderOut(imgs[i]); await offer(outName(imgs[i], i), b); }
+const saveImages = async () => { const names = uniq(imgs.map(outName));
+  for (let i = 0; i < imgs.length; i++) { $('status').textContent = `Saving ${i + 1} of ${imgs.length}…`; await offer(names[i], await renderOut(imgs[i])); await new Promise(r => setTimeout(r, 400)); }
+  if (imgs.length > 1) $('status').textContent = `${imgs.length} images saved`; };
+const saveZip = async () => {
   if (!window.JSZip) { $('status').textContent = 'ZIP library did not load — use Download on each image'; return; }
   const zip = new JSZip(), names = uniq(imgs.map(outName));
-  for (let i = 0; i < imgs.length; i++) { $('status').textContent = `Framing ${i + 1} of ${imgs.length}…`; zip.file(names[i], await render(imgs[i])); }
+  for (let i = 0; i < imgs.length; i++) { $('status').textContent = `Framing ${i + 1} of ${imgs.length}…`; zip.file(names[i], await renderOut(imgs[i])); }
   $('status').textContent = 'Packing ZIP…';
   const blob = await zip.generateAsync({ type: 'blob' });
   const o = opts(); offer((slug(o.name) || 'ADS_Renders') + (o.glass ? '_Watermarked' : '_Framed') + '.zip', blob);
 };
 
-$('pdf').onclick = async () => {
+const savePdf = async () => {
   if (!window.PDFLib) { $('status').textContent = 'PDF library did not load — check your connection and reload'; return; }
   const o = opts(), doc = await newDoc(o.name || 'ADS Renders');
   for (let i = 0; i < imgs.length; i++) { $('status').textContent = `Adding page ${i + 1} of ${imgs.length}…`;
@@ -447,7 +479,7 @@ $('pdf').onclick = async () => {
   const bytes = await doc.save();
   offer((slug(o.name) || 'ADS_Renders') + (o.glass ? '_Watermarked' : '') + '.pdf', new Blob([bytes], { type: 'application/pdf' }));
 };
-$('toMerge').onclick = async () => { const names = uniq(imgs.map(outName));
+$('toMerge').onclick = async () => { const names = uniq(imgs.map(outName)).map(n => n.replace(/\.\w+$/, '.jpg'));
   for (let i = 0; i < imgs.length; i++) { $('status').textContent = `Framing ${i + 1} of ${imgs.length}…`;
     mitems.push({ name: names[i], kind: 'jpg', bytes: new Uint8Array(await (await render(imgs[i])).arrayBuffer()), pages: 1, rot: 0 }); }
   $('status').textContent = `${imgs.length} framed image${imgs.length > 1 ? 's' : ''} sent to Merge`; drawMerge(); location.hash = 'merge'; };
@@ -809,6 +841,13 @@ function route() { const v = location.hash === '#merge' ? 'Merge' : location.has
   for (const n of ['Stamp', 'Merge', 'Scan']) { $('v' + n).hidden = n !== v; if (n === v) $('t' + n).setAttribute('aria-current', 'page'); else $('t' + n).removeAttribute('aria-current'); } }
 window.addEventListener('hashchange', route); route(); drawMerge(); drawScans();
 
+
+// one Download button: what to make comes from "Download as"
+function dlUi() { const t = $('dlType').value, f = $('outFmt').value;
+  $('fmtBox').hidden = t === 'pdf'; $('pageBox').hidden = t !== 'pdf';
+  $('qBox').hidden = t !== 'pdf' && !/^(jpg|jpeg|webp)$/.test(f);
+  $('dlWhat').textContent = t === 'pdf' ? 'PDF' : t === 'zip' ? 'ZIP' : 'image' + (imgs.length > 1 ? 's' : ''); }
+$('dlGo').onclick = () => { const t = $('dlType').value; return t === 'pdf' ? savePdf() : t === 'zip' ? saveZip() : saveImages(); };
 // ---------- events ----------
 const drop = $('drop');
 drop.onclick = () => $('file').click(); $('add').onclick = () => $('file').click();
@@ -817,7 +856,7 @@ drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
 drop.ondragleave = () => drop.classList.remove('over');
 drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); addFiles(e.dataTransfer.files); };
 $('clear').onclick = () => { imgs.forEach(it => URL.revokeObjectURL(it.url)); imgs.length = 0; sel = -1; $('fb').hidden = true; $('fb').textContent = ''; refresh(); };
-const sync = () => { $('fields').classList.toggle('off', !$('optProj').checked); $('glassRow').hidden = $('glassRow2').hidden = !$('optGlass').checked; $('glassOut').textContent = $('glassOp').value + '%'; $('glassSzOut').textContent = $('glassSz').value + '%'; $('bandOut').textContent = $('bandOp').value + '%'; save(); drawPreview(); };
+const sync = () => { dlUi(); $('fields').classList.toggle('off', !$('optProj').checked); $('glassRow').hidden = $('glassRow2').hidden = !$('optGlass').checked; $('glassOut').textContent = $('glassOp').value + '%'; $('glassSzOut').textContent = $('glassSz').value + '%'; $('bandOut').textContent = $('bandOp').value + '%'; save(); drawPreview(); };
 [...ids, ...chks].forEach(i => { $(i).addEventListener('input', sync); $(i).addEventListener('change', sync); });
 sync();
 document.fonts.load(font(24, 600)).then(() => Promise.all([document.fonts.load(font(16, 500, 1)), document.fonts.load(font(14, 400)), document.fonts.load(font(21, 500))])).then(drawPreview).catch(drawPreview);

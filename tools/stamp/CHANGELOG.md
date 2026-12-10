@@ -3,6 +3,13 @@
 Installed app: adscreativespace.com/tools/stamp/ · PC file: ADS Render Stamp.html · claude.ai artifact "ADS Render Stamp".
 Source: tools/stamp/src (build with build_offline.py).
 
+## v1.9.0 — 10 Dec 2026
+- One Download button with choices: Download as Image, PDF or ZIP; then Image type (JPG, JPEG, PNG, WebP, TIFF) or PDF page (same as image, A4, A3); Quality: High or Compressed; and Size.
+
+## v1.8.0 — 10 Dec 2026
+- Download Image button (one image, or each image when there are several); ZIP moved under your images as All as ZIP.
+- Image format: JPG, JPEG, PNG, WebP or TIFF (300 dpi, uncompressed, for print). PDF pages stay JPEG.
+
 ## v1.7.0 — 10 Dec 2026
 - Separate slider for the bottom band's darkness (0–100%, default 63%).
 - Update log: tap the version number at the bottom to see what changed.
