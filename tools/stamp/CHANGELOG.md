@@ -3,6 +3,9 @@
 Installed app: adscreativespace.com/tools/stamp/ · PC file: ADS Render Stamp.html · claude.ai artifact "ADS Render Stamp".
 Source: tools/stamp/src (build with build_offline.py).
 
+## v1.16.0 — 10 Dec 2026
+- Collage: Glass watermark checkbox, with its own strength (5–200%) and size sliders. It sits across the photos, not the text.
+
 ## v1.15.0 — 10 Dec 2026
 - Search & copyright info inside images (JPG, PNG, TIFF; also PDF and collages): title, description, keywords, author, copyright, website and location, in the standard XMP/IPTC and EXIF fields that Google Images, Windows and Photoshop read.
 - Search-friendly file names, e.g. master-bedroom-rudrani-regency-gangarampur-ads-creative-space.jpg. Extra keywords field. On by default; one checkbox to turn off.
