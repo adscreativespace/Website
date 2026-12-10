@@ -3,6 +3,9 @@
 Installed app: adscreativespace.com/tools/stamp/ · PC file: ADS Render Stamp.html · claude.ai artifact "ADS Render Stamp".
 Source: tools/stamp/src (build with build_offline.py).
 
+## v1.13.0 — 10 Dec 2026
+- Drag to arrange: Stamp images (sets PDF/ZIP order), Collage photos, Scan pages and the Merge list. On a phone, hold for a moment, then drag. In the Collage preview, drag a photo onto another to swap them.
+
 ## v1.12.0 — 10 Dec 2026
 - New Collage tab: 1–6 photos in ready layouts, Heading / Sub-heading / Details text at the top or bottom, Dark or Light look, ADS footer. Sizes Portrait 4:5, Square, Story 9:16, Wide 1.91:1 and 16:9 at 2048 px for Instagram, Facebook and WhatsApp. Use Stamp images brings over your stamped photos with their crops.
 
