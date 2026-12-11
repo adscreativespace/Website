@@ -3,6 +3,9 @@
 Installed app: adscreativespace.com/tools/stamp/ · PC file: ADS Render Stamp.html · claude.ai artifact "ADS Render Stamp".
 Source: tools/stamp/src (build with build_offline.py).
 
+## v1.21.1 — 12 Dec 2026
+- Sign in to ADS OS: Forgot password? sends a reset link to your email. Open it on the phone and set the new password right here; it works in ADS OS too.
+
 ## v1.21.0 — 12 Dec 2026
 - Connected to ADS OS. Pick project (top of the Stamp and Scan tabs): sign in once with your ADS OS email and password, choose a project, and its name, client, location and type fill in by themselves.
 - Send to ADS OS (Stamp tab): stamped renders go into that project's Documents › Renders, as images or one PDF, following Download as.
