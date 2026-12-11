@@ -3,6 +3,9 @@
 Installed app: adscreativespace.com/tools/stamp/ · PC file: ADS Render Stamp.html · claude.ai artifact "ADS Render Stamp".
 Source: tools/stamp/src (build with build_offline.py).
 
+## v1.20.2 — 11 Dec 2026
+- WhatsApp Status with Fill the frame: the ADS band now sits at the very bottom of the picture, like a normal post, instead of floating above the photo. Instagram and Facebook stories still lift it just above their message bar.
+
 ## v1.20.1 — 11 Dec 2026
 - Social media, Fill the frame: drag the photo in the preview to choose which part of the render shows in the post or story. Centre puts it back in the middle. Each image keeps its own position for download, PDF and ZIP.
 
