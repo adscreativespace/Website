@@ -1,0 +1,5 @@
+# The live site (adscreativespace.com) is served by GitHub Pages, not Netlify.
+# Netlify only kept a duplicate copy, and each copy used free-plan credits.
+# "exit 0" tells Netlify to skip every build, so no credits are used.
+[build]
+  ignore = "exit 0"
