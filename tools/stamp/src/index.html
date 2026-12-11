@@ -42,6 +42,25 @@ input:focus-visible,button:focus-visible,.chk input:focus-visible{outline:2px so
 .rng input{width:100%;accent-color:var(--gold);height:32px}.rng0{margin-left:0}
 .fields.off{opacity:.4;pointer-events:none}
 .note{font-size:13px;color:var(--mute);margin:0}
+/* ADS OS link */
+.osbox{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:10px 12px;background:var(--panel)}
+.osbox b{font-size:13px;color:var(--goldink);font-weight:600}
+.osbox .osl{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.osbox .osl small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.osbox .btn{min-height:38px;padding:6px 12px;font-size:14px;grid-row:1/3;grid-column:2}
+.osopts{display:grid;gap:8px}
+dialog.osd{border:1px solid var(--line);border-radius:14px;padding:0;width:min(520px,94vw);max-height:86vh;background:var(--panel);color:var(--ink)}
+dialog.osd::backdrop{background:rgba(0,0,0,.55)}
+.osd form,.osd .in{display:grid;gap:10px;padding:16px}
+.osd h3{margin:0;font-size:18px}
+.osd input{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;font:inherit;background:var(--bg);color:var(--ink)}
+.osd ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:52vh;overflow:auto}
+.osd li button{width:100%;text-align:left;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:9px 12px;cursor:pointer;font:inherit}
+.osd li button b{display:block;font-size:15px}.osd li button span{font-size:12px;color:var(--mute)}
+.osd li button.on{border-color:var(--gold);box-shadow:inset 3px 0 0 var(--gold)}
+.osd .row{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.osd .err{color:#c0392b;font-size:14px;margin:0}
+.linkb{background:none;border:0;padding:0;color:var(--goldink);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px}
 </style>
 <header class="top"><h1>ADS Render Stamp</h1><p>Your brand frame on every render. Images and PDFs stay on your device.</p></header>
 <style>
@@ -53,6 +72,7 @@ input:focus-visible,button:focus-visible,.chk input:focus-visible{outline:2px so
 <nav class="tabs"><a href="#stamp" id="tStamp"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15h18"/></svg><span>Stamp<span class="lg"> renders</span></span></a><a href="#collage" id="tCollage"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="1"/><rect x="13" y="3" width="8" height="6" rx="1"/><rect x="13" y="11" width="8" height="10" rx="1"/><rect x="3" y="15" width="8" height="6" rx="1"/></svg><span>Collage</span></a><a href="#merge" id="tMerge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v8"/><path d="M5 7h7l4 4v10H5z"/></svg><span>Merge<span class="lg"> PDFs</span></span></a><a href="#scan" id="tScan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><path d="M8 12h8"/></svg><span>Scan<span class="lg"> to PDF</span></span></a></nav>
 <main class="wrap" id="vStamp">
 <aside class="side">
+  <div class="osbox"><b>ADS OS project</b><span class="osl" data-osl>Not linked</span><button type="button" class="btn" data-ospick>Pick project</button></div>
   <h2>Stamp</h2>
   <label class="rng rng0"><span>Bottom band darkness <output id="bandOut">63%</output></span><input type="range" id="bandOp" min="0" max="100" step="1" value="63" aria-label="Bottom band darkness"></label>
   <label class="chk"><input type="checkbox" id="optGlass"><span>Glass watermark<small>Faint etched logo across the centre — for drafts and social media</small></span></label>
@@ -144,6 +164,7 @@ input:focus-visible,button:focus-visible,.chk input:focus-visible{outline:2px so
     <label class="mini" id="sizeBox">Size<select class="sel" id="outSize"><option value="0">Original size</option><option value="3840">4K · 3840 px</option><option value="2560">2560 px</option><option value="1920">Full HD · 1920</option><option value="2048">Facebook · 2048</option><option value="1600">WhatsApp · 1600</option><option value="1080">Instagram · 1080</option></select></label>
   </div>
   <div class="bar sec">
+    <button class="btn" id="osSendS" disabled>Send to ADS OS</button>
     <button class="btn" id="toMerge" disabled>Send to Merge</button>
     <button class="btn" id="clear" disabled>Clear</button>
   </div>
@@ -281,13 +302,18 @@ input:focus-visible,button:focus-visible,.chk input:focus-visible{outline:2px so
       <select class="sel" id="sSize"><option value="a4">A4</option><option value="orig">Same as scan</option></select></label>
     <label class="f">File name<input id="sName" autocomplete="off" placeholder="ADS_Scan"></label>
   </div>
+  <div class="osbox"><b>ADS OS project</b><span class="osl" data-osl>Not linked</span><button type="button" class="btn" data-ospick>Pick project</button></div>
+  <div class="osopts" id="osScanOpts">
+    <label class="f">Send to ADS OS as<select class="sel" id="osKind"><option value="bill">Bill / receipt: add to Expenses</option><option value="Agreements & quotations">Agreement or quotation</option><option value="Drawings">Drawing</option><option value="Approvals">Approval</option><option value="Bills & receipts">Bill / receipt: file only</option><option value="Other">Other document</option></select></label>
+    <label class="f" id="osNoteF">Shop and amount (optional)<input id="osNote" autocomplete="off" maxlength="120" placeholder="e.g. Sharma Hardware ₹2,450"></label>
+  </div>
   <label class="chk"><input type="checkbox" id="sMark" checked><span>"Scanned with ADS" mark<small>Small ADS logo and website at the bottom-right of every page</small></span></label>
   <p class="status" id="sStatus"></p>
   <div class="bar act two">
     <button class="btn" id="sMerge" disabled>Send to Merge</button>
     <button class="btn pri" id="sGo" disabled>Save PDF</button>
   </div>
-  <div class="bar sec"><button class="btn" id="sClear" disabled>Clear pages</button></div>
+  <div class="bar sec"><button class="btn" id="osSendC" disabled>Send to ADS OS</button><button class="btn" id="sClear" disabled>Clear pages</button></div>
 </section>
 <div class="ed" id="cropEd" hidden>
   <header><b>Crop</b><div class="ratios" id="ratios" role="group" aria-label="Crop shape"></div></header>
@@ -368,12 +394,13 @@ p.status{margin:0;text-align:right}
 </style>
 <footer class="foot">ADS Render Stamp · <button type="button" id="verBtn">v—</button></footer>
 <div class="log" id="logBox" hidden role="dialog" aria-label="Update log"><div><button class="btn x" id="logX">Close</button><h2>Update log</h2><div id="logList"></div></div></div>
+<dialog class="osd" id="osDlg" aria-label="ADS OS"><div id="osBody"></div></dialog>
 <script src="assets.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script>
 {
-const APP_VERSION = '1.20.3', UPDATES = [["1.20.3", "12 Dec 2026", ["Scan: the corner screen opens much less often. Close-up shots where the page fills the photo are now accepted when the edges are clear, instead of always asking you to check.", "Scan: if the outline it finds doesn't cover the middle of the photo (for example a printed picture on the page, not the page itself), it asks you to check the corners."]], ["1.20.2", "11 Dec 2026", ["WhatsApp Status with Fill the frame: the ADS band now sits at the very bottom of the picture, like a normal post, instead of floating above the photo. Instagram and Facebook stories still lift it just above their message bar."]], ["1.20.1", "11 Dec 2026", ["Social media, Fill the frame: drag the photo in the preview to choose which part of the render shows in the post or story. Centre puts it back in the middle. Each image keeps its own position for download, PDF and ZIP."]], ["1.20.0", "11 Dec 2026", ["Stamp: new Social media section. Pick Instagram, Facebook or WhatsApp, then Post or Story/Status, and every render comes out at the right size: 4:5 posts, 9:16 stories and status, square for WhatsApp chat and DP.", "By default the whole render shows, with the project name and type above it and your description below. Tick Fill the frame for an edge-to-edge photo instead. Stories keep text clear of the app's buttons at the top and bottom.", "File names end with the format, for example -instagram-post."]], ["1.19.1", "11 Dec 2026", ["Collage: Add photos and Use Stamp images now sit side by side."]], ["1.19.0", "11 Dec 2026", ["Collage: the preview is smaller on phones and the page scrolls normally when you swipe over it. To swap photos in the preview, hold one for a moment, then drag.", "Collage: × buttons to clear the heading, sub-heading or details, a Clear text button, and Remove all photos.", "Collage: settings in a clearer order: 1 Photos, 2 Text, 3 Design, 4 Save as. Tapping the empty preview opens your photos."]], ["1.18.3", "11 Dec 2026", ["Scan: the mark at the bottom of each page now reads \"Scanned with ADS Stamp app\"."]], ["1.18.2", "11 Dec 2026", ["Scan: much better at receipts and narrow slips on dark or textured surfaces like a car dashboard. Each outline it finds is now snapped onto the paper's real edge before it is judged, and a side that runs off the paper onto the table is rejected."]], ["1.18.1", "11 Dec 2026", ["Scan: if the page finder is still downloading (first use after an update, slow mobile data), the app no longer settles for rough corners. It checks every page again automatically as soon as the finder is ready."]], ["1.18.0", "11 Dec 2026", ["Scan: colours stay true. Clean document now whitens only the paper and removes shadows; photos, renders, coloured headers and stamps keep their real colour instead of fading.", "Scan: finds the page's corners far more reliably, including white or cream paper on a light table, bedsheet or marble, and pages in front of busy backgrounds. It no longer stops at a photo printed on the page.", "The page finder is downloaded once and kept on the phone, so automatic corners also work offline and on slow mobile data."]], ["1.17.0", "10 Dec 2026", ["Search info now comes from the project: Project type (Hotel, Residence, Hospital… pick or type) and a Description, alongside project name, view and location. Type adds keywords such as \"hotel interior design Gangarampur\" and goes into the file name. Collages use their Details text as the description."]], ["1.16.0", "10 Dec 2026", ["Collage: Glass watermark checkbox, with its own strength (5–200%) and size sliders. It sits across the photos, not the text."]], ["1.15.0", "10 Dec 2026", ["Search & copyright info inside images (JPG, PNG, TIFF; also PDF and collages): title, description, keywords, author, copyright, website and location, in the standard XMP/IPTC and EXIF fields that Google Images, Windows and Photoshop read.", "Search-friendly file names, e.g. master-bedroom-rudrani-regency-gangarampur-ads-creative-space.jpg. Extra keywords field. On by default; one checkbox to turn off."]], ["1.14.0", "10 Dec 2026", ["Collage crop: tap a photo in the collage preview, or Crop under its thumbnail, to choose which part shows. \"Fit space\" matches the exact shape of that photo's space; the other shapes are there too."]], ["1.13.0", "10 Dec 2026", ["Drag to arrange: Stamp images (sets PDF/ZIP order), Collage photos, Scan pages and the Merge list. On a phone, hold for a moment, then drag. In the Collage preview, drag a photo onto another to swap them."]], ["1.12.0", "10 Dec 2026", ["New Collage tab: 1–6 photos in ready layouts, Heading / Sub-heading / Details text at the top or bottom, Dark or Light look, ADS footer. Sizes Portrait 4:5, Square, Story 9:16, Wide 1.91:1 and 16:9 at 2048 px for Instagram, Facebook and WhatsApp. Use Stamp images brings over your stamped photos with their crops."]], ["1.11.0", "10 Dec 2026", ["Facebook: crop shapes 1.91:1 FB wide (landscape post) and FB cover (1640×624), plus Size Facebook · 2048, the largest Facebook keeps sharp. Post shapes renamed: 1:1 Post, 4:5 Post, 9:16 Story (Instagram and Facebook)."]], ["1.10.0", "10 Dec 2026", ["Crop: tap Crop under any image. Drag the box or its corners; shapes Free, Original, 16:9, 4:3, 3:2, 1:1, 4:5 (Instagram portrait), 9:16 (Story). The frame is added after cropping, at full resolution."]], ["1.9.1", "10 Dec 2026", ["Fixed: the Watermark size slider had no effect, and the Project details, Artistic impression and Show view name checkboxes weren't applied, since v1.6.0."]], ["1.9.0", "10 Dec 2026", ["One Download button with choices: Download as Image, PDF or ZIP; then Image type (JPG, JPEG, PNG, WebP, TIFF) or PDF page (same as image, A4, A3); Quality: High or Compressed; and Size."]], ["1.8.0", "10 Dec 2026", ["Download Image button (one image, or each image when there are several); ZIP moved under your images as All as ZIP.", "Image format: JPG, JPEG, PNG, WebP or TIFF (300 dpi, uncompressed, for print). PDF pages stay JPEG."]], ["1.7.0", "10 Dec 2026", ["Separate slider for the bottom band's darkness (0–100%, default 63%).", "Update log: tap the version number at the bottom to see what changed."]], ["1.6.0", "10 Dec 2026", ["Watermark strength slider (5–200%, default 33%) and watermark size slider (15–90% of the width, default 42%).", "Output size: Original, 4K, 2560, Full HD, WhatsApp (1600) or Instagram (1080). Applies to single images, ZIP and PDF."]], ["1.5.0", "10 Dec 2026", ["Scan to PDF: OpenCV page finder, which finds the page on busy or bright backgrounds, white-on-white and in uneven light."]], ["1.4.0", "10 Dec 2026", ["Scan to PDF: better page finding, and the corner screen opens by itself when the edges aren't clear."]], ["1.3.0", "10 Dec 2026", ["Phone layout: bottom tab bar, main buttons fixed at the bottom, preview first."]], ["1.2.0", "10 Dec 2026", ["Scan to PDF tab: camera or gallery, auto crop and straighten, Clean / Original / Greyscale / B&W, \"Scanned with ADS\" mark.", "Installable on Android and iPhone; works offline."]], ["1.1.0", "10 Dec 2026", ["Download PDF of framed renders at full resolution (image size, A4 or A3).", "Merge PDFs tab: PDFs and images, reorder, turn pages, all landscape or portrait."]], ["1.0.0", "10 Dec 2026", ["ADS brand frame on renders and site photos: glass watermark, project details and \"Artistic impression\" note as checkboxes; view names from file names; ZIP download; settings remembered."]]];
+const APP_VERSION = '1.21.0', UPDATES = [["1.21.0", "12 Dec 2026", ["Connected to ADS OS. Pick project (top of the Stamp and Scan tabs): sign in once with your ADS OS email and password, choose a project, and its name, client, location and type fill in by themselves.", "Send to ADS OS (Stamp tab): stamped renders go into that project's Documents › Renders, as images or one PDF, following Download as.", "Send to ADS OS (Scan tab): choose what the scan is. A bill or receipt waits in ADS OS › Expenses › Bills to enter until you record the payment; agreements, drawings and approvals are filed in the project's Documents.", "ADS OS projects have an Open in ADS Render Stamp button that opens the app with that project already picked.", "Linking needs internet; stamping, scanning and saving still work offline."]], ["1.20.3", "12 Dec 2026", ["Scan: the corner screen opens much less often. Close-up shots where the page fills the photo are now accepted when the edges are clear, instead of always asking you to check.", "Scan: if the outline it finds doesn't cover the middle of the photo (for example a printed picture on the page, not the page itself), it asks you to check the corners."]], ["1.20.2", "11 Dec 2026", ["WhatsApp Status with Fill the frame: the ADS band now sits at the very bottom of the picture, like a normal post, instead of floating above the photo. Instagram and Facebook stories still lift it just above their message bar."]], ["1.20.1", "11 Dec 2026", ["Social media, Fill the frame: drag the photo in the preview to choose which part of the render shows in the post or story. Centre puts it back in the middle. Each image keeps its own position for download, PDF and ZIP."]], ["1.20.0", "11 Dec 2026", ["Stamp: new Social media section. Pick Instagram, Facebook or WhatsApp, then Post or Story/Status, and every render comes out at the right size: 4:5 posts, 9:16 stories and status, square for WhatsApp chat and DP.", "By default the whole render shows, with the project name and type above it and your description below. Tick Fill the frame for an edge-to-edge photo instead. Stories keep text clear of the app's buttons at the top and bottom.", "File names end with the format, for example -instagram-post."]], ["1.19.1", "11 Dec 2026", ["Collage: Add photos and Use Stamp images now sit side by side."]], ["1.19.0", "11 Dec 2026", ["Collage: the preview is smaller on phones and the page scrolls normally when you swipe over it. To swap photos in the preview, hold one for a moment, then drag.", "Collage: × buttons to clear the heading, sub-heading or details, a Clear text button, and Remove all photos.", "Collage: settings in a clearer order: 1 Photos, 2 Text, 3 Design, 4 Save as. Tapping the empty preview opens your photos."]], ["1.18.3", "11 Dec 2026", ["Scan: the mark at the bottom of each page now reads \"Scanned with ADS Stamp app\"."]], ["1.18.2", "11 Dec 2026", ["Scan: much better at receipts and narrow slips on dark or textured surfaces like a car dashboard. Each outline it finds is now snapped onto the paper's real edge before it is judged, and a side that runs off the paper onto the table is rejected."]], ["1.18.1", "11 Dec 2026", ["Scan: if the page finder is still downloading (first use after an update, slow mobile data), the app no longer settles for rough corners. It checks every page again automatically as soon as the finder is ready."]], ["1.18.0", "11 Dec 2026", ["Scan: colours stay true. Clean document now whitens only the paper and removes shadows; photos, renders, coloured headers and stamps keep their real colour instead of fading.", "Scan: finds the page's corners far more reliably, including white or cream paper on a light table, bedsheet or marble, and pages in front of busy backgrounds. It no longer stops at a photo printed on the page.", "The page finder is downloaded once and kept on the phone, so automatic corners also work offline and on slow mobile data."]], ["1.17.0", "10 Dec 2026", ["Search info now comes from the project: Project type (Hotel, Residence, Hospital… pick or type) and a Description, alongside project name, view and location. Type adds keywords such as \"hotel interior design Gangarampur\" and goes into the file name. Collages use their Details text as the description."]], ["1.16.0", "10 Dec 2026", ["Collage: Glass watermark checkbox, with its own strength (5–200%) and size sliders. It sits across the photos, not the text."]], ["1.15.0", "10 Dec 2026", ["Search & copyright info inside images (JPG, PNG, TIFF; also PDF and collages): title, description, keywords, author, copyright, website and location, in the standard XMP/IPTC and EXIF fields that Google Images, Windows and Photoshop read.", "Search-friendly file names, e.g. master-bedroom-rudrani-regency-gangarampur-ads-creative-space.jpg. Extra keywords field. On by default; one checkbox to turn off."]], ["1.14.0", "10 Dec 2026", ["Collage crop: tap a photo in the collage preview, or Crop under its thumbnail, to choose which part shows. \"Fit space\" matches the exact shape of that photo's space; the other shapes are there too."]], ["1.13.0", "10 Dec 2026", ["Drag to arrange: Stamp images (sets PDF/ZIP order), Collage photos, Scan pages and the Merge list. On a phone, hold for a moment, then drag. In the Collage preview, drag a photo onto another to swap them."]], ["1.12.0", "10 Dec 2026", ["New Collage tab: 1–6 photos in ready layouts, Heading / Sub-heading / Details text at the top or bottom, Dark or Light look, ADS footer. Sizes Portrait 4:5, Square, Story 9:16, Wide 1.91:1 and 16:9 at 2048 px for Instagram, Facebook and WhatsApp. Use Stamp images brings over your stamped photos with their crops."]], ["1.11.0", "10 Dec 2026", ["Facebook: crop shapes 1.91:1 FB wide (landscape post) and FB cover (1640×624), plus Size Facebook · 2048, the largest Facebook keeps sharp. Post shapes renamed: 1:1 Post, 4:5 Post, 9:16 Story (Instagram and Facebook)."]], ["1.10.0", "10 Dec 2026", ["Crop: tap Crop under any image. Drag the box or its corners; shapes Free, Original, 16:9, 4:3, 3:2, 1:1, 4:5 (Instagram portrait), 9:16 (Story). The frame is added after cropping, at full resolution."]], ["1.9.1", "10 Dec 2026", ["Fixed: the Watermark size slider had no effect, and the Project details, Artistic impression and Show view name checkboxes weren't applied, since v1.6.0."]], ["1.9.0", "10 Dec 2026", ["One Download button with choices: Download as Image, PDF or ZIP; then Image type (JPG, JPEG, PNG, WebP, TIFF) or PDF page (same as image, A4, A3); Quality: High or Compressed; and Size."]], ["1.8.0", "10 Dec 2026", ["Download Image button (one image, or each image when there are several); ZIP moved under your images as All as ZIP.", "Image format: JPG, JPEG, PNG, WebP or TIFF (300 dpi, uncompressed, for print). PDF pages stay JPEG."]], ["1.7.0", "10 Dec 2026", ["Separate slider for the bottom band's darkness (0–100%, default 63%).", "Update log: tap the version number at the bottom to see what changed."]], ["1.6.0", "10 Dec 2026", ["Watermark strength slider (5–200%, default 33%) and watermark size slider (15–90% of the width, default 42%).", "Output size: Original, 4K, 2560, Full HD, WhatsApp (1600) or Instagram (1080). Applies to single images, ZIP and PDF."]], ["1.5.0", "10 Dec 2026", ["Scan to PDF: OpenCV page finder, which finds the page on busy or bright backgrounds, white-on-white and in uneven light."]], ["1.4.0", "10 Dec 2026", ["Scan to PDF: better page finding, and the corner screen opens by itself when the edges aren't clear."]], ["1.3.0", "10 Dec 2026", ["Phone layout: bottom tab bar, main buttons fixed at the bottom, preview first."]], ["1.2.0", "10 Dec 2026", ["Scan to PDF tab: camera or gallery, auto crop and straighten, Clean / Original / Greyscale / B&W, \"Scanned with ADS\" mark.", "Installable on Android and iPhone; works offline."]], ["1.1.0", "10 Dec 2026", ["Download PDF of framed renders at full resolution (image size, A4 or A3).", "Merge PDFs tab: PDFs and images, reorder, turn pages, all landscape or portrait."]], ["1.0.0", "10 Dec 2026", ["ADS brand frame on renders and site photos: glass watermark, project details and \"Artistic impression\" note as checkboxes; view names from file names; ZIP download; settings remembered."]]];
 const $ = id => document.getElementById(id);
 const GOLD = '#C59D5F', F = 'Montserrat, sans-serif';
 const imgs = []; let sel = -1, dl = null;
@@ -700,6 +727,11 @@ const saveZip = async () => {
   const o = opts(); offer((slug(o.name) || 'ADS_Renders') + (o.glass ? '_Watermarked' : '_Framed') + '.zip', blob);
 };
 
+const pdfName = () => { const o = opts(); return (slug(o.name) || 'ADS_Renders') + (o.glass ? '_Watermarked' : '') + '.pdf'; };
+async function rendersPdf() { const o = opts(), doc = await newDoc(o.name || 'ADS Renders');
+  for (let i = 0; i < imgs.length; i++) { $('status').textContent = `Adding page ${i + 1} of ${imgs.length}…`;
+    await addImagePage(doc, new Uint8Array(await (await render(imgs[i])).arrayBuffer()), false, $('pdfSize').value); }
+  $('status').textContent = 'Saving PDF…'; return doc.save(); }
 const savePdf = async () => {
   if (!window.PDFLib) { $('status').textContent = 'PDF library did not load — check your connection and reload'; return; }
   const o = opts(), doc = await newDoc(o.name || 'ADS Renders');
@@ -1410,6 +1442,112 @@ $('logX').onclick = () => { $('logBox').hidden = true; };
 $('logBox').onclick = e => { if (e.target === $('logBox')) $('logBox').hidden = true; };
 addEventListener('keydown', e => { if (e.key === 'Escape') { $('logBox').hidden = true; $('cropEd').hidden = true; } });
 if (window.claude && claude.use) claude.use('downloads').then(d => { dl = d; }).catch(() => {});
+// ---------- ADS OS link: pick a project, send stamped renders and scans into it ----------
+// Signs in to the studio's ADS OS (same email and password). The address and publishable key are public by design:
+// every record is protected by login and the database's own access rules. Nothing is sent until you press Send.
+const OS = { url: 'https://ixsdayxmutyjavcoqqoe.supabase.co', key: 'sb_publishable_F7omKTyj60mA_RrbNI1vSA_KmUJhLnV', bucket: 'project-docs', max: 25 * 1024 * 1024 };
+const SB_SRC = location.protocol === 'file:' ? 'https://adscreativespace.com/tools/stamp/supabase.js' : 'supabase.js';
+let osC = null, osList = null, osProj = null, osPending = new URLSearchParams(location.search).get('project') || '';
+try { osProj = JSON.parse(localStorage.getItem('ads-stamp-os-project') || 'null'); } catch (_) {}
+const oesc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const osSafe = n => String(n).normalize('NFKD').replace(/[^\w.\-]+/g, '_').replace(/_+/g, '_').slice(-80) || 'file';
+const osId = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+const osNet = e => /fetch|network|load failed|offline/i.test((e && e.message) || String(e || ''));
+function osScript(src) { return new Promise((ok, no) => { const t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = () => no(new Error('offline')); document.head.append(t); }); }
+async function osClient() {
+  if (osC) return osC; if (!navigator.onLine) throw new Error('offline');
+  if (!window.supabase) await osScript(SB_SRC);
+  osC = window.supabase.createClient(OS.url, OS.key, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'ads-stamp-ados-auth' } }); return osC; }
+async function osUser() { const c = await osClient(); const { data } = await c.auth.getSession(); return data.session ? data.session.user : null; }
+function osShow() {
+  document.querySelectorAll('[data-osl]').forEach(el => el.innerHTML = osProj ? `${oesc(osProj.name)}<small>${oesc([osProj.code, osProj.client, osProj.city].filter(Boolean).join(' · '))}</small>` : 'Not linked<small>Pick one to fill the project details and send files to it</small>');
+  document.querySelectorAll('[data-ospick]').forEach(b => b.textContent = osProj ? 'Change' : 'Pick project');
+  if (!osBusy) { $('osSendS').disabled = !imgs.length; $('osSendC').disabled = !spages.length; }
+  $('osNoteF').hidden = $('osKind').value !== 'bill'; }
+let osBusy = false;
+function osUse(p, fill = true) {
+  osProj = { id: p.id, code: p.project_code || '', name: p.name || '', client: p.clients ? p.clients.name || '' : '', city: p.city || '', type: p.project_type || '' };
+  try { localStorage.setItem('ads-stamp-os-project', JSON.stringify(osProj)); } catch (_) {}
+  if (fill) { const set = (id, v) => { if (v) { $(id).value = v; $(id).dispatchEvent(new Event('input')); } };
+    set('fProj', osProj.name); set('fClient', osProj.client); set('fLoc', osProj.city); set('fType', osProj.type); }
+  osShow(); }
+async function osProjects() { const c = await osClient();
+  const { data, error } = await c.from('projects').select('id, project_code, name, project_type, city, status, active, clients(name)').order('project_code', { ascending: false });
+  if (error) throw error; osList = data || []; return osList; }
+function osClose() { const d = $('osDlg'); if (d.open) d.close(); }
+function osMsg(t) { $('osBody').innerHTML = `<div class="in"><h3>ADS OS</h3><p class="err">${t}</p><div class="row"><span></span><button type="button" class="btn" id="osX">Close</button></div></div>`; $('osX').onclick = osClose; }
+async function osOpen(after) {
+  const d = $('osDlg'); if (!d.open) d.showModal();
+  $('osBody').innerHTML = '<div class="in"><h3>ADS OS</h3><p class="note">Connecting…</p></div>';
+  let user; try { user = await osUser(); } catch (e) { return osMsg(osNet(e) ? 'No internet connection. Linking to ADS OS needs internet; stamping and scanning still work offline.' : oesc(e.message)); }
+  if (!user) return osLogin(after);
+  return osPick(after, user);
+}
+function osLogin(after) {
+  $('osBody').innerHTML = `<form id="osF"><h3>Sign in to ADS OS</h3><p class="note">Use the same email and password as ADS OS. You stay signed in on this device.</p>
+    <input id="osE" type="email" autocomplete="username" placeholder="Email" required><input id="osP" type="password" autocomplete="current-password" placeholder="Password" required>
+    <p class="err" id="osErr" hidden></p><div class="row"><button type="button" class="btn" id="osX">Cancel</button><button type="submit" class="btn pri" id="osGo">Sign in</button></div></form>`;
+  $('osX').onclick = osClose; $('osE').focus();
+  $('osF').onsubmit = async e => { e.preventDefault(); $('osGo').disabled = true; $('osErr').hidden = true;
+    let error; try { ({ error } = await (await osClient()).auth.signInWithPassword({ email: $('osE').value.trim(), password: $('osP').value })); } catch (x) { error = x; }
+    if (error) { $('osGo').disabled = false; $('osErr').hidden = false; $('osErr').textContent = /invalid/i.test(error.message) ? 'Wrong email or password.' : osNet(error) ? 'No internet connection.' : error.message; return; }
+    osOpen(after); };
+}
+async function osPick(after, user) {
+  let list; try { list = osList || await osProjects(); } catch (e) { return osMsg(osNet(e) ? 'No internet connection.' : 'Could not load projects: ' + oesc(e.message)); }
+  if (osPending) { const p = list.find(x => x.id === osPending); osPending = ''; if (p) { osUse(p); osClose(); $('status').textContent = `Linked to ${p.project_code || ''} ${p.name} in ADS OS.`; if (after) after(); return; } }
+  $('osBody').innerHTML = `<div class="in"><h3>Pick an ADS OS project</h3><input id="osQ" type="search" placeholder="Search name, client, code, town" aria-label="Search projects"><ul id="osUl"></ul>
+    <div class="row"><span class="note">Signed in as ${oesc(user.email)} · <button type="button" class="linkb" id="osOut">Sign out</button></span><span><button type="button" class="btn" id="osUn"${osProj ? '' : ' hidden'}>Unlink</button> <button type="button" class="btn" id="osX">Close</button></span></div></div>`;
+  const draw = q => { q = (q || '').toLowerCase();
+    const shown = list.filter(p => !q || [p.project_code, p.name, p.clients && p.clients.name, p.city, p.project_type].join(' ').toLowerCase().includes(q))
+      .sort((a, b) => (b.active !== false) - (a.active !== false)).slice(0, 80);
+    $('osUl').innerHTML = shown.length ? shown.map(p => `<li><button type="button" data-p="${p.id}" class="${osProj && osProj.id === p.id ? 'on' : ''}"><b>${oesc(p.name)}</b><span>${oesc([p.project_code, p.clients && p.clients.name, p.city, p.status].filter(Boolean).join(' · '))}</span></button></li>`).join('') : '<li class="note">No project matches.</li>';
+    $('osUl').querySelectorAll('[data-p]').forEach(b => b.onclick = () => { osUse(list.find(x => x.id === b.dataset.p)); osClose(); if (after) after(); }); };
+  draw(''); $('osQ').oninput = () => draw($('osQ').value); $('osX').onclick = osClose;
+  $('osUn').onclick = () => { osProj = null; try { localStorage.removeItem('ads-stamp-os-project'); } catch (_) {} osShow(); osClose(); };
+  $('osOut').onclick = async () => { await (await osClient()).auth.signOut(); osList = null; osLogin(after); };
+}
+// files go into the project's Documents (the same private store ADS OS uses); returns how many were filed
+async function osSend(files, meta, st) {
+  const c = await osClient(), user = await osUser(); if (!user) { osOpen(); return -1; }
+  const day = today(); let ok = 0, legacy = false;
+  for (let i = 0; i < files.length; i++) { const f = files[i];
+    $(st).textContent = `Sending ${i + 1} of ${files.length} to ${osProj.code || 'ADS OS'}…`;
+    if (f.blob.size > OS.max) { $(st).textContent = `${f.name} is ${fmtSize(f.blob.size)}; ADS OS takes files up to 25 MB. Choose JPG, Compressed or a smaller Size.`; return ok; }
+    const path = `${osProj.id}/${osId()}-${osSafe(f.name)}`;
+    const up = await c.storage.from(OS.bucket).upload(path, f.blob, { contentType: f.blob.type || 'application/octet-stream', upsert: false });
+    if (up.error) { $(st).textContent = osNet(up.error) ? 'No internet connection. Nothing more was sent; try again when you have signal.' : /row-level|policy|403|unauthor/i.test(up.error.message || '') ? 'Your ADS OS account is not allowed to add files.' : 'Upload failed: ' + up.error.message; return ok; }
+    const row = { project_id: osProj.id, category: meta.category, other_label: meta.label || null, title: f.title || meta.title, file_path: path, file_name: osSafe(f.name), mime_type: f.blob.type || null, size_bytes: f.blob.size, doc_date: day, notes: meta.notes || null };
+    let r = await c.from('project_documents').insert(legacy ? row : { ...row, source: 'ADS Stamp', expense_status: meta.expense ? 'To enter' : null });
+    if (r.error && /source|expense_status/i.test(r.error.message || '')) {
+      if (meta.expense) { $(st).textContent = 'ADS OS needs its latest update (sql/038) before bills can go to Expenses. Nothing was filed.'; await c.storage.from(OS.bucket).remove([path]).catch(() => {}); return ok; }
+      legacy = true; r = await c.from('project_documents').insert(row); }
+    if (r.error) { $(st).textContent = 'Could not file it in ADS OS: ' + r.error.message; return ok; }
+    ok++; }
+  return ok; }
+function osReady(go) { if (!osProj) return osOpen(go); go(); }
+async function osRun(btn, st, fn) { osBusy = true; $(btn).disabled = true;
+  try { await fn(); } catch (e) { $(st).textContent = osNet(e) ? 'No internet connection. Try again when you have signal.' : 'Could not send: ' + e.message; } finally { osBusy = false; osShow(); } }
+$('osSendS').onclick = () => osReady(() => osRun('osSendS', 'status', async () => {
+  const t = $('dlType').value, o = opts(); let files;
+  if (t === 'pdf') { if (!window.PDFLib) { $('status').textContent = 'PDF library did not load'; return; }
+    files = [{ name: pdfName(), title: (o.name || 'Renders') + (o.glass ? ' (watermarked)' : ''), blob: new Blob([await rendersPdf()], { type: 'application/pdf' }) }]; }
+  else { const names = uniq(imgs.map(outName)); files = [];
+    for (let i = 0; i < imgs.length; i++) { $('status').textContent = `Framing ${i + 1} of ${imgs.length}…`;
+      files.push({ name: names[i], title: [imgs[i].view, o.name].filter(Boolean).join(' · ') || names[i].replace(/\.\w+$/, ''), blob: await renderOut(imgs[i]) }); } }
+  const n = await osSend(files, { category: 'Other', label: 'Renders', title: o.name || 'Render' }, 'status');
+  if (n === files.length) $('status').textContent = `${n === 1 && t === 'pdf' ? 'PDF' : n + ' render' + (n > 1 ? 's' : '')} filed in ${osProj.code} ${osProj.name} › Documents › Renders.`; }));
+$('osSendC').onclick = () => osReady(() => osRun('osSendC', 'sStatus', async () => {
+  if (!window.PDFLib) { $('sStatus').textContent = 'PDF library did not load'; return; }
+  const k = $('osKind').value, bill = k === 'bill', { name, bytes } = await scanPdf(), note = $('osNote').value.trim();
+  const title = (($('sName').value.trim() || (bill ? 'Bill' : 'Scan')) + ' ' + new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })).trim();
+  const n = await osSend([{ name: name + '.pdf', title, blob: new Blob([bytes], { type: 'application/pdf' }) }], { category: bill ? 'Bills & receipts' : k, label: k === 'Other' ? 'Scans' : null, notes: note || null, expense: bill }, 'sStatus');
+  if (n === 1) { $('sStatus').textContent = bill ? `Sent to ${osProj.code} ${osProj.name}. It waits in ADS OS › Expenses › Bills to enter; the copy is in the project's Documents.` : `Filed in ${osProj.code} ${osProj.name} › Documents.`; $('osNote').value = ''; } }));
+document.querySelectorAll('[data-ospick]').forEach(b => b.onclick = () => osOpen());
+$('osKind').onchange = osShow;
+$('osDlg').addEventListener('click', e => { if (e.target === $('osDlg')) osClose(); });
+setInterval(osShow, 1500); osShow();
+if (osPending) { if (osProj && osProj.id === osPending) osPending = ''; else setTimeout(() => osOpen(), 600); }
 }
 </script>
 </body>

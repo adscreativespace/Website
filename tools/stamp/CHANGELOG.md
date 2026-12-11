@@ -3,6 +3,13 @@
 Installed app: adscreativespace.com/tools/stamp/ · PC file: ADS Render Stamp.html · claude.ai artifact "ADS Render Stamp".
 Source: tools/stamp/src (build with build_offline.py).
 
+## v1.21.0 — 12 Dec 2026
+- Connected to ADS OS. Pick project (top of the Stamp and Scan tabs): sign in once with your ADS OS email and password, choose a project, and its name, client, location and type fill in by themselves.
+- Send to ADS OS (Stamp tab): stamped renders go into that project's Documents › Renders, as images or one PDF, following Download as.
+- Send to ADS OS (Scan tab): choose what the scan is. A bill or receipt waits in ADS OS › Expenses › Bills to enter until you record the payment; agreements, drawings and approvals are filed in the project's Documents.
+- ADS OS projects have an Open in ADS Render Stamp button that opens the app with that project already picked.
+- Linking needs internet; stamping, scanning and saving still work offline. ADS OS data is never kept in the app's offline store.
+
 ## v1.20.3 — 12 Dec 2026
 - Scan: the corner screen opens much less often. Close-up shots where the page fills the photo are now accepted when the edges are clear, instead of always asking you to check.
 - Scan: if the outline it finds doesn't cover the middle of the photo (for example a printed picture on the page, not the page itself), it asks you to check the corners.
