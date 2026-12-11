@@ -3,6 +3,9 @@
 Installed app: adscreativespace.com/tools/stamp/ · PC file: ADS Render Stamp.html · claude.ai artifact "ADS Render Stamp".
 Source: tools/stamp/src (build with build_offline.py).
 
+## v1.18.2 — 11 Dec 2026
+- Scan: much better at receipts and narrow slips on dark or textured surfaces like a car dashboard. Each outline it finds is now snapped onto the paper's real edge before it is judged, and a side that runs off the paper onto the table is rejected.
+
 ## v1.18.1 — 11 Dec 2026
 - Scan: if the page finder is still downloading (first use after an update, slow mobile data), the app no longer settles for rough corners. It checks every page again automatically as soon as the finder is ready.
 

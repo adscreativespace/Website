@@ -97,11 +97,13 @@ function cvFindPage(c) {
         let nx = -(n[1] - p[1]) / len, ny = (n[0] - p[0]) / len; if ((cx - (p[0] + n[0]) / 2) * nx + (cy - (p[1] + n[1]) / 2) * ny < 0) { nx = -nx; ny = -ny; }
         let sub = all.slice(Math.floor(all.length * .1), Math.floor(all.length * .9) + 1);
         if (sub.length > 120) { const s2 = []; for (let j = 0; j < 120; j++) s2.push(sub[Math.floor(j * (sub.length - 1) / 119)]); sub = s2; }
-        const ain = [5, 8, 11].flatMap(o => samp(sub, nx, ny, o)), aout = [-5, -8].flatMap(o => samp(sub, nx, ny, o));
         uni.push(smooth(samp(sub, nx, ny, 7)));
-        if (aout.length && ain.length) { const a = median3(ain), b = median3(aout); con.push(Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])); } else con.push(40); }
-      uni.sort((a, b) => a - b); const U = (uni[0] + uni[1]) / 2, C = Math.min(1, Math.min(...con) / 12), cen = inside(q, W / 2, H / 2);
-      return [worst * worst * Math.sqrt(Ar) * U * U * (0.4 + 0.6 * C) * (cen ? 1 : 0.5), q, worst]; }
+        // contrast must hold along the whole side, not just part of it (a side running off the paper onto the table fails here)
+        const dd = []; for (const [x0, y0] of sub) { const xi = Math.round(x0 + nx * 6), yi = Math.round(y0 + ny * 6), xo = Math.round(x0 - nx * 6), yo = Math.round(y0 - ny * 6);
+          if (xi >= 0 && yi >= 0 && xi < W && yi < H && xo >= 0 && yo >= 0 && xo < W && yo < H) { const a = (yi * W + xi) * 3, b = (yo * W + xo) * 3; dd.push(Math.hypot(LB[a] - LB[b], LB[a + 1] - LB[b + 1], LB[a + 2] - LB[b + 2])); } }
+        if (dd.length >= 5) { const th = Math.max(3, 0.5 * med(dd)); con.push(dd.filter(v => v > th).length / dd.length); } else con.push(1); }
+      uni.sort((a, b) => a - b); const U = (uni[0] + uni[1]) / 2, C = Math.min(...con), cen = inside(q, W / 2, H / 2);
+      return [worst * worst * Math.sqrt(Ar) * U * U * C * C * (cen ? 1 : 0.5), q, worst]; }
     // nudge each side onto the edge pixels next to it (robust line fit), then meet the lines at new corners
     const EX = [], EY = []; { const ED = edges.data; for (let i = 0; i < N; i++) if (ED[i]) { EX.push(i % W); EY.push((i / W) | 0); } }
     function fit(xs, ys) { let w = xs.map(() => 1), mx, my, ux, uy;
@@ -122,7 +124,27 @@ function cvFindPage(c) {
         if (nq.some((p, i) => Math.abs(p[0] - q[i][0]) > Math.max(W, H) * 0.05 || Math.abs(p[1] - q[i][1]) > Math.max(W, H) * 0.05)) return q;
         q = order(nq); }
       return q; }
-    const scored = []; for (const q of cands) { const r = score(q); if (r) scored.push(r); }
+    // snap: walk along each side, look across it (up to d px) for the nearest edge pixel, and fit a line through those
+    const ED = edges.data;
+    function snap(q) { q = order(q);
+      for (const d of [8, 4]) { const lines = [];
+        for (let i = 0; i < 4; i++) { const p = q[i], n = q[(i + 1) % 4], len = Math.hypot(n[0] - p[0], n[1] - p[1]); if (len < 10) return q;
+          const ux = (n[0] - p[0]) / len, uy = (n[1] - p[1]) / len, xs = [], ys = []; let tries = 0;
+          for (let t = 0.08 * len; t < 0.92 * len; t += 1) { tries++; const bx = p[0] + ux * t, by = p[1] + uy * t;
+            for (let o = 0; o <= d; o++) { let found = false;
+              for (const sg of o ? [-1, 1] : [1]) { const x = Math.round(bx - uy * o * sg), y = Math.round(by + ux * o * sg);
+                if (x >= 0 && y >= 0 && x < W && y < H && ED[y * W + x]) { xs.push(x); ys.push(y); found = true; break; } }
+              if (found) break; } }
+          lines.push(xs.length < 0.25 * tries ? [p, [ux, uy]] : fit(xs, ys)); }
+        const nq = [];
+        for (let i = 0; i < 4; i++) { const [p1, u1] = lines[(i + 3) % 4], [p2, u2] = lines[i], det = u1[0] * -u2[1] - -u2[0] * u1[1];
+          if (Math.abs(det) < 1e-6) return q; const bx = p2[0] - p1[0], by = p2[1] - p1[1], t1 = (bx * -u2[1] - -u2[0] * by) / det; nq.push([p1[0] + u1[0] * t1, p1[1] + u1[1] * t1]); }
+        if (nq.some((p, i) => Math.abs(p[0] - q[i][0]) > Math.max(W, H) * 0.05 || Math.abs(p[1] - q[i][1]) > Math.max(W, H) * 0.05)) return q;
+        q = order(nq); }
+      return q; }
+    const seen = new Set(), scored = [];
+    for (const q0 of cands) { const key = order(q0).map(p => Math.round(p[0] / 3) + ',' + Math.round(p[1] / 3)).join(';'); if (seen.has(key)) continue; seen.add(key);
+      for (const q of [q0, snap(q0)]) { const r = score(q); if (r) scored.push(r); } }
     scored.sort((a, b) => b[0] - a[0]); const top = [];
     for (const r of scored) { if (top.every(tq => r[1].some((p, j) => Math.abs(p[0] - tq[1][j][0]) > 4 || Math.abs(p[1] - tq[1][j][1]) > 4))) top.push(r); if (top.length >= 30) break; }
     let best = null; for (const r0 of top) for (const q of [r0[1], refine(r0[1])]) { const r = score(q); if (r && (!best || r[0] > best[0])) best = r; }
@@ -130,3 +152,4 @@ function cvFindPage(c) {
     return { q: best[1].map(([x, y]) => [x / k, y / k]), sure: best[2] > 0.6 };
   } catch (e) { return null; } finally { del.forEach(m => { try { m.delete(); } catch (e) {} }); }
 }
+
