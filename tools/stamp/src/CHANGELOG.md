@@ -3,6 +3,9 @@
 Installed app: adscreativespace.com/tools/stamp/ · PC file: ADS Render Stamp.html · claude.ai artifact "ADS Render Stamp".
 Source: tools/stamp/src (build with build_offline.py).
 
+## v1.20.1 — 11 Dec 2026
+- Social media, Fill the frame: drag the photo in the preview to choose which part of the render shows in the post or story. Centre puts it back in the middle. Each image keeps its own position for download, PDF and ZIP.
+
 ## v1.20.0 — 11 Dec 2026
 - Stamp: new Social media section. Pick Instagram, Facebook or WhatsApp, then Post or Story/Status, and every render comes out at the right size: 4:5 posts, 9:16 stories and status, square for WhatsApp chat and DP.
 - By default the whole render shows, with the project name and type above it and your description below. Tick Fill the frame for an edge-to-edge photo instead. Stories keep text clear of the app's buttons at the top and bottom.
