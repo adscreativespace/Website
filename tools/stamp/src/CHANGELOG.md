@@ -3,6 +3,9 @@
 Installed app: adscreativespace.com/tools/stamp/ · PC file: ADS Render Stamp.html · claude.ai artifact "ADS Render Stamp".
 Source: tools/stamp/src (build with build_offline.py).
 
+## v1.18.1 — 11 Dec 2026
+- Scan: if the page finder is still downloading (first use after an update, slow mobile data), the app no longer settles for rough corners. It checks every page again automatically as soon as the finder is ready.
+
 ## v1.18.0 — 11 Dec 2026
 - Scan: colours stay true. Clean document now whitens only the paper and removes shadows; photos, renders, coloured headers and stamps keep their real colour instead of fading.
 - Scan: finds the page's corners far more reliably, including white or cream paper on a light table, bedsheet or marble, and pages in front of busy backgrounds. It no longer stops at a photo printed on the page.
