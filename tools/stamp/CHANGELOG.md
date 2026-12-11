@@ -3,6 +3,11 @@
 Installed app: adscreativespace.com/tools/stamp/ · PC file: ADS Render Stamp.html · claude.ai artifact "ADS Render Stamp".
 Source: tools/stamp/src (build with build_offline.py).
 
+## v1.18.0 — 11 Dec 2026
+- Scan: colours stay true. Clean document now whitens only the paper and removes shadows; photos, renders, coloured headers and stamps keep their real colour instead of fading.
+- Scan: finds the page's corners far more reliably, including white or cream paper on a light table, bedsheet or marble, and pages in front of busy backgrounds. It no longer stops at a photo printed on the page.
+- The page finder is downloaded once and kept on the phone, so automatic corners also work offline and on slow mobile data.
+
 ## v1.17.0 — 10 Dec 2026
 - Search info now comes from the project: Project type (Hotel, Residence, Hospital… pick or type) and a Description, alongside project name, view and location. Type adds keywords such as "hotel interior design Gangarampur" and goes into the file name. Collages use their Details text as the description.
 
