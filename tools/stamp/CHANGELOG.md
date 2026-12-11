@@ -3,6 +3,9 @@
 Installed app: adscreativespace.com/tools/stamp/ · PC file: ADS Render Stamp.html · claude.ai artifact "ADS Render Stamp".
 Source: tools/stamp/src (build with build_offline.py).
 
+## v1.19.1 — 11 Dec 2026
+- Collage: Add photos and Use Stamp images now sit side by side.
+
 ## v1.19.0 — 11 Dec 2026
 - Collage: the preview is smaller on phones and the page scrolls normally when you swipe over it. To swap photos in the preview, hold one for a moment, then drag.
 - Collage: × buttons to clear the heading, sub-heading or details, a Clear text button, and Remove all photos.
