@@ -693,7 +693,6 @@
         }
 
     </style>
-    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
     <style>
         .areas-served { padding: 80px 5%; background: #F8F6F2; border-top: 1px solid #ece7df; }
         .areas-inner { max-width: 1100px; margin: 0 auto; text-align: center; }
@@ -1075,17 +1074,6 @@
        class="whatsapp-float" target="_blank">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
-<script>
-  if (window.netlifyIdentity) {
-    window.netlifyIdentity.on("init", user => {
-      if (!user) {
-        window.netlifyIdentity.on("login", () => {
-          document.location.href = "/admin/";
-        });
-      }
-    });
-  }
-</script>
 <script>
   document.addEventListener("DOMContentLoaded", function () {
     var toggle = document.querySelector(".nav-toggle");

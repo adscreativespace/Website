@@ -3,6 +3,10 @@
 Installed app: adscreativespace.com/tools/stamp/ · PC file: ADS Render Stamp.html · claude.ai artifact "ADS Render Stamp".
 Source: tools/stamp/src (build with build_offline.py).
 
+## v1.20.3 — 12 Dec 2026
+- Scan: the corner screen opens much less often. Close-up shots where the page fills the photo are now accepted when the edges are clear, instead of always asking you to check.
+- Scan: if the outline it finds doesn't cover the middle of the photo (for example a printed picture on the page, not the page itself), it asks you to check the corners.
+
 ## v1.20.2 — 11 Dec 2026
 - WhatsApp Status with Fill the frame: the ADS band now sits at the very bottom of the picture, like a normal post, instead of floating above the photo. Instagram and Facebook stories still lift it just above their message bar.
 

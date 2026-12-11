@@ -103,7 +103,7 @@ function cvFindPage(c) {
           if (xi >= 0 && yi >= 0 && xi < W && yi < H && xo >= 0 && yo >= 0 && xo < W && yo < H) { const a = (yi * W + xi) * 3, b = (yo * W + xo) * 3; dd.push(Math.hypot(LB[a] - LB[b], LB[a + 1] - LB[b + 1], LB[a + 2] - LB[b + 2])); } }
         if (dd.length >= 5) { const th = Math.max(3, 0.5 * med(dd)); con.push(dd.filter(v => v > th).length / dd.length); } else con.push(1); }
       uni.sort((a, b) => a - b); const U = (uni[0] + uni[1]) / 2, C = Math.min(...con), cen = inside(q, W / 2, H / 2);
-      return [worst * worst * Math.sqrt(Ar) * U * U * C * C * (cen ? 1 : 0.5), q, worst]; }
+      return [worst * worst * Math.sqrt(Ar) * U * U * C * C * (cen ? 1 : 0.5), q, worst, cen]; }
     // nudge each side onto the edge pixels next to it (robust line fit), then meet the lines at new corners
     const EX = [], EY = []; { const ED = edges.data; for (let i = 0; i < N; i++) if (ED[i]) { EX.push(i % W); EY.push((i / W) | 0); } }
     function fit(xs, ys) { let w = xs.map(() => 1), mx, my, ux, uy;
@@ -149,7 +149,7 @@ function cvFindPage(c) {
     for (const r of scored) { if (top.every(tq => r[1].some((p, j) => Math.abs(p[0] - tq[1][j][0]) > 4 || Math.abs(p[1] - tq[1][j][1]) > 4))) top.push(r); if (top.length >= 30) break; }
     let best = null; for (const r0 of top) for (const q of [r0[1], refine(r0[1])]) { const r = score(q); if (r && (!best || r[0] > best[0])) best = r; }
     if (!best) return null;
-    return { q: best[1].map(([x, y]) => [x / k, y / k]), sure: best[2] > 0.6 };
+    return { q: best[1].map(([x, y]) => [x / k, y / k]), sure: best[2] > 0.6 && !!best[3], score: best[2] };
   } catch (e) { return null; } finally { del.forEach(m => { try { m.delete(); } catch (e) {} }); }
 }
 
