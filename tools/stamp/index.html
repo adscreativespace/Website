@@ -112,6 +112,12 @@ input:focus-visible,button:focus-visible,.chk input:focus-visible{outline:2px so
 .card .row{display:flex;gap:6px}
 .card .row button{flex:1;min-height:36px;font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer}
 .fallback{font-size:14px;color:var(--mute)}
+.soc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:10px}
+.soc h2{font-size:13px;font-weight:600;color:var(--goldink);margin:0}.soc .note{margin:0}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg button{min-height:42px;padding:6px 4px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;font:inherit;font-size:14px;font-weight:600;line-height:1.15}
+.seg button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a1a1a}
+.drop canvas.tall{width:auto;max-width:100%;max-height:62vh;margin:0 auto}
 .fallback img{max-width:100%;border-radius:8px;margin-top:8px}
 </style>
 <section class="stage">
@@ -127,12 +133,20 @@ input:focus-visible,button:focus-visible,.chk input:focus-visible{outline:2px so
   </div>
   <div class="fallback" id="fb" hidden></div>
   <div class="strip" id="strip"></div>
+  <div class="soc" id="soc">
+    <h2>Social media</h2>
+    <div class="seg" id="socPlatSeg" role="group" aria-label="Social media app"><button type="button" data-v="">Normal</button><button type="button" data-v="ig">Instagram</button><button type="button" data-v="fb">Facebook</button><button type="button" data-v="wa">WhatsApp</button></div>
+    <div class="seg" id="socTypeSeg" role="group" aria-label="Post or story"></div>
+    <label class="chk" id="socFillBox"><input type="checkbox" id="socFill"><span>Fill the frame<small>Photo fills the whole post; the sides are cut off. Off: the whole render shows, with your project name above it.</small></span></label>
+    <p class="note" id="socNote"></p>
+    <input type="hidden" id="socPlat" value=""><input type="hidden" id="socType" value="post">
+  </div>
   <div class="dl">
     <label class="mini">Download as<select class="sel" id="dlType"><option value="image">Image</option><option value="pdf">PDF</option><option value="zip">ZIP (all images)</option></select></label>
     <label class="mini" id="fmtBox">Image type<select class="sel" id="outFmt"><option value="jpg">JPG</option><option value="jpeg">JPEG</option><option value="png">PNG</option><option value="webp">WebP</option><option value="tiff">TIFF (print)</option></select></label>
     <label class="mini" id="pageBox" hidden>PDF page<select class="sel" id="pdfSize"><option value="image">Same as image</option><option value="a4">A4</option><option value="a3">A3</option></select></label>
     <label class="mini" id="qBox">Quality<select class="sel" id="dlQ"><option value="high">High quality</option><option value="small">Compressed</option></select></label>
-    <label class="mini">Size<select class="sel" id="outSize"><option value="0">Original size</option><option value="3840">4K · 3840 px</option><option value="2560">2560 px</option><option value="1920">Full HD · 1920</option><option value="2048">Facebook · 2048</option><option value="1600">WhatsApp · 1600</option><option value="1080">Instagram · 1080</option></select></label>
+    <label class="mini" id="sizeBox">Size<select class="sel" id="outSize"><option value="0">Original size</option><option value="3840">4K · 3840 px</option><option value="2560">2560 px</option><option value="1920">Full HD · 1920</option><option value="2048">Facebook · 2048</option><option value="1600">WhatsApp · 1600</option><option value="1080">Instagram · 1080</option></select></label>
   </div>
   <div class="bar sec">
     <button class="btn" id="toMerge" disabled>Send to Merge</button>
@@ -395,7 +409,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 </script>
 <script>
 {
-const APP_VERSION = '1.19.1', UPDATES = [["1.19.1", "11 Dec 2026", ["Collage: Add photos and Use Stamp images now sit side by side."]], ["1.19.0", "11 Dec 2026", ["Collage: the preview is smaller on phones and the page scrolls normally when you swipe over it. To swap photos in the preview, hold one for a moment, then drag.", "Collage: × buttons to clear the heading, sub-heading or details, a Clear text button, and Remove all photos.", "Collage: settings in a clearer order: 1 Photos, 2 Text, 3 Design, 4 Save as. Tapping the empty preview opens your photos."]], ["1.18.3", "11 Dec 2026", ["Scan: the mark at the bottom of each page now reads \"Scanned with ADS Stamp app\"."]], ["1.18.2", "11 Dec 2026", ["Scan: much better at receipts and narrow slips on dark or textured surfaces like a car dashboard. Each outline it finds is now snapped onto the paper's real edge before it is judged, and a side that runs off the paper onto the table is rejected."]], ["1.18.1", "11 Dec 2026", ["Scan: if the page finder is still downloading (first use after an update, slow mobile data), the app no longer settles for rough corners. It checks every page again automatically as soon as the finder is ready."]], ["1.18.0", "11 Dec 2026", ["Scan: colours stay true. Clean document now whitens only the paper and removes shadows; photos, renders, coloured headers and stamps keep their real colour instead of fading.", "Scan: finds the page's corners far more reliably, including white or cream paper on a light table, bedsheet or marble, and pages in front of busy backgrounds. It no longer stops at a photo printed on the page.", "The page finder is downloaded once and kept on the phone, so automatic corners also work offline and on slow mobile data."]], ["1.17.0", "10 Dec 2026", ["Search info now comes from the project: Project type (Hotel, Residence, Hospital… pick or type) and a Description, alongside project name, view and location. Type adds keywords such as \"hotel interior design Gangarampur\" and goes into the file name. Collages use their Details text as the description."]], ["1.16.0", "10 Dec 2026", ["Collage: Glass watermark checkbox, with its own strength (5–200%) and size sliders. It sits across the photos, not the text."]], ["1.15.0", "10 Dec 2026", ["Search & copyright info inside images (JPG, PNG, TIFF; also PDF and collages): title, description, keywords, author, copyright, website and location, in the standard XMP/IPTC and EXIF fields that Google Images, Windows and Photoshop read.", "Search-friendly file names, e.g. master-bedroom-rudrani-regency-gangarampur-ads-creative-space.jpg. Extra keywords field. On by default; one checkbox to turn off."]], ["1.14.0", "10 Dec 2026", ["Collage crop: tap a photo in the collage preview, or Crop under its thumbnail, to choose which part shows. \"Fit space\" matches the exact shape of that photo's space; the other shapes are there too."]], ["1.13.0", "10 Dec 2026", ["Drag to arrange: Stamp images (sets PDF/ZIP order), Collage photos, Scan pages and the Merge list. On a phone, hold for a moment, then drag. In the Collage preview, drag a photo onto another to swap them."]], ["1.12.0", "10 Dec 2026", ["New Collage tab: 1–6 photos in ready layouts, Heading / Sub-heading / Details text at the top or bottom, Dark or Light look, ADS footer. Sizes Portrait 4:5, Square, Story 9:16, Wide 1.91:1 and 16:9 at 2048 px for Instagram, Facebook and WhatsApp. Use Stamp images brings over your stamped photos with their crops."]], ["1.11.0", "10 Dec 2026", ["Facebook: crop shapes 1.91:1 FB wide (landscape post) and FB cover (1640×624), plus Size Facebook · 2048, the largest Facebook keeps sharp. Post shapes renamed: 1:1 Post, 4:5 Post, 9:16 Story (Instagram and Facebook)."]], ["1.10.0", "10 Dec 2026", ["Crop: tap Crop under any image. Drag the box or its corners; shapes Free, Original, 16:9, 4:3, 3:2, 1:1, 4:5 (Instagram portrait), 9:16 (Story). The frame is added after cropping, at full resolution."]], ["1.9.1", "10 Dec 2026", ["Fixed: the Watermark size slider had no effect, and the Project details, Artistic impression and Show view name checkboxes weren't applied, since v1.6.0."]], ["1.9.0", "10 Dec 2026", ["One Download button with choices: Download as Image, PDF or ZIP; then Image type (JPG, JPEG, PNG, WebP, TIFF) or PDF page (same as image, A4, A3); Quality: High or Compressed; and Size."]], ["1.8.0", "10 Dec 2026", ["Download Image button (one image, or each image when there are several); ZIP moved under your images as All as ZIP.", "Image format: JPG, JPEG, PNG, WebP or TIFF (300 dpi, uncompressed, for print). PDF pages stay JPEG."]], ["1.7.0", "10 Dec 2026", ["Separate slider for the bottom band's darkness (0–100%, default 63%).", "Update log: tap the version number at the bottom to see what changed."]], ["1.6.0", "10 Dec 2026", ["Watermark strength slider (5–200%, default 33%) and watermark size slider (15–90% of the width, default 42%).", "Output size: Original, 4K, 2560, Full HD, WhatsApp (1600) or Instagram (1080). Applies to single images, ZIP and PDF."]], ["1.5.0", "10 Dec 2026", ["Scan to PDF: OpenCV page finder, which finds the page on busy or bright backgrounds, white-on-white and in uneven light."]], ["1.4.0", "10 Dec 2026", ["Scan to PDF: better page finding, and the corner screen opens by itself when the edges aren't clear."]], ["1.3.0", "10 Dec 2026", ["Phone layout: bottom tab bar, main buttons fixed at the bottom, preview first."]], ["1.2.0", "10 Dec 2026", ["Scan to PDF tab: camera or gallery, auto crop and straighten, Clean / Original / Greyscale / B&W, \"Scanned with ADS\" mark.", "Installable on Android and iPhone; works offline."]], ["1.1.0", "10 Dec 2026", ["Download PDF of framed renders at full resolution (image size, A4 or A3).", "Merge PDFs tab: PDFs and images, reorder, turn pages, all landscape or portrait."]], ["1.0.0", "10 Dec 2026", ["ADS brand frame on renders and site photos: glass watermark, project details and \"Artistic impression\" note as checkboxes; view names from file names; ZIP download; settings remembered."]]];
+const APP_VERSION = '1.20.0', UPDATES = [["1.20.0", "11 Dec 2026", ["Stamp: new Social media section. Pick Instagram, Facebook or WhatsApp, then Post or Story/Status, and every render comes out at the right size: 4:5 posts, 9:16 stories and status, square for WhatsApp chat and DP.", "By default the whole render shows, with the project name and type above it and your description below. Tick Fill the frame for an edge-to-edge photo instead. Stories keep text clear of the app's buttons at the top and bottom.", "File names end with the format, for example -instagram-post."]], ["1.19.1", "11 Dec 2026", ["Collage: Add photos and Use Stamp images now sit side by side."]], ["1.19.0", "11 Dec 2026", ["Collage: the preview is smaller on phones and the page scrolls normally when you swipe over it. To swap photos in the preview, hold one for a moment, then drag.", "Collage: × buttons to clear the heading, sub-heading or details, a Clear text button, and Remove all photos.", "Collage: settings in a clearer order: 1 Photos, 2 Text, 3 Design, 4 Save as. Tapping the empty preview opens your photos."]], ["1.18.3", "11 Dec 2026", ["Scan: the mark at the bottom of each page now reads \"Scanned with ADS Stamp app\"."]], ["1.18.2", "11 Dec 2026", ["Scan: much better at receipts and narrow slips on dark or textured surfaces like a car dashboard. Each outline it finds is now snapped onto the paper's real edge before it is judged, and a side that runs off the paper onto the table is rejected."]], ["1.18.1", "11 Dec 2026", ["Scan: if the page finder is still downloading (first use after an update, slow mobile data), the app no longer settles for rough corners. It checks every page again automatically as soon as the finder is ready."]], ["1.18.0", "11 Dec 2026", ["Scan: colours stay true. Clean document now whitens only the paper and removes shadows; photos, renders, coloured headers and stamps keep their real colour instead of fading.", "Scan: finds the page's corners far more reliably, including white or cream paper on a light table, bedsheet or marble, and pages in front of busy backgrounds. It no longer stops at a photo printed on the page.", "The page finder is downloaded once and kept on the phone, so automatic corners also work offline and on slow mobile data."]], ["1.17.0", "10 Dec 2026", ["Search info now comes from the project: Project type (Hotel, Residence, Hospital… pick or type) and a Description, alongside project name, view and location. Type adds keywords such as \"hotel interior design Gangarampur\" and goes into the file name. Collages use their Details text as the description."]], ["1.16.0", "10 Dec 2026", ["Collage: Glass watermark checkbox, with its own strength (5–200%) and size sliders. It sits across the photos, not the text."]], ["1.15.0", "10 Dec 2026", ["Search & copyright info inside images (JPG, PNG, TIFF; also PDF and collages): title, description, keywords, author, copyright, website and location, in the standard XMP/IPTC and EXIF fields that Google Images, Windows and Photoshop read.", "Search-friendly file names, e.g. master-bedroom-rudrani-regency-gangarampur-ads-creative-space.jpg. Extra keywords field. On by default; one checkbox to turn off."]], ["1.14.0", "10 Dec 2026", ["Collage crop: tap a photo in the collage preview, or Crop under its thumbnail, to choose which part shows. \"Fit space\" matches the exact shape of that photo's space; the other shapes are there too."]], ["1.13.0", "10 Dec 2026", ["Drag to arrange: Stamp images (sets PDF/ZIP order), Collage photos, Scan pages and the Merge list. On a phone, hold for a moment, then drag. In the Collage preview, drag a photo onto another to swap them."]], ["1.12.0", "10 Dec 2026", ["New Collage tab: 1–6 photos in ready layouts, Heading / Sub-heading / Details text at the top or bottom, Dark or Light look, ADS footer. Sizes Portrait 4:5, Square, Story 9:16, Wide 1.91:1 and 16:9 at 2048 px for Instagram, Facebook and WhatsApp. Use Stamp images brings over your stamped photos with their crops."]], ["1.11.0", "10 Dec 2026", ["Facebook: crop shapes 1.91:1 FB wide (landscape post) and FB cover (1640×624), plus Size Facebook · 2048, the largest Facebook keeps sharp. Post shapes renamed: 1:1 Post, 4:5 Post, 9:16 Story (Instagram and Facebook)."]], ["1.10.0", "10 Dec 2026", ["Crop: tap Crop under any image. Drag the box or its corners; shapes Free, Original, 16:9, 4:3, 3:2, 1:1, 4:5 (Instagram portrait), 9:16 (Story). The frame is added after cropping, at full resolution."]], ["1.9.1", "10 Dec 2026", ["Fixed: the Watermark size slider had no effect, and the Project details, Artistic impression and Show view name checkboxes weren't applied, since v1.6.0."]], ["1.9.0", "10 Dec 2026", ["One Download button with choices: Download as Image, PDF or ZIP; then Image type (JPG, JPEG, PNG, WebP, TIFF) or PDF page (same as image, A4, A3); Quality: High or Compressed; and Size."]], ["1.8.0", "10 Dec 2026", ["Download Image button (one image, or each image when there are several); ZIP moved under your images as All as ZIP.", "Image format: JPG, JPEG, PNG, WebP or TIFF (300 dpi, uncompressed, for print). PDF pages stay JPEG."]], ["1.7.0", "10 Dec 2026", ["Separate slider for the bottom band's darkness (0–100%, default 63%).", "Update log: tap the version number at the bottom to see what changed."]], ["1.6.0", "10 Dec 2026", ["Watermark strength slider (5–200%, default 33%) and watermark size slider (15–90% of the width, default 42%).", "Output size: Original, 4K, 2560, Full HD, WhatsApp (1600) or Instagram (1080). Applies to single images, ZIP and PDF."]], ["1.5.0", "10 Dec 2026", ["Scan to PDF: OpenCV page finder, which finds the page on busy or bright backgrounds, white-on-white and in uneven light."]], ["1.4.0", "10 Dec 2026", ["Scan to PDF: better page finding, and the corner screen opens by itself when the edges aren't clear."]], ["1.3.0", "10 Dec 2026", ["Phone layout: bottom tab bar, main buttons fixed at the bottom, preview first."]], ["1.2.0", "10 Dec 2026", ["Scan to PDF tab: camera or gallery, auto crop and straighten, Clean / Original / Greyscale / B&W, \"Scanned with ADS\" mark.", "Installable on Android and iPhone; works offline."]], ["1.1.0", "10 Dec 2026", ["Download PDF of framed renders at full resolution (image size, A4 or A3).", "Merge PDFs tab: PDFs and images, reorder, turn pages, all landscape or portrait."]], ["1.0.0", "10 Dec 2026", ["ADS brand frame on renders and site photos: glass watermark, project details and \"Artistic impression\" note as checkboxes; view names from file names; ZIP download; settings remembered."]]];
 const $ = id => document.getElementById(id);
 const GOLD = '#C59D5F', F = 'Montserrat, sans-serif';
 const imgs = []; let sel = -1, dl = null;
@@ -403,7 +417,7 @@ const logoW = new Image(); logoW.src = LOGO_WHITE;
 const logoG = new Image(); logoG.src = LOGO_GLASS;
 
 // ---------- settings (remembered) ----------
-const ids = ['fProj','fClient','fLoc','fKw','fType','fDesc','glassOp','glassSz','outSize','bandOp','outFmt','dlType','dlQ','pdfSize'], chks = ['optGlass','optProj','optNote','optView','optSeo'];
+const ids = ['fProj','fClient','fLoc','fKw','fType','fDesc','glassOp','glassSz','outSize','bandOp','outFmt','dlType','dlQ','pdfSize','socPlat','socType'], chks = ['optGlass','optProj','optNote','optView','optSeo','socFill'];
 try { const s = JSON.parse(localStorage.getItem('adsStamp') || '{}');
   ids.forEach(i => { if (s[i] != null) $(i).value = s[i]; });
   chks.forEach(i => { if (s[i] != null) $(i).checked = s[i]; }); } catch (e) {}
@@ -472,6 +486,47 @@ function stamp(ctx, W, H, o, view) {
     } }
 }
 
+// ---------- social media formats ----------
+const SOC = { ig: { name: 'Instagram', post: [1440, 1800, 'Post', '4:5'], story: [1440, 2560, 'Story', '9:16'] },
+  fb: { name: 'Facebook', post: [1440, 1800, 'Post', '4:5'], story: [1440, 2560, 'Story', '9:16'] },
+  wa: { name: 'WhatsApp', story: [1440, 2560, 'Status', '9:16'], post: [1440, 1440, 'Chat / DP', 'square'] } };
+function socSize() { const p = $('socPlat').value; if (!SOC[p]) return null; return SOC[p][$('socType').value] || SOC[p].post; }
+function wrapText(ctx, t, maxW, maxLines) { const words = t.split(/\s+/).filter(Boolean), out = []; let line = '';
+  for (const w of words) { const tryL = line ? line + ' ' + w : w; if (ctx.measureText(tryL).width <= maxW || !line) line = tryL; else { out.push(line); line = w; if (out.length === maxLines) break; } }
+  if (out.length < maxLines && line) out.push(line); if (out.length === maxLines && words.join(' ') !== out.join(' ')) out[maxLines - 1] = fit(ctx, out[maxLines - 1] + '…', maxW); return out; }
+function socialCanvas(src, sx, sy, sw, sh, view, scale = 1, demo) {
+  const [TW, TH] = socSize(), W = Math.round(TW * scale), H = Math.round(TH * scale), story = H / W > 1.6;
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
+  const o = { ...opts(), ...(demo || {}) };
+  if ($('socFill').checked) {   // fill: crop the photo to the frame, ADS band along the bottom
+    const ar = W / H; let cw = sw, ch = sh, cx = sx, cy = sy;
+    if (sw / sh > ar) { cw = sh * ar; cx = sx + (sw - cw) / 2; } else { ch = sw / ar; cy = sy + (sh - ch) / 2; }
+    x.drawImage(src, cx, cy, cw, ch, 0, 0, W, H);
+    const Hs = story ? Math.round(H * 0.86) : H;   // stories: keep the band above the app's reply bar
+    if (Hs < H) { x.fillStyle = `rgba(12,12,12,${o.band ?? 0.627})`; x.fillRect(0, Hs, W, H - Hs); }
+    stamp(x, W, Hs, o, view); return c; }
+  // fit: the whole render, project name above it, description below
+  x.fillStyle = '#141414'; x.fillRect(0, 0, W, H);
+  const pad = W * 0.075, u = W / 1440;
+  const title = o.name || (o.view && view) || '', sub = [o.name && o.view && view, $('fType').value.trim(), o.loc].filter(Boolean).join('  ·  '), desc = demo ? '' : $('fDesc').value.trim();
+  x.textBaseline = 'alphabetic'; x.textAlign = 'left';
+  x.font = font(64 * u, 600); const tl = title ? wrapText(x, title, W - 2 * pad, 2) : [];
+  x.font = font(34 * u, 500); const sl = sub ? wrapText(x, sub, W - 2 * pad, 2) : [];
+  x.font = font(32 * u, 400); const dlines = desc ? wrapText(x, desc, W - 2 * pad, story ? 5 : 3) : [];
+  const topH = (tl.length || sl.length) ? 40 * u + tl.length * 76 * u + sl.length * 46 * u + 10 * u : 0, botH = dlines.length ? 40 * u + dlines.length * 46 * u : 0;
+  const safeT = story ? H * 0.11 : 60 * u, safeB = story ? H * 0.14 : 60 * u;
+  const k = Math.min(W / sw, Math.max(H * 0.3, H - safeT - safeB - topH - botH - 60 * u) / sh), iw = Math.round(sw * k), ih = Math.round(sh * k);
+  const total = topH + ih + botH; let y = Math.max(safeT, (H - total) / 2 - (story ? 0 : 10 * u));
+  if (topH) { x.fillStyle = GOLD; x.fillRect(pad, y, 70 * u, Math.max(2, 4 * u)); let ty = y + 40 * u;
+    x.font = font(64 * u, 600); x.fillStyle = '#fff'; for (const l of tl) { ty += 64 * u; x.fillText(l, pad, ty); ty += 12 * u; }
+    x.font = font(34 * u, 500); x.fillStyle = GOLD; for (const l of sl) { ty += 38 * u; x.fillText(l, pad, ty); ty += 8 * u; }
+    y += topH; }
+  const r = document.createElement('canvas'); r.width = iw; r.height = ih; const rx = r.getContext('2d'); rx.imageSmoothingQuality = 'high';
+  rx.drawImage(src, sx, sy, sw, sh, 0, 0, iw, ih); stamp(rx, iw, ih, { ...o, proj: false }, view);
+  x.drawImage(r, Math.round((W - iw) / 2), Math.round(y)); y += ih;
+  if (dlines.length) { let ty = y + 40 * u; x.font = font(32 * u, 400); x.fillStyle = 'rgba(225,222,215,.9)'; for (const l of dlines) { ty += 34 * u; x.fillText(l, pad, ty); ty += 12 * u; } }
+  return c; }
+
 // ---------- preview ----------
 const pv = $('pv'), pctx = pv.getContext('2d');
 function sampleScene(c, W, H) { // placeholder render: wall, floor, window light
@@ -485,6 +540,11 @@ function sampleScene(c, W, H) { // placeholder render: wall, floor, window light
 function viewOf(i) { return i >= 0 ? imgs[i].view : 'Living Room'; }
 function drawPreview() {
   const o = opts(); let W, H;
+  if (socSize()) { const [TW, TH] = socSize(), sc = 1600 / Math.max(TW, TH); let src, r;
+    if (sel >= 0) { src = imgs[sel].img; r = cropOf(imgs[sel]); } else { src = document.createElement('canvas'); src.width = 1600; src.height = 900; sampleScene(src.getContext('2d'), 1600, 900); r = { x: 0, y: 0, w: 1600, h: 900 }; }
+    const demo = sel < 0 && !o.name ? { name: 'Rudrani Regency', loc: o.loc || 'Gangarampur' } : null;
+    const c = socialCanvas(src, r.x, r.y, r.w, r.h, viewOf(sel), sc, demo); pv.width = c.width; pv.height = c.height; pctx.drawImage(c, 0, 0); pv.classList.add('tall'); return; }
+  pv.classList.remove('tall');
   if (sel >= 0) { const r = cropOf(imgs[sel]), k = Math.min(1, 1600 / r.w); W = Math.round(r.w * k); H = Math.round(r.h * k); }
   else { W = 1600; H = 900; }
   if (pv.width !== W || pv.height !== H) { pv.width = W; pv.height = H; }
@@ -532,10 +592,12 @@ const slug = s => s.replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '_');
 const seoSlug = t => String(t).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 function outName(it, i) { const o = opts();
   if ($('optSeo').checked) { const ty = $('fType').value.trim(), p = [it.view, o.name, ty && !(o.name || '').toLowerCase().includes(ty.toLowerCase()) ? ty : '', o.loc].filter(Boolean).map(seoSlug).filter(Boolean);
-    return (p.length ? p.join('-') : seoSlug(it.name.replace(/\.[^.]+$/, ''))) + '-ads-creative-space' + (o.glass ? '-preview' : '') + '.' + $('outFmt').value; }
+    return (p.length ? p.join('-') : seoSlug(it.name.replace(/\.[^.]+$/, ''))) + '-ads-creative-space' + (o.glass ? '-preview' : '') + socTag('-') + '.' + $('outFmt').value; }
   const parts = [o.name, it.view].filter(Boolean).map(slug).filter(Boolean);
-  return (parts.length ? parts.join('_') : slug(it.name.replace(/\.[^.]+$/, ''))) + (o.glass ? '_ADS_WM' : '_ADS') + '.' + $('outFmt').value; }
-function frameCanvas(it, pdf) { const r = cropOf(it), cap = +$('outSize').value || (pdf && $('dlQ').value === 'small' ? 2000 : 0), k = cap ? Math.min(1, cap / Math.max(r.w, r.h)) : 1;
+  return (parts.length ? parts.join('_') : slug(it.name.replace(/\.[^.]+$/, ''))) + (o.glass ? '_ADS_WM' : '_ADS') + socTag('_') + '.' + $('outFmt').value; }
+function socTag(sep) { const z = socSize(); return z ? sep + seoSlug(SOC[$('socPlat').value].name + ' ' + z[2]).replace(/-/g, sep) : ''; }
+function frameCanvas(it, pdf) { if (socSize()) { const r = cropOf(it); return socialCanvas(it.img, r.x, r.y, r.w, r.h, it.view); }
+  const r = cropOf(it), cap = +$('outSize').value || (pdf && $('dlQ').value === 'small' ? 2000 : 0), k = cap ? Math.min(1, cap / Math.max(r.w, r.h)) : 1;
   const W = Math.round(r.w * k), H = Math.round(r.h * k), c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(it.img, r.x, r.y, r.w, r.h, 0, 0, W, H); stamp(x, W, H, opts(), it.view);
   return c; }
@@ -1259,7 +1321,16 @@ window.addEventListener('hashchange', route); route(); drawMerge(); drawScans();
 
 
 // one Download button: what to make comes from "Download as"
-function dlUi() { const t = $('dlType').value, f = $('outFmt').value;
+function socUi() { const p = $('socPlat').value, P = SOC[p];
+  [...$('socPlatSeg').children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === p)));
+  const seg = $('socTypeSeg'); seg.textContent = ''; seg.hidden = $('socFillBox').hidden = !P; $('sizeBox').hidden = !!P;
+  if (P) { if (!P[$('socType').value]) $('socType').value = 'post';
+    for (const t of (p === 'wa' ? ['story', 'post'] : ['post', 'story'])) { const b = document.createElement('button'); b.type = 'button'; b.textContent = P[t][2]; b.setAttribute('aria-pressed', String($('socType').value === t));
+      b.onclick = () => { $('socType').value = t; $('socType').dispatchEvent(new Event('change')); }; seg.append(b); }
+    const z = socSize(); $('socNote').textContent = `${P.name} ${z[2].toLowerCase()} · ${z[3]} · ${z[0]} × ${z[1]} px`; }
+  else $('socNote').textContent = 'Pick an app to get a ready-to-post size, framed for its post or story.'; }
+[...$('socPlatSeg').children].forEach(b => b.onclick = () => { $('socPlat').value = b.dataset.v; $('socPlat').dispatchEvent(new Event('change')); });
+function dlUi() { socUi(); const t = $('dlType').value, f = $('outFmt').value;
   $('fmtBox').hidden = t === 'pdf'; $('pageBox').hidden = t !== 'pdf';
   $('qBox').hidden = t !== 'pdf' && !/^(jpg|jpeg|webp)$/.test(f);
   $('dlWhat').textContent = t === 'pdf' ? 'PDF' : t === 'zip' ? 'ZIP' : 'image' + (imgs.length > 1 ? 's' : ''); }

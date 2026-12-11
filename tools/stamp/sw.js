@@ -1,5 +1,5 @@
 // Offline cache for ADS Render Stamp. Bump VERSION to push an update.
-const VERSION = 'ads-stamp-202612112130';
+const VERSION = 'ads-stamp-202612112300';
 // The page finder (OpenCV, ~10 MB) lives in its own cache, so app updates don't download it again.
 const CV_CACHE = 'ads-stamp-opencv-4.10.0', CV_FILE = './opencv.js';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable.png'];
