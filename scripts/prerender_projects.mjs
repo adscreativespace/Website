@@ -36,7 +36,7 @@ const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
 await ctx.addInitScript(() => { window.__PRERENDER__ = true; });
 await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => {
-  if (YAML && /js-yaml/.test(r.request().url())) return r.fulfill({ status: 200, contentType: "text/javascript", body: YAML });
+  if (YAML && /js-yaml/.test(r.request().url())) return r.fulfill({ status: 200, contentType: "text/javascript", headers: { "access-control-allow-origin": "*" }, body: YAML });   // the page asks for this file with a tamper check, which needs this header
   if (/js-yaml/.test(r.request().url())) return r.continue();
   return r.abort();   // fonts, icons, analytics: not needed to read the text
 });
