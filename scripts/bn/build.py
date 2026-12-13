@@ -12,10 +12,11 @@ BN=str.maketrans('০১২৩৪৫৬৭৮৯','0123456789')
 D={k:v.translate(BN) for k,v in D.items()}
 def url(p): return SITE if p=='index' else SITE+p+'.html'
 def burl(p): return SITE+'bn/'+('' if p=='index' else p+'.html')
-PAGE_RE=r'(index|about|services|packages|consultation|contact|gallery|projects|project|terms|privacy)\.html'
+PAGE_RE=r'(index|about|services|packages|consultation|contact|gallery|projects|project|terms|privacy|founder)\.html'
 JS_LABELS={'>Location<':'>লোকেশন<','>Area<':'>এরিয়া<','>Type<':'>ধরন<','>Style<':'>স্টাইল<','>Year<':'>বছর<','>Client<':'>ক্লায়েন্ট<',
  '>About<':'>প্রজেক্ট সম্পর্কে<','>Highlights<':'>বিশেষ দিক<','>Gallery<':'>গ্যালারি<',"'More Projects'":"'আরও প্রজেক্ট'",'<small>Previous<':'<small>আগের<','<small>Next<':'<small>পরের<','>Related<':'>সম্পর্কিত প্রজেক্ট<',
- 'View Project <i':'প্রজেক্ট দেখুন <i','fa-arrow-left"></i> Back<':'fa-arrow-left"></i> সব প্রজেক্ট<'}
+ 'View Project <i':'প্রজেক্ট দেখুন <i','fa-arrow-left"></i> Back<':'fa-arrow-left"></i> সব প্রজেক্ট<',
+ '>Designed by <a href="bn/founder.html" style="color:#C59D5F;">Atish Dipankar Basak</a>':'>ডিজাইন: <a href="bn/founder.html" style="color:#C59D5F;">অতীশ দীপঙ্কর বসাক</a>'}
 BN_JS='''<script>
   // Bengali text for each project lives in bn/projects/<slug>.json (made by scripts/bn/projects_build.py).
   // Anything without a Bengali version simply stays in English.

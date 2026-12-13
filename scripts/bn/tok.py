@@ -1,6 +1,6 @@
 import re, json, sys, html, os
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.abspath(HERE+'/../..')
-PAGES="index about services packages consultation contact gallery projects project terms privacy".split()
+PAGES="index about services packages consultation contact gallery projects project terms privacy founder".split()
 # tokens: comments, script/style blocks, tags, text
 TOK=re.compile(r'(<!--.*?-->|<script\b.*?</script>|<style\b.*?</style>|<[^>]+>)', re.S|re.I)
 ATTRS=['placeholder','aria-label','title','data-label']

@@ -45,8 +45,8 @@ highlights:
   text: Open, reconfigurable shelving for a changing product range.
 - title: Warm Display Lighting
   text: Concealed shelf lighting that keeps the products in focus.
-- title: One of 34 Stores
-  text: Part of 34 RARE PLANET stores designed by ADS Creative Space.
+- title: One of 30+ Stores
+  text: Part of 30+ RARE PLANET stores designed by ADS Creative Space.
 gallery:
 - image: /images/uploads/rashtrapati-nilayam-souvenir-shop-shopfront-opening-day.jpg
   alt: Rashtrapati Nilayam Souvenir Shop front on opening day
@@ -62,7 +62,7 @@ seo:
     of India in December 2024. Interior design by ADS Creative Space.
 more_stores:
   title: Other RARE PLANET Stores
-  intro: 'ADS Creative Space has designed 34 stores for RARE PLANET and its convenience brand, 2M Minimart, at airports
+  intro: 'ADS Creative Space has designed 30+ stores for RARE PLANET and its convenience brand, 2M Minimart, at airports
     across India. A selection:'
   stores:
   - name: Mumbai Airport

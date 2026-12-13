@@ -1,7 +1,7 @@
 ---
 title: Private Residence | First Independent Project
 subtitle: Living, Dining & Bedroom Interiors – Where ADS Creative Space Began
-description: The first project Atish Dipankar designed as an independent designer, in 2020. Selected
+description: The first project Atish Dipankar designed as an independent designer, in 2019. Selected
   rooms of a 3,200 sq.ft. residence in Gangarampur, with a slatted display partition between the
   living and dining areas, a textured living room feature wall and three bedrooms with built-in
   storage and lit niche shelving.
@@ -11,7 +11,7 @@ order: 21
 category: Residential Interior
 location: Gangarampur, West Bengal
 area: 3,200 sq.ft. residence (selected rooms)
-year: "2020"
+year: "2019"
 style: Contemporary
 client: Private Client
 about_image: /images/uploads/first-project-living-textured-wall-horse-artwork-display-partition.jpg
@@ -42,7 +42,7 @@ features:
     alt: Bedroom with a two-tone full-height wardrobe, a door and a dark panelled bed wall
 highlights:
   - title: First Independent Project
-    text: Designed in 2020, the project that started ADS Creative Space.
+    text: Designed in 2019, the project that started ADS Creative Space.
   - title: Open Living-Dining Partition
     text: A slatted display unit separates the spaces without closing them off.
   - title: Lit Niche Shelving Wall
@@ -64,10 +64,10 @@ gallery:
     alt: Bedroom with a damask wallpaper panel, fabric-finish headboard and wardrobe with dresser
 seo:
   meta_title: First Independent Project, Gangarampur | ADS Creative Space
-  meta_description: The 2020 residential interior that began ADS Creative Space, with a slatted
+  meta_description: The 2019 residential interior that began ADS Creative Space, with a slatted
     living-dining partition, textured walls and lit niche shelving in Gangarampur.
 ---
-This 2020 residence in Gangarampur was the first project Atish Dipankar took on as an independent designer, and it marks where ADS Creative Space began.
+This 2019 residence in Gangarampur was the first project Atish Dipankar took on as an independent designer, and it marks where ADS Creative Space began.
 
 The brief covered selected rooms of a 3,200 sq.ft. home: the living and dining areas and the bedrooms. Instead of a solid wall, a slatted white display partition separates the living and dining spaces while keeping them visually connected. Textured feature walls and lit display niches give each room a focal point.
 
