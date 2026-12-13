@@ -1,7 +1,7 @@
 ---
-title: Executive Office for Ghosh Diagnostics
+title: Executive Office for Ghosh Healthcare
 subtitle: Executive Consultation & Administrative Office
-description: An executive consultation and administrative workspace designed for Ghosh Diagnostics, balancing
+description: An executive consultation and administrative workspace designed for Ghosh Healthcare, balancing
   professional meetings, operational efficiency and a refined corporate healthcare identity.
 thumbnail: /images/uploads/ghosh-healthcare-executive-office-site-photo-desk-logo-wall.jpg
 hero_image: /images/uploads/ghosh-healthcare-executive-office-site-photo-desk-logo-wall.jpg
@@ -11,7 +11,7 @@ location: Gangarampur, West Bengal, India
 area: Approx. 320 sq.ft.
 year: '2026'
 style: Contemporary | Minimal | Warm Modern Healthcare Interior
-client: Ghosh Diagnostics
+client: Ghosh Healthcare
 about_image: /images/uploads/ghosh-diagnostics-executive-office-backlit-logo-wall.jpg
 features:
 - title: Executive Meeting & Consultation Space
@@ -51,7 +51,7 @@ gallery:
 - image: /images/uploads/ghosh-diagnostics-office-consultation-desk-lounge-seating.jpg
   alt: Consultation desk with visitor chairs and a lounge sofa under black track lighting
 - image: /images/uploads/ghosh-diagnostics-executive-office-backlit-logo-wall.jpg
-  alt: Executive office with a curved consultation desk and backlit Ghosh Diagnostics logo wall
+  alt: Executive office with a curved consultation desk and backlit Ghosh Healthcare logo wall
 - image: /images/uploads/ghosh-diagnostics-office-consultation-desk-front-view.jpg
   alt: Front view of the consultation desk with visitor chairs and illuminated display shelving
 - image: /images/uploads/ghosh-diagnostics-admin-workstation-file-storage.jpg
@@ -59,8 +59,8 @@ gallery:
 - image: /images/uploads/ghosh-diagnostics-admin-workspace-display-shelving.jpg
   alt: Administrative workspace with integrated file storage, display niches and a coffee station
 seo:
-  meta_title: Executive Office for Ghosh Diagnostics | ADS Creative Space
-  meta_description: Executive consultation and administrative office for Ghosh Diagnostics, Gangarampur,
+  meta_title: Executive Office for Ghosh Healthcare | ADS Creative Space
+  meta_description: Executive consultation and administrative office for Ghosh Healthcare, Gangarampur,
     with warm wood finishes, integrated storage and layered lighting.
 ---
-Designed as the executive workspace for Ghosh Diagnostics, this office brings together management, doctors and healthcare partners in a refined, functional environment. Warm materials, integrated storage and thoughtful lighting create a professional space that supports everyday operations while reflecting the organization's identity.
+Designed as the executive workspace for Ghosh Healthcare, this office brings together management, doctors and healthcare partners in a refined, functional environment. Warm materials, integrated storage and thoughtful lighting create a professional space that supports everyday operations while reflecting the organization's identity.
