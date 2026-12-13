@@ -35,9 +35,9 @@
     /* ── HERO ── */
     .pd-hero { display: grid; grid-template-columns: 1fr 1.3fr; min-height: 85vh; background: #F8F7F3; }
     .pd-hero-left { padding: 120px 8% 80px; display: flex; flex-direction: column; justify-content: center; }
-    .pd-back { display: inline-flex; align-items: center; gap: 8px; color: #C59D5F; text-decoration: none; font-size: 0.85rem; font-weight: 500; margin-bottom: 50px; }
+    .pd-back { display: inline-flex; align-items: center; gap: 8px; color: var(--gold-ink); text-decoration: none; font-size: 0.85rem; font-weight: 500; margin-bottom: 50px; }
     .pd-hero-left h1 { font-family: 'Playfair Display', 'Noto Serif Bengali', serif; font-size: 3.6rem; line-height: 1.1; color: #111; margin: 0 0 12px 0; }
-    .pd-hero-subtitle { font-family: 'Playfair Display', 'Noto Serif Bengali', serif; font-size: 1.5rem; color: #C59D5F; margin-bottom: 30px; }
+    .pd-hero-subtitle { font-family: 'Playfair Display', 'Noto Serif Bengali', serif; font-size: 1.5rem; color: var(--gold-ink); margin-bottom: 30px; }
     .pd-hero-desc { font-size: 0.95rem; line-height: 1.8; color: #666; max-width: 85%; text-align: justify; }
     .pd-hero-right img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
@@ -49,7 +49,7 @@
 
     /* ── ABOUT SECTION ── */
     .pd-about { display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px; align-items: center; padding: 80px 6%; max-width: 1300px; margin: 0 auto; }
-    .pd-section-label { font-size: 0.8rem; color: #C59D5F; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; margin-bottom: 24px; }
+    .pd-section-label { font-size: 0.8rem; color: var(--gold-ink); text-transform: uppercase; letter-spacing: 2px; font-weight: 600; margin-bottom: 24px; }
     
     /* THE FILL FIX */
     .pd-body-text { 
@@ -71,7 +71,7 @@
     .pd-feature.flip { grid-template-columns: 1fr 1.2fr; }
     .pd-feature img { width: 100%; height: auto; display: block; }
     .pd-feature-text-wrap { padding: 40px; background: #F8F7F3; }
-    .pd-feature-title { font-family: 'Playfair Display', 'Noto Serif Bengali', serif; font-size: 1.4rem; color: #C59D5F; margin-bottom: 15px; }
+    .pd-feature-title { font-family: 'Playfair Display', 'Noto Serif Bengali', serif; font-size: 1.4rem; color: var(--gold-ink); margin-bottom: 15px; }
     .pd-feature-desc { font-size: 0.95rem; color: #555; line-height: 1.8; text-align: justify; }
 
     /* ── HIGHLIGHTS ── */
@@ -100,8 +100,8 @@
     /* ── NAVIGATION ── */
     .pd-project-nav { max-width: 1300px; margin: 0 auto 60px; padding: 0 6%; display: flex; justify-content: space-between; gap: 20px; }
     .pd-project-nav a { flex: 1; text-decoration: none; border: 1px solid #E5E5E5; padding: 20px; color: #111; background: #fff; transition: 0.3s; }
-    .pd-project-nav a:hover { border-color: #C59D5F; color: #C59D5F; }
-    .pd-project-nav small { display: block; font-size: 0.7rem; text-transform: uppercase; color: #999; margin-bottom: 5px; }
+    .pd-project-nav a:hover { border-color: #C59D5F; color: var(--gold-ink); }
+    .pd-project-nav small { display: block; font-size: 0.7rem; text-transform: uppercase; color: #6E6E6E; margin-bottom: 5px; }
 
     /* ── RELATED ── */
     .pd-related { padding: 70px 6% 90px; background: #F8F7F3; }
@@ -123,7 +123,7 @@
     .lb.open { display: flex; }
     .lb-img { max-width: 92vw; max-height: 82vh; object-fit: contain; border-radius: 4px; user-select: none; -webkit-user-drag: none; }
     .lb-cap { color: #ddd; font-family: 'Montserrat', 'Hind Siliguri', sans-serif; font-size: 0.85rem; margin-top: 14px; text-align: center; max-width: 80vw; line-height: 1.5; }
-    .lb-count { position: absolute; top: 22px; left: 24px; color: #aaa; font-family: 'Montserrat', 'Hind Siliguri', sans-serif; font-size: 0.8rem; letter-spacing: 1px; }
+    .lb-count { position: absolute; top: 22px; left: 24px; color: #6E6E6E; font-family: 'Montserrat', 'Hind Siliguri', sans-serif; font-size: 0.8rem; letter-spacing: 1px; }
     .lb-btn { position: absolute; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: #fff; width: 48px; height: 48px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .2s; }
     .lb-btn:hover, .lb-btn:focus-visible { background: rgba(196,155,92,0.85); outline: none; }
     .lb-close { top: 16px; right: 18px; }
@@ -165,6 +165,7 @@
         <li><a href="bn/projects/contemporary-master-bedroom-soft-sage-luxury-interior.html" class="lang-switch" lang="bn" hreflang="bn">বাংলা</a></li>
     </ul>
 </nav>
+<main>
 
   <div id="pd-root">
 <div class="pd-hero">
@@ -173,7 +174,7 @@
               <h1>Manna Residence | Bedroom Interiors</h1>
               <div class="pd-hero-subtitle">Sage Master Bedroom &amp; Blue Study Bedroom</div>
               <p class="pd-hero-desc">Two contemporary bedrooms for the Manna residence in Balurghat, a soft sage master bedroom with peacock wallpaper and a custom window seat, and a calm blue-and-white bedroom with a built-in study, gold leaf wall art and botanical Roman blinds.</p>
-              <p class="pd-designer" style="margin-top:22px;font-size:.9rem;color:#666;">Designed by <a href="founder.html" style="color:#C59D5F;">Atish Dipankar Basak</a></p>
+              <p class="pd-designer" style="margin-top:22px;font-size:.9rem;color:#666;">Designed by <a href="founder.html" style="color:var(--gold-ink);">Atish Dipankar Basak</a></p>
             </div>
             <div class="pd-hero-right"><img src="images/uploads/sage-master-bedroom-peacock-wallpaper-headboard-hero.jpg" alt="Manna Residence | Bedroom Interiors"></div>
           </div>
@@ -192,6 +193,7 @@
         <div class="pd-feature"><div><img src="images/uploads/sage-master-bedroom-peacock-wallpaper-headboard.jpg" alt="Upholstered headboard against peacock chinoiserie wallpaper, with geometric wall art and fitted wardrobe" loading="lazy"></div><div class="pd-feature-text-wrap"><div class="pd-feature-title">Intelligent Space Planning</div><div class="pd-feature-desc">Every inch of the master bedroom has been carefully planned to maximize comfort and functionality. Integrated storage, seamless furniture detailing, and clear circulation create a spacious environment without compromising the minimalist design language.</div></div></div><div class="pd-feature flip"><div class="pd-feature-text-wrap"><div class="pd-feature-title">Comfort Meets Elegance</div><div class="pd-feature-desc">The custom window seating, layered ambient lighting, and carefully selected materials create a warm and relaxing atmosphere. Soft textures and elegant detailing transform the master bedroom into a luxurious personal retreat.</div></div><div><img src="images/uploads/sage-master-bedroom-window-seat-fluted-wainscot.jpg" alt="Sage master bedroom with a custom window seat and fluted wainscot panelling" loading="lazy"></div></div><div class="pd-feature"><div><img src="images/uploads/manna-residence-blue-bedroom-gold-leaf-headboard-study.jpg" alt="Blue and white bedroom with a channel-tufted headboard, gold leaf wall art and a built-in study desk" loading="lazy"></div><div class="pd-feature-text-wrap"><div class="pd-feature-title">A Calm Blue Bedroom</div><div class="pd-feature-desc">The second bedroom pairs white and dusty-blue panelling with a channel-tufted upholstered headboard and a scatter of gold leaf sculptures on the wall above. Botanical-print Roman blinds, a backlit full-length mirror and a curved, cove-lit ceiling edge keep the room light and serene.</div></div></div><div class="pd-feature flip"><div class="pd-feature-text-wrap"><div class="pd-feature-title">Study, Storage &amp; Personal Touches</div><div class="pd-feature-desc">A floating study desk with lit shelving is built in beside the window, flowing into full-height two-tone wardrobes. The door repeats the blue-and-white palette with fluted inlays, while a gallery of black-and-white framed prints adds a personal touch to the opposite wall.</div></div><div><img src="images/uploads/manna-residence-blue-bedroom-study-desk-wardrobe.jpg" alt="Built-in floating study desk with lit shelves beside two-tone wardrobes and a fluted blue door" loading="lazy"></div></div><div class="pd-highlights"><div class="pd-section-label" style="max-width:1300px;margin:0 auto;">Highlights</div><div class="pd-hl-grid"><div class="pd-hl-item"><i class="fas fa-check-circle"></i><div class="pd-hl-title">Two Rooms, Two Palettes</div><div class="pd-hl-text">Soft sage with peacock wallpaper in the master; dusty blue and white in the second bedroom.</div></div><div class="pd-hl-item"><i class="fas fa-check-circle"></i><div class="pd-hl-title">Custom Upholstered Headboards</div><div class="pd-hl-text">Bespoke headboards anchor both rooms as the visual focal point.</div></div><div class="pd-hl-item"><i class="fas fa-check-circle"></i><div class="pd-hl-title">Built-In Study</div><div class="pd-hl-text">A floating desk with lit shelving is integrated into the second bedroom's joinery.</div></div><div class="pd-hl-item"><i class="fas fa-check-circle"></i><div class="pd-hl-title">Gold Leaf Wall Art</div><div class="pd-hl-text">Sculpted gold leaves bring warmth and movement to the blue bedroom's headboard wall.</div></div><div class="pd-hl-item"><i class="fas fa-check-circle"></i><div class="pd-hl-title">Premium Material Palette</div><div class="pd-hl-text">Wallpaper, marble flooring, textured upholstery and warm metallic accents throughout.</div></div></div></div><div class="pd-gallery"><div class="pd-section-label">Gallery</div><div class="pd-gal-grid"><img src="images/uploads/sage-master-bedroom-peacock-wallpaper-headboard.jpg" alt="Upholstered headboard against peacock chinoiserie wallpaper, with geometric wall art and fitted wardrobe" title="Upholstered headboard against peacock chinoiserie wallpaper, with geometric wall art and fitted wardrobe" loading="lazy"><img src="images/uploads/sage-master-bedroom-bed-wall-front-view.jpg" alt="Front view of the bed wall with peacock wallpaper, brass wall sconces and sage side units" title="Front view of the bed wall with peacock wallpaper, brass wall sconces and sage side units" loading="lazy"><img src="images/uploads/sage-master-bedroom-window-seat-fluted-wainscot.jpg" alt="Sage master bedroom with a custom window seat and fluted wainscot panelling" title="Sage master bedroom with a custom window seat and fluted wainscot panelling" loading="lazy"><img src="images/uploads/manna-residence-blue-bedroom-gold-leaf-headboard-study.jpg" alt="Blue and white bedroom with a channel-tufted headboard, gold leaf wall art and a built-in study desk" title="Blue and white bedroom with a channel-tufted headboard, gold leaf wall art and a built-in study desk" loading="lazy"><img src="images/uploads/manna-residence-blue-bedroom-study-desk-wardrobe.jpg" alt="Built-in floating study desk with lit shelves beside two-tone wardrobes and a fluted blue door" title="Built-in floating study desk with lit shelves beside two-tone wardrobes and a fluted blue door" loading="lazy"><img src="images/uploads/manna-residence-blue-bedroom-photo-gallery-wall.jpg" alt="Blue bedroom with a gallery wall of framed black-and-white prints, botanical blinds and gold leaf art" title="Blue bedroom with a gallery wall of framed black-and-white prints, botanical blinds and gold leaf art" loading="lazy"></div></div><div class="pd-project-nav"><a href="projects/executive-office-for-ghosh-diagnostics.html"><small>Previous</small><strong>Executive Office for Ghosh Healthcare</strong></a><a href="projects/shiva-temple-luxury-home-temple-gangarampur.html" style="text-align:right;"><small>Next</small><strong>Shiva Temple | Luxury Home Temple</strong></a></div><div class="pd-related"><div style="max-width:1300px;margin:0 auto;"><div class="pd-section-label">Related</div><div class="pd-related-grid"><a href="projects/rashtrapati-nilayam-souvenir-shop-rare-planet.html" class="rel-card"><img src="images/uploads/rashtrapati-nilayam-souvenir-shop-shopfront-opening-day-web.jpg" alt="Rashtrapati Nilayam Souvenir Shop" loading="lazy"><div class="rel-info"><strong>Rashtrapati Nilayam Souvenir Shop</strong><small>Retail Interior</small></div></a><a href="projects/rudrani-regency.html" class="rel-card"><img src="images/uploads/rudrani-regency-hotel-exterior-facade-sunset.jpg" alt="Rudrani Regency" loading="lazy"><div class="rel-info"><strong>Rudrani Regency</strong><small>Hospitality</small></div></a><a href="projects/dey-sarkar-residence-balurghat.html" class="rel-card"><img src="images/uploads/dey-sarkar-residence-foyer-water-wall-vertical-garden-timber-arch-web.jpg" alt="Dey Sarkar Residence" loading="lazy"><div class="rel-info"><strong>Dey Sarkar Residence</strong><small>Residential Interior</small></div></a></div></div></div>
   </div>
 
+</main>
   <footer class="advanced-footer">
   <div class="footer-grid">
       <div class="f-col">
@@ -199,15 +201,15 @@
               <img src="logo.png" alt="ADS Creative Space"
                    style="height:48px; width:auto; margin-bottom:16px; filter:brightness(0) invert(1);">
           </a>
-          <p>Architecture and interior design consultancy creating timeless spaces that inspire.</p><p style="font-family:'Playfair Display','Noto Serif Bengali',Georgia,serif;font-style:italic;color:#C59D5F;margin-top:10px;">Driven by Vision. Defined by Precision.</p>
+          <p>Architecture and interior design consultancy creating timeless spaces that inspire.</p><p style="font-family:'Playfair Display','Noto Serif Bengali',Georgia,serif;font-style:italic;color:var(--gold-ink);margin-top:10px;">Driven by Vision. Defined by Precision.</p>
           <div class="socials" style="margin-top:16px;">
-              <a href="https://www.facebook.com/adscreativespace" target="_blank">
+              <a href="https://www.facebook.com/adscreativespace" target="_blank" aria-label="Facebook">
                   <i class="fa-brands fa-facebook-f"></i>
               </a>
-              <a href="https://www.instagram.com/adscreativespace" target="_blank">
+              <a href="https://www.instagram.com/adscreativespace" target="_blank" aria-label="Instagram">
                   <i class="fa-brands fa-instagram"></i>
               </a>
-              <a href="https://in.pinterest.com/adscreativespace/" target="_blank">
+              <a href="https://in.pinterest.com/adscreativespace/" target="_blank" aria-label="Pinterest">
                   <i class="fa-brands fa-pinterest-p"></i>
               </a>
           </div>
@@ -394,7 +396,7 @@
               <h1>${cur.title}</h1>
               <div class="pd-hero-subtitle">${cur.subtitle || ''}</div>
               <p class="pd-hero-desc">${cur.description}</p>
-              <p class="pd-designer" style="margin-top:22px;font-size:.9rem;color:#666;">Designed by <a href="founder.html" style="color:#C59D5F;">Atish Dipankar Basak</a></p>
+              <p class="pd-designer" style="margin-top:22px;font-size:.9rem;color:#666;">Designed by <a href="founder.html" style="color:var(--gold-ink);">Atish Dipankar Basak</a></p>
             </div>
             <div class="pd-hero-right"><img src="${hImg}" alt="${esc(cur.title)}"></div>
           </div>
@@ -430,7 +432,7 @@
 
         if (cur.more_stores?.stores?.length) {
           const ms = cur.more_stores;
-          h += `<div class="pd-more"><div class="pd-section-label">${esc(ms.title || 'More Projects')}</div>${ms.intro ? `<p class="pd-more-intro">${esc(ms.intro)}</p>` : ''}<div class="pd-more-grid">${ms.stores.map(x => `<div class="pd-more-card"><img src="${fixImg(x.image)}" alt="${esc(x.alt || x.name)}" loading="lazy"><h4>${esc(x.name)}</h4><p>${esc(x.text || '')}</p></div>`).join('')}</div></div>`;
+          h += `<div class="pd-more"><div class="pd-section-label">${esc(ms.title || 'More Projects')}</div>${ms.intro ? `<p class="pd-more-intro">${esc(ms.intro)}</p>` : ''}<div class="pd-more-grid">${ms.stores.map(x => `<div class="pd-more-card"><img src="${fixImg(x.image)}" alt="${esc(x.alt || x.name)}" loading="lazy"><h4 aria-level="2">${esc(x.name)}</h4><p>${esc(x.text || '')}</p></div>`).join('')}</div></div>`;
         }
 
         if (prev || next) h += `<div class="pd-project-nav">${prev?`<a href="${PDIR}${prev.slug}.html"><small>Previous</small><strong>${prev.title}</strong></a>`:'<div></div>'}${next?`<a href="${PDIR}${next.slug}.html" style="text-align:right;"><small>Next</small><strong>${next.title}</strong></a>`:'<div></div>'}</div>`;

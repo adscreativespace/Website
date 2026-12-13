@@ -36,9 +36,9 @@
     /* ── HERO ── */
     .pd-hero { display: grid; grid-template-columns: 1fr 1.3fr; min-height: 85vh; background: #F8F7F3; }
     .pd-hero-left { padding: 120px 8% 80px; display: flex; flex-direction: column; justify-content: center; }
-    .pd-back { display: inline-flex; align-items: center; gap: 8px; color: #C59D5F; text-decoration: none; font-size: 0.85rem; font-weight: 500; margin-bottom: 50px; }
+    .pd-back { display: inline-flex; align-items: center; gap: 8px; color: var(--gold-ink); text-decoration: none; font-size: 0.85rem; font-weight: 500; margin-bottom: 50px; }
     .pd-hero-left h1 { font-family: 'Playfair Display', 'Noto Serif Bengali', serif; font-size: 3.6rem; line-height: 1.1; color: #111; margin: 0 0 12px 0; }
-    .pd-hero-subtitle { font-family: 'Playfair Display', 'Noto Serif Bengali', serif; font-size: 1.5rem; color: #C59D5F; margin-bottom: 30px; }
+    .pd-hero-subtitle { font-family: 'Playfair Display', 'Noto Serif Bengali', serif; font-size: 1.5rem; color: var(--gold-ink); margin-bottom: 30px; }
     .pd-hero-desc { font-size: 0.95rem; line-height: 1.8; color: #666; max-width: 85%; text-align: justify; }
     .pd-hero-right img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
@@ -50,7 +50,7 @@
 
     /* ── ABOUT SECTION ── */
     .pd-about { display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px; align-items: center; padding: 80px 6%; max-width: 1300px; margin: 0 auto; }
-    .pd-section-label { font-size: 0.8rem; color: #C59D5F; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; margin-bottom: 24px; }
+    .pd-section-label { font-size: 0.8rem; color: var(--gold-ink); text-transform: uppercase; letter-spacing: 2px; font-weight: 600; margin-bottom: 24px; }
     
     /* THE FILL FIX */
     .pd-body-text { 
@@ -72,7 +72,7 @@
     .pd-feature.flip { grid-template-columns: 1fr 1.2fr; }
     .pd-feature img { width: 100%; height: auto; display: block; }
     .pd-feature-text-wrap { padding: 40px; background: #F8F7F3; }
-    .pd-feature-title { font-family: 'Playfair Display', 'Noto Serif Bengali', serif; font-size: 1.4rem; color: #C59D5F; margin-bottom: 15px; }
+    .pd-feature-title { font-family: 'Playfair Display', 'Noto Serif Bengali', serif; font-size: 1.4rem; color: var(--gold-ink); margin-bottom: 15px; }
     .pd-feature-desc { font-size: 0.95rem; color: #555; line-height: 1.8; text-align: justify; }
 
     /* ── HIGHLIGHTS ── */
@@ -101,8 +101,8 @@
     /* ── NAVIGATION ── */
     .pd-project-nav { max-width: 1300px; margin: 0 auto 60px; padding: 0 6%; display: flex; justify-content: space-between; gap: 20px; }
     .pd-project-nav a { flex: 1; text-decoration: none; border: 1px solid #E5E5E5; padding: 20px; color: #111; background: #fff; transition: 0.3s; }
-    .pd-project-nav a:hover { border-color: #C59D5F; color: #C59D5F; }
-    .pd-project-nav small { display: block; font-size: 0.7rem; text-transform: uppercase; color: #999; margin-bottom: 5px; }
+    .pd-project-nav a:hover { border-color: #C59D5F; color: var(--gold-ink); }
+    .pd-project-nav small { display: block; font-size: 0.7rem; text-transform: uppercase; color: #6E6E6E; margin-bottom: 5px; }
 
     /* ── RELATED ── */
     .pd-related { padding: 70px 6% 90px; background: #F8F7F3; }
@@ -124,7 +124,7 @@
     .lb.open { display: flex; }
     .lb-img { max-width: 92vw; max-height: 82vh; object-fit: contain; border-radius: 4px; user-select: none; -webkit-user-drag: none; }
     .lb-cap { color: #ddd; font-family: 'Montserrat', 'Hind Siliguri', sans-serif; font-size: 0.85rem; margin-top: 14px; text-align: center; max-width: 80vw; line-height: 1.5; }
-    .lb-count { position: absolute; top: 22px; left: 24px; color: #aaa; font-family: 'Montserrat', 'Hind Siliguri', sans-serif; font-size: 0.8rem; letter-spacing: 1px; }
+    .lb-count { position: absolute; top: 22px; left: 24px; color: #6E6E6E; font-family: 'Montserrat', 'Hind Siliguri', sans-serif; font-size: 0.8rem; letter-spacing: 1px; }
     .lb-btn { position: absolute; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: #fff; width: 48px; height: 48px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .2s; }
     .lb-btn:hover, .lb-btn:focus-visible { background: rgba(196,155,92,0.85); outline: none; }
     .lb-close { top: 16px; right: 18px; }
@@ -185,6 +185,7 @@
         <li><a href="projects/pastel-suite-contemporary-bedroom-interior.html" class="lang-switch" lang="en" hreflang="en">English</a></li>
     </ul>
 </nav>
+<main>
 
   <div id="pd-root">
 <div class="pd-hero">
@@ -193,7 +194,7 @@
               <h1>দ্য প্যাস্টেল স্যুট | আধুনিক বেডরুম ইন্টেরিয়র</h1>
               <div class="pd-hero-subtitle">লাউঞ্জ, স্টাডি ও ওয়াক-ইন ড্রেসিংসহ বহু-অংশের বেডরুম</div>
               <p class="pd-hero-desc">এক ঘরে চার কাজের বেডরুম স্যুট। ঘুমের জায়গা, লাউঞ্জ কর্নার, স্টাডি ও ওয়াক-ইন ড্রেসিং — দেওয়াল নয়, আলো ও মেটেরিয়াল দিয়ে আলাদা করা, পাউডার নীল, উষ্ণ সাদা ও কংক্রিট ধূসরের নরম রঙে, রোজ-গোল্ড ও পিতলের ছোঁয়ায়।</p>
-              <p class="pd-designer" style="margin-top:22px;font-size:.9rem;color:#666;">ডিজাইন: <a href="bn/founder.html" style="color:#C59D5F;">অতীশ দীপঙ্কর বসাক</a></p>
+              <p class="pd-designer" style="margin-top:22px;font-size:.9rem;color:#666;">Designed by <a href="bn/founder.html" style="color:var(--gold-ink);">Atish Dipankar Basak</a></p>
             </div>
             <div class="pd-hero-right"><img src="images/uploads/pastel-suite-bedroom-rose-gold-fluted-glass-partition-hero.jpg" alt="দ্য প্যাস্টেল স্যুট | আধুনিক বেডরুম ইন্টেরিয়র"></div>
           </div>
@@ -212,6 +213,7 @@
         <div class="pd-feature"><div><img src="images/uploads/pastel-suite-curved-upholstered-bed-concrete-feature-wall.jpg" alt="Curved upholstered bed against a cove-lit concrete-texture feature wall" loading="lazy"></div><div class="pd-feature-text-wrap"><div class="pd-feature-title">ঘুমের অংশ</div><div class="pd-feature-desc">কুইল্টেড হেডবোর্ডসহ বাঁকানো, পাখা-ধারের গদি-মোড়া খাট কংক্রিট-টেক্সচারের ফিচার ওয়ালের সামনে, নরম কোণের কোভ-আলোকিত খাঁজে ফ্রেম করা। ভাসমান পাউডার-নীল সাইড ইউনিট ও পিতলের রিং ওয়াল-লাইট শান্ত, গোছানো বিন্যাস সম্পূর্ণ করে, আর পাতলা ও ব্ল্যাকআউট পর্দা দিনের আলোর পুরো নিয়ন্ত্রণ দেয়।</div></div></div><div class="pd-feature flip"><div class="pd-feature-text-wrap"><div class="pd-feature-title">নিরিবিলি লাউঞ্জ কর্নার</div><div class="pd-feature-desc">ঘরের অন্য দিকে বাঁকানো বুকলে লাভসিট আর ফ্লুটেড পিতলের পায়ার উপর গোল মার্বেল-টপ টেবিল — পড়া ও গল্পের কোণ। ব্যাকলিট ভাস্কর্যধর্মী রিলিফ প্যানেল জায়গাটির কেন্দ্র, আর উপরের ঝাড়বাতি-ফ্যান স্যুটের মধ্যে কোণটিকে দেয় নিজস্ব পরিচয়।</div></div><div><img src="images/uploads/pastel-suite-boucle-loveseat-marble-table-relief-art.jpg" alt="Bouclé loveseat and marble-brass table under a backlit sculptural relief" loading="lazy"></div></div><div class="pd-feature"><div><img src="images/uploads/pastel-suite-floating-study-desk-arched-niche.jpg" alt="Floating study desk with an arched niche, LED-lit shelving and fluted panelling" loading="lazy"></div><div class="pd-feature-text-wrap"><div class="pd-feature-title">দেওয়ালে বসানো স্টাডি</div><div class="pd-feature-desc">গোলাকার ফ্লুটেড ড্রয়ারসহ ভাসমান পাউডার-নীল ডেস্ক ফ্লুটেড প্যানেলিং ও নরম আর্চ কুলুঙ্গির সামনে। LED-আলোকিত খোলা তাকে বই, আর উপরের বন্ধ স্টোরেজ কাজের জায়গাকে রাখে গোছানো ও মনোযোগী।</div></div></div><div class="pd-feature flip"><div class="pd-feature-text-wrap"><div class="pd-feature-title">ফিচার ওয়াল হিসেবে ওয়ার্ডরোব</div><div class="pd-feature-desc">পুরো উচ্চতার ওয়ার্ডরোব শাটারে ফ্লুটেড আর্চ ইনলে মোটিফ, যা স্যুট জুড়ে থাকা বাঁকের পুনরাবৃত্তি। LED-আলোকিত খোলা কুলুঙ্গি স্টোরেজের দেওয়ালকে ভাঙে ও সাজসজ্জা দেখায়, আর লফট ইউনিট দৃষ্টিতে ভার না বাড়িয়েই জায়গা বাড়ায়।</div></div><div><img src="images/uploads/pastel-suite-wardrobe-fluted-arch-design-display-niches.jpg" alt="Full-height wardrobe with a fluted arch inlay motif and illuminated display niches" loading="lazy"></div></div><div class="pd-feature"><div><img src="images/uploads/pastel-suite-walk-in-dressing-organic-mirror-vanity.jpg" alt="Walk-in dressing zone with an organic mirror and curved floating vanity" loading="lazy"></div><div class="pd-feature-text-wrap"><div class="pd-feature-title">ওয়াক-ইন ড্রেসিং অংশ</div><div class="pd-feature-desc">কংক্রিট-ফিনিশের দেওয়ালে অর্গানিক আকারের আয়না, নিচে গদি-মোড়া পাউফসহ বাঁকানো ভাসমান ভ্যানিটি। কালো ফ্রেমের ফ্লুটেড কাচের ক্যাবিনেট স্টোরেজকে হালকা ও সহজে দেখার মতো রাখে, আর নিচের ড্রয়ারে রোজকার জিনিস।</div></div></div><div class="pd-feature flip"><div class="pd-feature-text-wrap"><div class="pd-feature-title">দেওয়াল ছাড়াই ভাগ</div><div class="pd-feature-desc">ফ্লুটেড কাচ ও বসানো ডিসপ্লে তাকসহ রোজ-গোল্ড ধাতব ফ্রেমের পার্টিশন ড্রেসিং অংশকে বেডরুম থেকে আলাদা করে। জায়গাটা আড়াল করে, তবু আলো ও দৃষ্টি পার হতে দেয় — তাই পুরো স্যুটটা একটা খোলা, যুক্ত ঘর বলে মনে হয়।</div></div><div><img src="images/uploads/pastel-suite-black-frame-fluted-glass-cabinets-partition.jpg" alt="Black-framed fluted glass cabinets beside the rose-gold fluted-glass partition" loading="lazy"></div></div><div class="pd-highlights"><div class="pd-section-label" style="max-width:1300px;margin:0 auto;">বিশেষ দিক</div><div class="pd-hl-grid"><div class="pd-hl-item"><i class="fas fa-check-circle"></i><div class="pd-hl-title">রোজ-গোল্ড ফ্লুটেড কাচের পার্টিশন</div><div class="pd-hl-text">আধা-স্বচ্ছ পার্টিশন ঘরকে ভাগ করে, অথচ খোলা ও উজ্জ্বল রাখে।</div></div><div class="pd-hl-item"><i class="fas fa-check-circle"></i><div class="pd-hl-title">একটানা বাঁকের ভাষা</div><div class="pd-hl-text">সিলিং, খাট, আয়না, ডেস্ক ও ওয়ার্ডরোবের আর্চে বারবার বাঁক — শান্ত, এক সুরের অনুভূতি।</div></div><div class="pd-hl-item"><i class="fas fa-check-circle"></i><div class="pd-hl-title">স্তরে-স্তরে আলো</div><div class="pd-hl-text">চারপাশের কোভ লাইটিং, রিসেসড ডাউনলাইট, LED-আলোকিত কুলুঙ্গি ও পিতলের রিং ওয়াল-লাইট।</div></div><div class="pd-hl-item"><i class="fas fa-check-circle"></i><div class="pd-hl-title">বাছাই করা মেটেরিয়াল</div><div class="pd-hl-text">কংক্রিট-টেক্সচার প্যানেল, জলরঙের উদ্ভিদ-নকশার ওয়ালকভারিং, স্ট্যাচুয়ারিও-লুক মেঝে, বুকলে ও পিতল।</div></div><div class="pd-hl-item"><i class="fas fa-check-circle"></i><div class="pd-hl-title">এক ঘরে চার কাজ</div><div class="pd-hl-text">ঘুম, লাউঞ্জ, স্টাডি ও ড্রেসিং — একটি স্যুটের মধ্যেই পরিকল্পিত।</div></div><div class="pd-hl-item"><i class="fas fa-check-circle"></i><div class="pd-hl-title">এক ডিজাইনের ফার্নিচার</div><div class="pd-hl-text">পাউডার-নীল ফ্লুটেড প্যানেলিং স্টাডি, ওয়ার্ডরোব, সাইড ইউনিট ও ভ্যানিটিকে এক ডিজাইন-ব্যবস্থায় বাঁধে।</div></div></div></div><div class="pd-gallery"><div class="pd-section-label">গ্যালারি</div><div class="pd-gal-grid"><img src="images/uploads/pastel-suite-bedroom-rose-gold-fluted-glass-partition.jpg" alt="Bedroom suite with a rose-gold fluted-glass partition dividing the sleeping and dressing zones" title="Bedroom suite with a rose-gold fluted-glass partition dividing the sleeping and dressing zones" loading="lazy"><img src="images/uploads/pastel-suite-curved-upholstered-bed-concrete-feature-wall.jpg" alt="Curved upholstered bed against a cove-lit concrete-texture feature wall" title="Curved upholstered bed against a cove-lit concrete-texture feature wall" loading="lazy"><img src="images/uploads/pastel-suite-study-zone-botanical-tv-wall.jpg" alt="Study zone with powder-blue fluted joinery beside the botanical TV wall" title="Study zone with powder-blue fluted joinery beside the botanical TV wall" loading="lazy"><img src="images/uploads/pastel-suite-view-to-lounge-nook-and-study.jpg" alt="View from the bed toward the lounge nook and study" title="View from the bed toward the lounge nook and study" loading="lazy"><img src="images/uploads/pastel-suite-boucle-loveseat-marble-table-relief-art.jpg" alt="Bouclé loveseat and marble-brass table under a backlit sculptural relief" title="Bouclé loveseat and marble-brass table under a backlit sculptural relief" loading="lazy"><img src="images/uploads/pastel-suite-floating-study-desk-arched-niche.jpg" alt="Floating study desk with an arched niche and LED-lit shelving" title="Floating study desk with an arched niche and LED-lit shelving" loading="lazy"><img src="images/uploads/pastel-suite-wardrobe-fluted-arch-design-display-niches.jpg" alt="Full-height wardrobe with a fluted arch inlay motif and display niches" title="Full-height wardrobe with a fluted arch inlay motif and display niches" loading="lazy"><img src="images/uploads/pastel-suite-walk-in-dressing-organic-mirror-vanity.jpg" alt="Walk-in dressing zone with an organic mirror and curved floating vanity" title="Walk-in dressing zone with an organic mirror and curved floating vanity" loading="lazy"><img src="images/uploads/pastel-suite-organic-mirror-floating-vanity-closeup.jpg" alt="Organic-shaped mirror over a powder-blue vanity on a concrete-finish wall" title="Organic-shaped mirror over a powder-blue vanity on a concrete-finish wall" loading="lazy"><img src="images/uploads/pastel-suite-black-frame-fluted-glass-cabinets-partition.jpg" alt="Black-framed fluted glass cabinets beside the rose-gold partition" title="Black-framed fluted glass cabinets beside the rose-gold partition" loading="lazy"></div></div><div class="pd-project-nav"><a href="bn/projects/riyas-makeover-parlour-kaliaganj.html"><small>আগের</small><strong>রিয়াস মেকওভার</strong></a><a href="bn/projects/shilbhadra-residence-kishanganj.html" style="text-align:right;"><small>পরের</small><strong>শিলভদ্র রেসিডেন্স</strong></a></div><div class="pd-related"><div style="max-width:1300px;margin:0 auto;"><div class="pd-section-label">সম্পর্কিত প্রজেক্ট</div><div class="pd-related-grid"><a href="bn/projects/rashtrapati-nilayam-souvenir-shop-rare-planet.html" class="rel-card"><img src="images/uploads/rashtrapati-nilayam-souvenir-shop-shopfront-opening-day-web.jpg" alt="রাষ্ট্রপতি নিলয়ম সুভেনির শপ" loading="lazy"><div class="rel-info"><strong>রাষ্ট্রপতি নিলয়ম সুভেনির শপ</strong><small>রিটেল ইন্টেরিয়র</small></div></a><a href="bn/projects/rudrani-regency.html" class="rel-card"><img src="images/uploads/rudrani-regency-hotel-exterior-facade-sunset.jpg" alt="রুদ্রাণী রিজেন্সি" loading="lazy"><div class="rel-info"><strong>রুদ্রাণী রিজেন্সি</strong><small>হসপিটালিটি</small></div></a><a href="bn/projects/dey-sarkar-residence-balurghat.html" class="rel-card"><img src="images/uploads/dey-sarkar-residence-foyer-water-wall-vertical-garden-timber-arch-web.jpg" alt="দে সরকার রেসিডেন্স" loading="lazy"><div class="rel-info"><strong>দে সরকার রেসিডেন্স</strong><small>রেসিডেন্সিয়াল ইন্টেরিয়র</small></div></a></div></div></div>
   </div>
 
+</main>
   <footer class="advanced-footer">
   <div class="footer-grid">
       <div class="f-col">
@@ -219,15 +221,15 @@
               <img src="logo.png" alt="ADS Creative Space"
                    style="height:48px; width:auto; margin-bottom:16px; filter:brightness(0) invert(1);">
           </a>
-          <p>আর্কিটেকচার ও ইন্টেরিয়র ডিজাইন কনসাল্টেন্সি — এমন স্পেস গড়ি যা সময়ের সঙ্গে পুরনো হয় না।</p><p style="font-family:'Playfair Display','Noto Serif Bengali',Georgia,serif;font-style:italic;color:#C59D5F;margin-top:10px;">ভাবনায় দূরদৃষ্টি, কাজে নিখুঁততা।</p>
+          <p>আর্কিটেকচার ও ইন্টেরিয়র ডিজাইন কনসাল্টেন্সি — এমন স্পেস গড়ি যা সময়ের সঙ্গে পুরনো হয় না।</p><p style="font-family:'Playfair Display','Noto Serif Bengali',Georgia,serif;font-style:italic;color:var(--gold-ink);margin-top:10px;">ভাবনায় দূরদৃষ্টি, কাজে নিখুঁততা।</p>
           <div class="socials" style="margin-top:16px;">
-              <a href="https://www.facebook.com/adscreativespace" target="_blank">
+              <a href="https://www.facebook.com/adscreativespace" target="_blank" aria-label="Facebook">
                   <i class="fa-brands fa-facebook-f"></i>
               </a>
-              <a href="https://www.instagram.com/adscreativespace" target="_blank">
+              <a href="https://www.instagram.com/adscreativespace" target="_blank" aria-label="Instagram">
                   <i class="fa-brands fa-instagram"></i>
               </a>
-              <a href="https://in.pinterest.com/adscreativespace/" target="_blank">
+              <a href="https://in.pinterest.com/adscreativespace/" target="_blank" aria-label="Pinterest">
                   <i class="fa-brands fa-pinterest-p"></i>
               </a>
           </div>
@@ -416,7 +418,7 @@
               <h1>${cur.title}</h1>
               <div class="pd-hero-subtitle">${cur.subtitle || ''}</div>
               <p class="pd-hero-desc">${cur.description}</p>
-              <p class="pd-designer" style="margin-top:22px;font-size:.9rem;color:#666;">ডিজাইন: <a href="bn/founder.html" style="color:#C59D5F;">অতীশ দীপঙ্কর বসাক</a></p>
+              <p class="pd-designer" style="margin-top:22px;font-size:.9rem;color:#666;">Designed by <a href="bn/founder.html" style="color:var(--gold-ink);">Atish Dipankar Basak</a></p>
             </div>
             <div class="pd-hero-right"><img src="${hImg}" alt="${esc(cur.title)}"></div>
           </div>
@@ -452,7 +454,7 @@
 
         if (cur.more_stores?.stores?.length) {
           const ms = cur.more_stores;
-          h += `<div class="pd-more"><div class="pd-section-label">${esc(ms.title || 'আরও প্রজেক্ট')}</div>${ms.intro ? `<p class="pd-more-intro">${esc(ms.intro)}</p>` : ''}<div class="pd-more-grid">${ms.stores.map(x => `<div class="pd-more-card"><img src="${fixImg(x.image)}" alt="${esc(x.alt || x.name)}" loading="lazy"><h4>${esc(x.name)}</h4><p>${esc(x.text || '')}</p></div>`).join('')}</div></div>`;
+          h += `<div class="pd-more"><div class="pd-section-label">${esc(ms.title || 'আরও প্রজেক্ট')}</div>${ms.intro ? `<p class="pd-more-intro">${esc(ms.intro)}</p>` : ''}<div class="pd-more-grid">${ms.stores.map(x => `<div class="pd-more-card"><img src="${fixImg(x.image)}" alt="${esc(x.alt || x.name)}" loading="lazy"><h4 aria-level="2">${esc(x.name)}</h4><p>${esc(x.text || '')}</p></div>`).join('')}</div></div>`;
         }
 
         if (prev || next) h += `<div class="pd-project-nav">${prev?`<a href="${PDIR}${prev.slug}.html"><small>আগের</small><strong>${prev.title}</strong></a>`:'<div></div>'}${next?`<a href="${PDIR}${next.slug}.html" style="text-align:right;"><small>পরের</small><strong>${next.title}</strong></a>`:'<div></div>'}</div>`;

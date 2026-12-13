@@ -35,9 +35,9 @@
     /* ── HERO ── */
     .pd-hero { display: grid; grid-template-columns: 1fr 1.3fr; min-height: 85vh; background: #F8F7F3; }
     .pd-hero-left { padding: 120px 8% 80px; display: flex; flex-direction: column; justify-content: center; }
-    .pd-back { display: inline-flex; align-items: center; gap: 8px; color: #C59D5F; text-decoration: none; font-size: 0.85rem; font-weight: 500; margin-bottom: 50px; }
+    .pd-back { display: inline-flex; align-items: center; gap: 8px; color: var(--gold-ink); text-decoration: none; font-size: 0.85rem; font-weight: 500; margin-bottom: 50px; }
     .pd-hero-left h1 { font-family: 'Playfair Display', 'Noto Serif Bengali', serif; font-size: 3.6rem; line-height: 1.1; color: #111; margin: 0 0 12px 0; }
-    .pd-hero-subtitle { font-family: 'Playfair Display', 'Noto Serif Bengali', serif; font-size: 1.5rem; color: #C59D5F; margin-bottom: 30px; }
+    .pd-hero-subtitle { font-family: 'Playfair Display', 'Noto Serif Bengali', serif; font-size: 1.5rem; color: var(--gold-ink); margin-bottom: 30px; }
     .pd-hero-desc { font-size: 0.95rem; line-height: 1.8; color: #666; max-width: 85%; text-align: justify; }
     .pd-hero-right img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
@@ -49,7 +49,7 @@
 
     /* ── ABOUT SECTION ── */
     .pd-about { display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px; align-items: center; padding: 80px 6%; max-width: 1300px; margin: 0 auto; }
-    .pd-section-label { font-size: 0.8rem; color: #C59D5F; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; margin-bottom: 24px; }
+    .pd-section-label { font-size: 0.8rem; color: var(--gold-ink); text-transform: uppercase; letter-spacing: 2px; font-weight: 600; margin-bottom: 24px; }
     
     /* THE FILL FIX */
     .pd-body-text { 
@@ -71,7 +71,7 @@
     .pd-feature.flip { grid-template-columns: 1fr 1.2fr; }
     .pd-feature img { width: 100%; height: auto; display: block; }
     .pd-feature-text-wrap { padding: 40px; background: #F8F7F3; }
-    .pd-feature-title { font-family: 'Playfair Display', 'Noto Serif Bengali', serif; font-size: 1.4rem; color: #C59D5F; margin-bottom: 15px; }
+    .pd-feature-title { font-family: 'Playfair Display', 'Noto Serif Bengali', serif; font-size: 1.4rem; color: var(--gold-ink); margin-bottom: 15px; }
     .pd-feature-desc { font-size: 0.95rem; color: #555; line-height: 1.8; text-align: justify; }
 
     /* ── HIGHLIGHTS ── */
@@ -100,8 +100,8 @@
     /* ── NAVIGATION ── */
     .pd-project-nav { max-width: 1300px; margin: 0 auto 60px; padding: 0 6%; display: flex; justify-content: space-between; gap: 20px; }
     .pd-project-nav a { flex: 1; text-decoration: none; border: 1px solid #E5E5E5; padding: 20px; color: #111; background: #fff; transition: 0.3s; }
-    .pd-project-nav a:hover { border-color: #C59D5F; color: #C59D5F; }
-    .pd-project-nav small { display: block; font-size: 0.7rem; text-transform: uppercase; color: #999; margin-bottom: 5px; }
+    .pd-project-nav a:hover { border-color: #C59D5F; color: var(--gold-ink); }
+    .pd-project-nav small { display: block; font-size: 0.7rem; text-transform: uppercase; color: #6E6E6E; margin-bottom: 5px; }
 
     /* ── RELATED ── */
     .pd-related { padding: 70px 6% 90px; background: #F8F7F3; }
@@ -123,7 +123,7 @@
     .lb.open { display: flex; }
     .lb-img { max-width: 92vw; max-height: 82vh; object-fit: contain; border-radius: 4px; user-select: none; -webkit-user-drag: none; }
     .lb-cap { color: #ddd; font-family: 'Montserrat', 'Hind Siliguri', sans-serif; font-size: 0.85rem; margin-top: 14px; text-align: center; max-width: 80vw; line-height: 1.5; }
-    .lb-count { position: absolute; top: 22px; left: 24px; color: #aaa; font-family: 'Montserrat', 'Hind Siliguri', sans-serif; font-size: 0.8rem; letter-spacing: 1px; }
+    .lb-count { position: absolute; top: 22px; left: 24px; color: #6E6E6E; font-family: 'Montserrat', 'Hind Siliguri', sans-serif; font-size: 0.8rem; letter-spacing: 1px; }
     .lb-btn { position: absolute; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: #fff; width: 48px; height: 48px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .2s; }
     .lb-btn:hover, .lb-btn:focus-visible { background: rgba(196,155,92,0.85); outline: none; }
     .lb-close { top: 16px; right: 18px; }
@@ -165,6 +165,7 @@
         <li><a href="bn/projects/rudrani-regency.html" class="lang-switch" lang="bn" hreflang="bn">বাংলা</a></li>
     </ul>
 </nav>
+<main>
 
   <div id="pd-root">
 <div class="pd-hero">
@@ -173,7 +174,7 @@
               <h1>Rudrani Regency</h1>
               <div class="pd-hero-subtitle">Contemporary Hospitality Architecture &amp; Interior Design</div>
               <p class="pd-hero-desc">A contemporary G+5 hospitality project featuring a sculptural exterior façade, warm and sophisticated restaurant interiors, coordinated material palettes, and thoughtfully integrated lighting. Designed by ADS Creative Space to create a distinctive architectural identity and an inviting guest experience.</p>
-              <p class="pd-designer" style="margin-top:22px;font-size:.9rem;color:#666;">Designed by <a href="founder.html" style="color:#C59D5F;">Atish Dipankar Basak</a></p>
+              <p class="pd-designer" style="margin-top:22px;font-size:.9rem;color:#666;">Designed by <a href="founder.html" style="color:var(--gold-ink);">Atish Dipankar Basak</a></p>
             </div>
             <div class="pd-hero-right"><img src="images/uploads/rudrani-regency-hotel-facade-night-view-hero.jpg" alt="Rudrani Regency"></div>
           </div>
@@ -192,6 +193,7 @@
         <div class="pd-feature"><div><img src="images/uploads/rudrani-regency-rooftop-dining-pergola-night.jpg" alt="Rooftop dining under timber pergolas with a laser-cut screen and stone feature wall at night" loading="lazy"></div><div class="pd-feature-text-wrap"><div class="pd-feature-title">Under the Stars — Rooftop Dining</div><div class="pd-feature-desc">An atmospheric rooftop dining destination where contemporary design meets warm, ambient lighting. Textured stone finishes, sculptural screens, pergola detailing, and thoughtfully arranged seating create an inviting setting for relaxed dining and evening gatherings. A balanced palette of natural textures and modern elements defines the space, transforming the rooftop into a distinctive hospitality experience.</div></div></div><div class="pd-feature flip"><div class="pd-feature-text-wrap"><div class="pd-feature-title">Rudrani Regency | Signature Dining Experience</div><div class="pd-feature-desc">Conceived as a defining element of Rudrani Regency, the restaurant brings contemporary elegance to hospitality through a rich interplay of warm wood textures, sculptural fluted columns, geometric ceiling detailing, and softly illuminated architectural forms. A palette of earthy neutrals, refined upholstery, and layered ambient lighting creates a distinctive dining environment that balances visual sophistication with everyday comfort. The design reflects the project’s overarching identity: modern, welcoming, and thoughtfully crafted.</div></div><div><img src="images/uploads/rudrani-regency-restaurant-geometric-wood-ceiling.jpg" alt="Restaurant with a geometric wood ceiling, fluted columns and upholstered dining chairs" loading="lazy"></div></div><div class="pd-feature"><div><img src="images/uploads/rudrani-regency-hotel-facade-night-view.jpg" alt="Rudrani Regency hotel façade at night with integrated accent lighting" loading="lazy"></div><div class="pd-feature-text-wrap"><div class="pd-feature-title">Rudrani Regency | Contemporary Architectural Expression</div><div class="pd-feature-desc">Defined by bold geometric forms, a sculptural curved façade, contrasting light and dark surfaces, and integrated accent lighting, Rudrani Regency presents a distinctive contemporary hospitality landmark in Gangarampur. The architectural composition balances clean lines with expressive curves, creating a memorable exterior identity that carries the project's design vision from the building envelope to its interior spaces.</div></div></div><div class="pd-feature flip"><div class="pd-feature-text-wrap"><div class="pd-feature-title">Rudrani Regency | Grand Banquet Experience</div><div class="pd-feature-desc">Designed to make celebrations memorable, the banquet hall features a striking interplay of warm wood finishes, luminous yellow onyx-inspired panels, geometric mirrored detailing, and elegant circular ceiling features. A refined neutral palette, layered lighting, and a spacious, uninterrupted floor layout establish a sophisticated setting for weddings, social gatherings, and special occasions. The design brings architectural rhythm and visual grandeur together to create a distinctive event space within Rudrani Regency.</div></div><div><img src="images/uploads/rudrani-regency-banquet-hall-onyx-columns.jpg" alt="Banquet hall with backlit yellow onyx columns, circular ceiling features and mirrored panels" loading="lazy"></div></div><div class="pd-feature"><div><img src="images/uploads/rudrani-regency-reception-desk-signage-wall.jpg" alt="Curved ivory reception desk with wood slats and a sculptural Rudrani Regency signage wall" loading="lazy"></div><div class="pd-feature-text-wrap"><div class="pd-feature-title">Rudrani Regency | A Signature Reception Experience</div><div class="pd-feature-desc">Designed as the welcoming focal point of Rudrani Regency, the reception brings together a sculptural ivory front desk, rich wood textures, marble-inspired finishes, and a striking interplay of geometric and curved forms. A dramatic illuminated ceiling feature, layered ambient lighting, and a bold stone floor inlay enhance the sense of arrival, while the custom backdrop establishes a distinctive visual identity for the hotel. The result is a contemporary reception space that balances elegance, functionality, and a memorable first impression.</div></div></div><div class="pd-feature flip"><div class="pd-feature-text-wrap"><div class="pd-feature-title">Rudrani Regency | Suite Room — Refined Comfort &amp; Contemporary Luxury</div><div class="pd-feature-desc">Designed to offer an elevated and relaxing guest experience, the suite room brings together a sophisticated material palette, thoughtfully coordinated furnishings, and carefully layered lighting. Warm wood accents, elegant surface finishes, and a harmonious balance of textures create an inviting atmosphere that blends contemporary aesthetics with everyday comfort. Every design element contributes to a cohesive private retreat, reflecting the hospitality and design identity of Rudrani Regency.</div></div><div><img src="images/uploads/rudrani-regency-suite-room-bed-feature-wall.jpg" alt="Suite room bed with a dark wood frame, pendant lights and an accent feature wall" loading="lazy"></div></div><div class="pd-highlights"><div class="pd-section-label" style="max-width:1300px;margin:0 auto;">Highlights</div><div class="pd-hl-grid"><div class="pd-hl-item"><i class="fas fa-check-circle"></i><div class="pd-hl-title">Sculptural Reception Counter</div><div class="pd-hl-text">A custom-designed ivory reception desk with flowing curves and vertical wood-slat detailing creates a striking focal point while maintaining a refined, welcoming character.</div></div><div class="pd-hl-item"><i class="fas fa-check-circle"></i><div class="pd-hl-title">Signature Feature Wall</div><div class="pd-hl-text">Layered geometric compositions and organic curves combine with warm wood finishes to frame the hotel signage and establish a distinctive visual identity.</div></div><div class="pd-hl-item"><i class="fas fa-check-circle"></i><div class="pd-hl-title">Statement Ceiling Installation</div><div class="pd-hl-text">A dramatic suspended ceiling feature with intricate geometric detailing and integrated illumination draws the eye upward and enhances the sense of arrival.</div></div><div class="pd-hl-item"><i class="fas fa-check-circle"></i><div class="pd-hl-title">Decorative Stone Flooring</div><div class="pd-hl-text">Contrasting dark, gold-veined and light marble-inspired surfaces create a bold circular floor motif that visually defines the reception zone.</div></div><div class="pd-hl-item"><i class="fas fa-check-circle"></i><div class="pd-hl-title">Rich Material Composition</div><div class="pd-hl-text">Warm wood textures, light stone finishes, and dark flooring establish a balanced palette that adds depth, sophistication, and visual continuity to the interior.</div></div><div class="pd-hl-item"><i class="fas fa-check-circle"></i><div class="pd-hl-title">Layered Architectural Lighting</div><div class="pd-hl-text">Concealed linear illumination, ceiling accents, and focused lighting work together to highlight architectural forms, enhance material textures, and create a welcoming atmosphere.</div></div></div></div><div class="pd-gallery"><div class="pd-section-label">Gallery</div><div class="pd-gal-grid"><img src="images/uploads/rudrani-regency-rooftop-restaurant-seating-night.jpg" alt="Rooftop restaurant seating with glass-top tables and orange chairs under warm lighting" title="Rooftop restaurant seating with glass-top tables and orange chairs under warm lighting" loading="lazy"><img src="images/uploads/rudrani-regency-banquet-hall-entrance-view.jpg" alt="Banquet hall view toward the entrance with onyx columns and lattice window screens" title="Banquet hall view toward the entrance with onyx columns and lattice window screens" loading="lazy"><img src="images/uploads/rudrani-regency-banquet-lobby-sculptural-wall.jpg" alt="Banquet lobby with a fluted sculptural wall, organic cut-outs and black marble lift lobby" title="Banquet lobby with a fluted sculptural wall, organic cut-outs and black marble lift lobby" loading="lazy"><img src="images/uploads/rudrani-regency-bar-counter-fluted-front.jpg" alt="Bar counter with a fluted green front, suspended metal rack ceiling and textured wall" title="Bar counter with a fluted green front, suspended metal rack ceiling and textured wall" loading="lazy"><img src="images/uploads/rudrani-regency-cafe-glass-partition-seating.jpg" alt="Café with a glass partition, planters and wood-finish seating counters" title="Café with a glass partition, planters and wood-finish seating counters" loading="lazy"><img src="images/uploads/rudrani-regency-reception-lounge-crystal-chandelier.jpg" alt="Reception lounge with a crystal chandelier, sofa seating and a marble floor inlay" title="Reception lounge with a crystal chandelier, sofa seating and a marble floor inlay" loading="lazy"><img src="images/uploads/rudrani-regency-suite-room-lounge-tv-partition.jpg" alt="Suite room lounge with teal accent chairs and a slatted TV partition" title="Suite room lounge with teal accent chairs and a slatted TV partition" loading="lazy"><img src="images/uploads/rudrani-regency-hotel-room-bed-work-desk.jpg" alt="Guest room with an upholstered headboard, built-in work desk and full-height window" title="Guest room with an upholstered headboard, built-in work desk and full-height window" loading="lazy"></div></div><div class="pd-project-nav"><a href="projects/rashtrapati-nilayam-souvenir-shop-rare-planet.html"><small>Previous</small><strong>Rashtrapati Nilayam Souvenir Shop</strong></a><a href="projects/dey-sarkar-residence-balurghat.html" style="text-align:right;"><small>Next</small><strong>Dey Sarkar Residence</strong></a></div><div class="pd-related"><div style="max-width:1300px;margin:0 auto;"><div class="pd-section-label">Related</div><div class="pd-related-grid"><a href="projects/rashtrapati-nilayam-souvenir-shop-rare-planet.html" class="rel-card"><img src="images/uploads/rashtrapati-nilayam-souvenir-shop-shopfront-opening-day-web.jpg" alt="Rashtrapati Nilayam Souvenir Shop" loading="lazy"><div class="rel-info"><strong>Rashtrapati Nilayam Souvenir Shop</strong><small>Retail Interior</small></div></a><a href="projects/dey-sarkar-residence-balurghat.html" class="rel-card"><img src="images/uploads/dey-sarkar-residence-foyer-water-wall-vertical-garden-timber-arch-web.jpg" alt="Dey Sarkar Residence" loading="lazy"><div class="rel-info"><strong>Dey Sarkar Residence</strong><small>Residential Interior</small></div></a><a href="projects/agarwal-residence-balurghat.html" class="rel-card"><img src="images/uploads/agarwal-residence-living-sofa-wall-brass-lattice-glass-blocks-web.jpg" alt="Agarwal Residence" loading="lazy"><div class="rel-info"><strong>Agarwal Residence</strong><small>Residential Interior</small></div></a></div></div></div>
   </div>
 
+</main>
   <footer class="advanced-footer">
   <div class="footer-grid">
       <div class="f-col">
@@ -199,15 +201,15 @@
               <img src="logo.png" alt="ADS Creative Space"
                    style="height:48px; width:auto; margin-bottom:16px; filter:brightness(0) invert(1);">
           </a>
-          <p>Architecture and interior design consultancy creating timeless spaces that inspire.</p><p style="font-family:'Playfair Display','Noto Serif Bengali',Georgia,serif;font-style:italic;color:#C59D5F;margin-top:10px;">Driven by Vision. Defined by Precision.</p>
+          <p>Architecture and interior design consultancy creating timeless spaces that inspire.</p><p style="font-family:'Playfair Display','Noto Serif Bengali',Georgia,serif;font-style:italic;color:var(--gold-ink);margin-top:10px;">Driven by Vision. Defined by Precision.</p>
           <div class="socials" style="margin-top:16px;">
-              <a href="https://www.facebook.com/adscreativespace" target="_blank">
+              <a href="https://www.facebook.com/adscreativespace" target="_blank" aria-label="Facebook">
                   <i class="fa-brands fa-facebook-f"></i>
               </a>
-              <a href="https://www.instagram.com/adscreativespace" target="_blank">
+              <a href="https://www.instagram.com/adscreativespace" target="_blank" aria-label="Instagram">
                   <i class="fa-brands fa-instagram"></i>
               </a>
-              <a href="https://in.pinterest.com/adscreativespace/" target="_blank">
+              <a href="https://in.pinterest.com/adscreativespace/" target="_blank" aria-label="Pinterest">
                   <i class="fa-brands fa-pinterest-p"></i>
               </a>
           </div>
@@ -394,7 +396,7 @@
               <h1>${cur.title}</h1>
               <div class="pd-hero-subtitle">${cur.subtitle || ''}</div>
               <p class="pd-hero-desc">${cur.description}</p>
-              <p class="pd-designer" style="margin-top:22px;font-size:.9rem;color:#666;">Designed by <a href="founder.html" style="color:#C59D5F;">Atish Dipankar Basak</a></p>
+              <p class="pd-designer" style="margin-top:22px;font-size:.9rem;color:#666;">Designed by <a href="founder.html" style="color:var(--gold-ink);">Atish Dipankar Basak</a></p>
             </div>
             <div class="pd-hero-right"><img src="${hImg}" alt="${esc(cur.title)}"></div>
           </div>
@@ -430,7 +432,7 @@
 
         if (cur.more_stores?.stores?.length) {
           const ms = cur.more_stores;
-          h += `<div class="pd-more"><div class="pd-section-label">${esc(ms.title || 'More Projects')}</div>${ms.intro ? `<p class="pd-more-intro">${esc(ms.intro)}</p>` : ''}<div class="pd-more-grid">${ms.stores.map(x => `<div class="pd-more-card"><img src="${fixImg(x.image)}" alt="${esc(x.alt || x.name)}" loading="lazy"><h4>${esc(x.name)}</h4><p>${esc(x.text || '')}</p></div>`).join('')}</div></div>`;
+          h += `<div class="pd-more"><div class="pd-section-label">${esc(ms.title || 'More Projects')}</div>${ms.intro ? `<p class="pd-more-intro">${esc(ms.intro)}</p>` : ''}<div class="pd-more-grid">${ms.stores.map(x => `<div class="pd-more-card"><img src="${fixImg(x.image)}" alt="${esc(x.alt || x.name)}" loading="lazy"><h4 aria-level="2">${esc(x.name)}</h4><p>${esc(x.text || '')}</p></div>`).join('')}</div></div>`;
         }
 
         if (prev || next) h += `<div class="pd-project-nav">${prev?`<a href="${PDIR}${prev.slug}.html"><small>Previous</small><strong>${prev.title}</strong></a>`:'<div></div>'}${next?`<a href="${PDIR}${next.slug}.html" style="text-align:right;"><small>Next</small><strong>${next.title}</strong></a>`:'<div></div>'}</div>`;

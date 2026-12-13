@@ -35,9 +35,9 @@
     /* ── HERO ── */
     .pd-hero { display: grid; grid-template-columns: 1fr 1.3fr; min-height: 85vh; background: #F8F7F3; }
     .pd-hero-left { padding: 120px 8% 80px; display: flex; flex-direction: column; justify-content: center; }
-    .pd-back { display: inline-flex; align-items: center; gap: 8px; color: #C59D5F; text-decoration: none; font-size: 0.85rem; font-weight: 500; margin-bottom: 50px; }
+    .pd-back { display: inline-flex; align-items: center; gap: 8px; color: var(--gold-ink); text-decoration: none; font-size: 0.85rem; font-weight: 500; margin-bottom: 50px; }
     .pd-hero-left h1 { font-family: 'Playfair Display', 'Noto Serif Bengali', serif; font-size: 3.6rem; line-height: 1.1; color: #111; margin: 0 0 12px 0; }
-    .pd-hero-subtitle { font-family: 'Playfair Display', 'Noto Serif Bengali', serif; font-size: 1.5rem; color: #C59D5F; margin-bottom: 30px; }
+    .pd-hero-subtitle { font-family: 'Playfair Display', 'Noto Serif Bengali', serif; font-size: 1.5rem; color: var(--gold-ink); margin-bottom: 30px; }
     .pd-hero-desc { font-size: 0.95rem; line-height: 1.8; color: #666; max-width: 85%; text-align: justify; }
     .pd-hero-right img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
@@ -49,7 +49,7 @@
 
     /* ── ABOUT SECTION ── */
     .pd-about { display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px; align-items: center; padding: 80px 6%; max-width: 1300px; margin: 0 auto; }
-    .pd-section-label { font-size: 0.8rem; color: #C59D5F; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; margin-bottom: 24px; }
+    .pd-section-label { font-size: 0.8rem; color: var(--gold-ink); text-transform: uppercase; letter-spacing: 2px; font-weight: 600; margin-bottom: 24px; }
     
     /* THE FILL FIX */
     .pd-body-text { 
@@ -71,7 +71,7 @@
     .pd-feature.flip { grid-template-columns: 1fr 1.2fr; }
     .pd-feature img { width: 100%; height: auto; display: block; }
     .pd-feature-text-wrap { padding: 40px; background: #F8F7F3; }
-    .pd-feature-title { font-family: 'Playfair Display', 'Noto Serif Bengali', serif; font-size: 1.4rem; color: #C59D5F; margin-bottom: 15px; }
+    .pd-feature-title { font-family: 'Playfair Display', 'Noto Serif Bengali', serif; font-size: 1.4rem; color: var(--gold-ink); margin-bottom: 15px; }
     .pd-feature-desc { font-size: 0.95rem; color: #555; line-height: 1.8; text-align: justify; }
 
     /* ── HIGHLIGHTS ── */
@@ -100,8 +100,8 @@
     /* ── NAVIGATION ── */
     .pd-project-nav { max-width: 1300px; margin: 0 auto 60px; padding: 0 6%; display: flex; justify-content: space-between; gap: 20px; }
     .pd-project-nav a { flex: 1; text-decoration: none; border: 1px solid #E5E5E5; padding: 20px; color: #111; background: #fff; transition: 0.3s; }
-    .pd-project-nav a:hover { border-color: #C59D5F; color: #C59D5F; }
-    .pd-project-nav small { display: block; font-size: 0.7rem; text-transform: uppercase; color: #999; margin-bottom: 5px; }
+    .pd-project-nav a:hover { border-color: #C59D5F; color: var(--gold-ink); }
+    .pd-project-nav small { display: block; font-size: 0.7rem; text-transform: uppercase; color: #6E6E6E; margin-bottom: 5px; }
 
     /* ── RELATED ── */
     .pd-related { padding: 70px 6% 90px; background: #F8F7F3; }
@@ -123,7 +123,7 @@
     .lb.open { display: flex; }
     .lb-img { max-width: 92vw; max-height: 82vh; object-fit: contain; border-radius: 4px; user-select: none; -webkit-user-drag: none; }
     .lb-cap { color: #ddd; font-family: 'Montserrat', 'Hind Siliguri', sans-serif; font-size: 0.85rem; margin-top: 14px; text-align: center; max-width: 80vw; line-height: 1.5; }
-    .lb-count { position: absolute; top: 22px; left: 24px; color: #aaa; font-family: 'Montserrat', 'Hind Siliguri', sans-serif; font-size: 0.8rem; letter-spacing: 1px; }
+    .lb-count { position: absolute; top: 22px; left: 24px; color: #6E6E6E; font-family: 'Montserrat', 'Hind Siliguri', sans-serif; font-size: 0.8rem; letter-spacing: 1px; }
     .lb-btn { position: absolute; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: #fff; width: 48px; height: 48px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .2s; }
     .lb-btn:hover, .lb-btn:focus-visible { background: rgba(196,155,92,0.85); outline: none; }
     .lb-close { top: 16px; right: 18px; }
@@ -165,6 +165,7 @@
         <li><a href="bn/projects/riyas-makeover-parlour-kaliaganj.html" class="lang-switch" lang="bn" hreflang="bn">বাংলা</a></li>
     </ul>
 </nav>
+<main>
 
   <div id="pd-root">
 <div class="pd-hero">
@@ -173,7 +174,7 @@
               <h1>Riyas Makeover</h1>
               <div class="pd-hero-subtitle">Ladies Parlour, Bridal Makeup Studio &amp; Spa</div>
               <p class="pd-hero-desc">A 450 sq.ft. beauty destination in Kaliaganj that brings a ladies parlour, a bridal makeup studio and a private spa room under one brand, with arched styling mirrors, a regal makeup studio and a calm, textured spa, each zone given its own character.</p>
-              <p class="pd-designer" style="margin-top:22px;font-size:.9rem;color:#666;">Designed by <a href="founder.html" style="color:#C59D5F;">Atish Dipankar Basak</a></p>
+              <p class="pd-designer" style="margin-top:22px;font-size:.9rem;color:#666;">Designed by <a href="founder.html" style="color:var(--gold-ink);">Atish Dipankar Basak</a></p>
             </div>
             <div class="pd-hero-right"><img src="images/uploads/riyas-makeover-parlour-arched-mirror-styling-stations.jpg" alt="Riyas Makeover"></div>
           </div>
@@ -192,6 +193,7 @@
         <div class="pd-feature"><div><img src="images/uploads/riyas-makeover-parlour-arched-mirror-styling-stations.jpg" alt="Three arched styling mirrors with backlit product niches, wood drawer units and teal fluted skirting" loading="lazy"></div><div class="pd-feature-text-wrap"><div class="pd-feature-title">Arched Styling Stations</div><div class="pd-feature-desc">Three full-height arched mirrors trimmed in white sit against a hand-drawn pattern wallpaper, separated by backlit product niches and light-wood drawer units. A teal fluted skirting band ties the stations together and protects the wall at chair height.</div></div></div><div class="pd-feature flip"><div class="pd-feature-text-wrap"><div class="pd-feature-title">Shampoo Station &amp; Feature Ceiling</div><div class="pd-feature-desc">The wash area is defined by a stepped teal slatted ceiling with linear LED lights and track spotlights. A recliner shampoo unit sits beside a warm-lit wooden shelving bay, against a line-art figure wallpaper that gives the corner its own identity.</div></div><div><img src="images/uploads/riyas-makeover-parlour-styling-stations-shampoo-unit.jpg" alt="Styling chairs and a shampoo unit under a teal slatted ceiling with linear LED lights" loading="lazy"></div></div><div class="pd-feature"><div><img src="images/uploads/riyas-makeover-reception-counter-logo-arch.jpg" alt="Reception counter with a terrazzo top beside a backlit arched logo niche and retail shelves" loading="lazy"></div><div class="pd-feature-text-wrap"><div class="pd-feature-title">Reception &amp; Retail Display</div><div class="pd-feature-desc">A white terrazzo-top reception counter on a light-wood base, with a glowing toe-kick, faces a backlit arched niche carrying the Riyas Makeover logo. Recessed shelves with concealed lighting double as a retail display for hair and skin care products.</div></div></div><div class="pd-feature flip"><div class="pd-feature-text-wrap"><div class="pd-feature-title">Waiting Lounge &amp; Cut-Out Partition</div><div class="pd-feature-desc">A sculpted white partition with pill-shaped cut-outs screens the styling area from the waiting lounge while still allowing glimpses through. A low white sofa, planter and retail shelving complete a bright, welcoming arrival zone.</div></div><div><img src="images/uploads/riyas-makeover-waiting-sofa-cutout-partition-retail-shelves.jpg" alt="White waiting sofa beside a partition with pill-shaped cut-outs and lit retail shelving" loading="lazy"></div></div><div class="pd-feature"><div><img src="images/uploads/riyas-makeover-makeup-studio-hollywood-mirrors-peacock-mural.jpg" alt="Bridal makeup studio with Hollywood bulb mirrors, green velvet chairs and a peacock heritage mural" loading="lazy"></div><div class="pd-feature-text-wrap"><div class="pd-feature-title">The Bridal Makeup Studio</div><div class="pd-feature-desc">The makeup studio takes on a regal mood. Hollywood-style bulb mirrors sit above a white vanity with green velvet chairs, while a hand-painted Indian heritage mural with a peacock, deep red drapes under a wooden pelmet and a brass chandelier set the stage for bridal and party makeovers.</div></div></div><div class="pd-feature flip"><div class="pd-feature-text-wrap"><div class="pd-feature-title">A Statement Waiting Corner</div><div class="pd-feature-desc">An oversized blue velvet wingback chair, a carved dark-wood mirror, a vintage console with a rotary telephone and a Persian rug give the studio a theatrical corner for clients and companions, and a backdrop for photographs.</div></div><div><img src="images/uploads/riyas-makeover-makeup-studio-wingback-chair-carved-mirror.jpg" alt="Blue velvet wingback chair beside a carved mirror, vintage console and red velvet drapes" loading="lazy"></div></div><div class="pd-feature"><div><img src="images/uploads/riyas-makeover-spa-room-treatment-bed-vanity.jpg" alt="Spa room with a treatment bed, wood vanity with vessel basin and illustrated skincare prints" loading="lazy"></div><div class="pd-feature-text-wrap"><div class="pd-feature-title">A Calm Private Spa Room</div><div class="pd-feature-desc">The spa room is deliberately quiet, with textured walls, terrazzo flooring and light-wood joinery. A treatment bed faces a terrazzo-top vanity with a vessel basin, a ring pendant light and a softly lit shelf, while illustrated skincare prints add warmth.</div></div></div><div class="pd-highlights"><div class="pd-section-label" style="max-width:1300px;margin:0 auto;">Highlights</div><div class="pd-hl-grid"><div class="pd-hl-item"><i class="fas fa-check-circle"></i><div class="pd-hl-title">Three Zones, One Brand</div><div class="pd-hl-text">A parlour, a bridal makeup studio and a spa room, each with its own mood, within 450 sq.ft.</div></div><div class="pd-hl-item"><i class="fas fa-check-circle"></i><div class="pd-hl-title">Arched Mirror Stations</div><div class="pd-hl-text">Full-height arched mirrors with backlit product niches between each station.</div></div><div class="pd-hl-item"><i class="fas fa-check-circle"></i><div class="pd-hl-title">Heritage Makeup Studio</div><div class="pd-hl-text">Peacock mural, velvet seating, red drapes and Hollywood bulb mirrors for bridal work.</div></div><div class="pd-hl-item"><i class="fas fa-check-circle"></i><div class="pd-hl-title">Sculpted Cut-Out Partition</div><div class="pd-hl-text">Pill-shaped openings divide the waiting and styling zones without closing them off.</div></div><div class="pd-hl-item"><i class="fas fa-check-circle"></i><div class="pd-hl-title">Integrated Retail Display</div><div class="pd-hl-text">Backlit shelving at reception and the stations turns product storage into sales display.</div></div><div class="pd-hl-item"><i class="fas fa-check-circle"></i><div class="pd-hl-title">Hard-Wearing Terrazzo</div><div class="pd-hl-text">Terrazzo flooring and counter tops chosen to handle chemicals, water and daily footfall.</div></div></div></div><div class="pd-gallery"><div class="pd-section-label">Gallery</div><div class="pd-gal-grid"><img src="images/uploads/riyas-makeover-parlour-arched-mirror-styling-stations.jpg" alt="Three arched styling mirrors with backlit product niches, wood drawer units and teal fluted skirting" title="Three arched styling mirrors with backlit product niches, wood drawer units and teal fluted skirting" loading="lazy"><img src="images/uploads/riyas-makeover-parlour-wide-view-styling-shampoo-reception.jpg" alt="Parlour wide view with styling chairs, shampoo unit, line-art wallpaper and reception counter" title="Parlour wide view with styling chairs, shampoo unit, line-art wallpaper and reception counter" loading="lazy"><img src="images/uploads/riyas-makeover-parlour-styling-stations-shampoo-unit.jpg" alt="Styling chairs and a shampoo unit under a teal slatted ceiling with linear LED lights" title="Styling chairs and a shampoo unit under a teal slatted ceiling with linear LED lights" loading="lazy"><img src="images/uploads/riyas-makeover-reception-counter-logo-arch.jpg" alt="Reception counter with a terrazzo top beside a backlit arched logo niche and retail shelves" title="Reception counter with a terrazzo top beside a backlit arched logo niche and retail shelves" loading="lazy"><img src="images/uploads/riyas-makeover-waiting-sofa-cutout-partition-retail-shelves.jpg" alt="White waiting sofa beside a partition with pill-shaped cut-outs and lit retail shelving" title="White waiting sofa beside a partition with pill-shaped cut-outs and lit retail shelving" loading="lazy"><img src="images/uploads/riyas-makeover-makeup-studio-hollywood-mirrors-peacock-mural.jpg" alt="Bridal makeup studio with Hollywood bulb mirrors, green velvet chairs and a peacock heritage mural" title="Bridal makeup studio with Hollywood bulb mirrors, green velvet chairs and a peacock heritage mural" loading="lazy"><img src="images/uploads/riyas-makeover-makeup-studio-green-velvet-chairs.jpg" alt="Green velvet makeup chairs at a white vanity with bulb mirrors beside a floral logo wall" title="Green velvet makeup chairs at a white vanity with bulb mirrors beside a floral logo wall" loading="lazy"><img src="images/uploads/riyas-makeover-makeup-studio-wingback-chair-carved-mirror.jpg" alt="Blue velvet wingback chair beside a carved mirror, vintage console and red velvet drapes" title="Blue velvet wingback chair beside a carved mirror, vintage console and red velvet drapes" loading="lazy"><img src="images/uploads/riyas-makeover-spa-room-treatment-bed-vanity.jpg" alt="Spa room with a treatment bed, wood vanity with vessel basin and illustrated skincare prints" title="Spa room with a treatment bed, wood vanity with vessel basin and illustrated skincare prints" loading="lazy"><img src="images/uploads/riyas-makeover-spa-room-vessel-basin-ring-pendant.jpg" alt="Spa vanity with a terrazzo top, vessel basin, ring pendant light and backlit logo" title="Spa vanity with a terrazzo top, vessel basin, ring pendant light and backlit logo" loading="lazy"></div></div><div class="pd-project-nav"><a href="projects/agarwal-residence-balurghat.html"><small>Previous</small><strong>Agarwal Residence</strong></a><a href="projects/pastel-suite-contemporary-bedroom-interior.html" style="text-align:right;"><small>Next</small><strong>The Pastel Suite | Contemporary Bedroom Interior</strong></a></div><div class="pd-related"><div style="max-width:1300px;margin:0 auto;"><div class="pd-section-label">Related</div><div class="pd-related-grid"><a href="projects/rashtrapati-nilayam-souvenir-shop-rare-planet.html" class="rel-card"><img src="images/uploads/rashtrapati-nilayam-souvenir-shop-shopfront-opening-day-web.jpg" alt="Rashtrapati Nilayam Souvenir Shop" loading="lazy"><div class="rel-info"><strong>Rashtrapati Nilayam Souvenir Shop</strong><small>Retail Interior</small></div></a><a href="projects/rudrani-regency.html" class="rel-card"><img src="images/uploads/rudrani-regency-hotel-exterior-facade-sunset.jpg" alt="Rudrani Regency" loading="lazy"><div class="rel-info"><strong>Rudrani Regency</strong><small>Hospitality</small></div></a><a href="projects/dey-sarkar-residence-balurghat.html" class="rel-card"><img src="images/uploads/dey-sarkar-residence-foyer-water-wall-vertical-garden-timber-arch-web.jpg" alt="Dey Sarkar Residence" loading="lazy"><div class="rel-info"><strong>Dey Sarkar Residence</strong><small>Residential Interior</small></div></a></div></div></div>
   </div>
 
+</main>
   <footer class="advanced-footer">
   <div class="footer-grid">
       <div class="f-col">
@@ -199,15 +201,15 @@
               <img src="logo.png" alt="ADS Creative Space"
                    style="height:48px; width:auto; margin-bottom:16px; filter:brightness(0) invert(1);">
           </a>
-          <p>Architecture and interior design consultancy creating timeless spaces that inspire.</p><p style="font-family:'Playfair Display','Noto Serif Bengali',Georgia,serif;font-style:italic;color:#C59D5F;margin-top:10px;">Driven by Vision. Defined by Precision.</p>
+          <p>Architecture and interior design consultancy creating timeless spaces that inspire.</p><p style="font-family:'Playfair Display','Noto Serif Bengali',Georgia,serif;font-style:italic;color:var(--gold-ink);margin-top:10px;">Driven by Vision. Defined by Precision.</p>
           <div class="socials" style="margin-top:16px;">
-              <a href="https://www.facebook.com/adscreativespace" target="_blank">
+              <a href="https://www.facebook.com/adscreativespace" target="_blank" aria-label="Facebook">
                   <i class="fa-brands fa-facebook-f"></i>
               </a>
-              <a href="https://www.instagram.com/adscreativespace" target="_blank">
+              <a href="https://www.instagram.com/adscreativespace" target="_blank" aria-label="Instagram">
                   <i class="fa-brands fa-instagram"></i>
               </a>
-              <a href="https://in.pinterest.com/adscreativespace/" target="_blank">
+              <a href="https://in.pinterest.com/adscreativespace/" target="_blank" aria-label="Pinterest">
                   <i class="fa-brands fa-pinterest-p"></i>
               </a>
           </div>
@@ -394,7 +396,7 @@
               <h1>${cur.title}</h1>
               <div class="pd-hero-subtitle">${cur.subtitle || ''}</div>
               <p class="pd-hero-desc">${cur.description}</p>
-              <p class="pd-designer" style="margin-top:22px;font-size:.9rem;color:#666;">Designed by <a href="founder.html" style="color:#C59D5F;">Atish Dipankar Basak</a></p>
+              <p class="pd-designer" style="margin-top:22px;font-size:.9rem;color:#666;">Designed by <a href="founder.html" style="color:var(--gold-ink);">Atish Dipankar Basak</a></p>
             </div>
             <div class="pd-hero-right"><img src="${hImg}" alt="${esc(cur.title)}"></div>
           </div>
@@ -430,7 +432,7 @@
 
         if (cur.more_stores?.stores?.length) {
           const ms = cur.more_stores;
-          h += `<div class="pd-more"><div class="pd-section-label">${esc(ms.title || 'More Projects')}</div>${ms.intro ? `<p class="pd-more-intro">${esc(ms.intro)}</p>` : ''}<div class="pd-more-grid">${ms.stores.map(x => `<div class="pd-more-card"><img src="${fixImg(x.image)}" alt="${esc(x.alt || x.name)}" loading="lazy"><h4>${esc(x.name)}</h4><p>${esc(x.text || '')}</p></div>`).join('')}</div></div>`;
+          h += `<div class="pd-more"><div class="pd-section-label">${esc(ms.title || 'More Projects')}</div>${ms.intro ? `<p class="pd-more-intro">${esc(ms.intro)}</p>` : ''}<div class="pd-more-grid">${ms.stores.map(x => `<div class="pd-more-card"><img src="${fixImg(x.image)}" alt="${esc(x.alt || x.name)}" loading="lazy"><h4 aria-level="2">${esc(x.name)}</h4><p>${esc(x.text || '')}</p></div>`).join('')}</div></div>`;
         }
 
         if (prev || next) h += `<div class="pd-project-nav">${prev?`<a href="${PDIR}${prev.slug}.html"><small>Previous</small><strong>${prev.title}</strong></a>`:'<div></div>'}${next?`<a href="${PDIR}${next.slug}.html" style="text-align:right;"><small>Next</small><strong>${next.title}</strong></a>`:'<div></div>'}</div>`;
