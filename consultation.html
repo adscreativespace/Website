@@ -57,7 +57,7 @@
         }
 
         .consult-breadcrumb a {
-            color: #C59D5F;
+            color: var(--gold-ink);
             text-decoration: none;
         }
 
@@ -107,7 +107,7 @@
         }
 
         .price-highlight span {
-            color: #C59D5F;
+            color: var(--gold-ink);
             font-size: 1.3em;
         }
 
@@ -211,7 +211,7 @@
 
         .benefit-list li:before {
             content: "✓";
-            color: #C59D5F;
+            color: var(--gold-ink);
             font-weight: 700;
             font-size: 1.2rem;
         }
@@ -253,6 +253,7 @@
         <li><a href="bn/consultation.html" class="lang-switch" lang="bn" hreflang="bn">বাংলা</a></li>
         </ul>
     </nav>
+<main>
 
     <!-- Consultation Form Section -->
     <section class="consult-hero">
@@ -273,7 +274,7 @@
             <!-- Consultation Form -->
             <form id="consultationForm">
                 <div class="form-section">
-                    <h3>Your Details</h3>
+                    <h3 aria-level="2">Your Details</h3>
 
                     <div class="c-form-group">
                         <label for="fullname">Full Name *</label>
@@ -332,26 +333,27 @@
                     </div>
 
                     <button type="submit" class="btn-pay"><i class="fa-brands fa-whatsapp"></i> REQUEST CONSULTATION ON WHATSAPP</button>
-                    <p style="font-size:.8rem;color:#777;margin-top:10px;">By requesting a consultation you agree to our <a href="terms.html" style="color:#9a7a43;">Terms &amp; Conditions</a> and <a href="privacy.html" style="color:#9a7a43;">Privacy Policy</a>.</p>
-                    <p style="font-size:13px;color:#777;margin-top:10px;text-align:center;">We confirm your slot on WhatsApp. The ₹1,499 fee is paid at confirmation (UPI or cash).</p>
+                    <p style="font-size:.8rem;color:#6E6E6E;margin-top:10px;">By requesting a consultation you agree to our <a href="terms.html" style="color:var(--gold-ink);">Terms &amp; Conditions</a> and <a href="privacy.html" style="color:var(--gold-ink);">Privacy Policy</a>.</p>
+                    <p style="font-size:13px;color:#6E6E6E;margin-top:10px;text-align:center;">We confirm your slot on WhatsApp. The ₹1,499 fee is paid at confirmation (UPI or cash).</p>
                 </div>
             </form>
 
             <!-- Benefits Section -->
             <div class="benefit-section">
-                <h4><i class="fa-solid fa-check-circle" style="color: #C59D5F; margin-right: 8px;"></i>What's Included</h4>
+                <h4 aria-level="3"><i class="fa-solid fa-check-circle" style="color: var(--gold-ink); margin-right: 8px;"></i>What's Included</h4>
                 <ul class="benefit-list">
                     <li>One-to-one consultation at our studio or by video call</li>
                     <li>Expert guidance on your project requirements</li>
                     <li>Recommendation of the right package for you</li>
                     <li>₹1,499 fee adjusted against your project if you proceed within 90 days</li>
                 </ul>
-                <p style="font-size:14px;margin-top:14px;"><a href="https://www.google.com/maps?cid=979813903643040683" target="_blank" rel="noopener" style="color:#9a7a43;">Read our Google reviews</a></p>
+                <p style="font-size:14px;margin-top:14px;"><a href="https://www.google.com/maps?cid=979813903643040683" target="_blank" rel="noopener" style="color:var(--gold-ink);">Read our Google reviews</a></p>
             </div>
 
         </div>
     </section>
 
+</main>
     <!-- Footer -->
     <footer class="advanced-footer">
         <div class="footer-grid">
@@ -359,22 +361,22 @@
                 <a href="index.html">
                     <img src="logo.png" alt="ADS Creative Space" style="height:48px; width:auto; margin-bottom:16px; filter:brightness(0) invert(1);">
                 </a>
-                <p>Architecture and interior design consultancy creating timeless spaces that inspire.</p><p style="font-family:'Playfair Display','Noto Serif Bengali',Georgia,serif;font-style:italic;color:#C59D5F;margin-top:10px;">Driven by Vision. Defined by Precision.</p>
+                <p>Architecture and interior design consultancy creating timeless spaces that inspire.</p><p style="font-family:'Playfair Display','Noto Serif Bengali',Georgia,serif;font-style:italic;color:var(--gold-ink);margin-top:10px;">Driven by Vision. Defined by Precision.</p>
                 <div class="socials" style="margin-top:16px;">
-                    <a href="https://www.facebook.com/adscreativespace" target="_blank">
+                    <a href="https://www.facebook.com/adscreativespace" target="_blank" aria-label="Facebook">
                         <i class="fa-brands fa-facebook-f"></i>
                     </a>
-                    <a href="https://www.instagram.com/adscreativespace" target="_blank">
+                    <a href="https://www.instagram.com/adscreativespace" target="_blank" aria-label="Instagram">
                         <i class="fa-brands fa-instagram"></i>
                     </a>
-                    <a href="https://in.pinterest.com/adscreativespace/" target="_blank">
+                    <a href="https://in.pinterest.com/adscreativespace/" target="_blank" aria-label="Pinterest">
                         <i class="fa-brands fa-pinterest-p"></i>
                     </a>
                 </div>
             </div>
 
             <div class="f-col">
-                <h4>Quick Links</h4>
+                <h4 aria-level="3">Quick Links</h4>
                 <a href="index.html">Home</a>
                 <a href="projects.html">Projects</a>
                 <a href="services.html">Services</a>
@@ -385,7 +387,7 @@
             </div>
 
             <div class="f-col">
-                <h4>Services</h4>
+                <h4 aria-level="3">Services</h4>
                 <a href="services.html">Architectural Design</a>
                 <a href="services.html">Interior Design</a>
                 <a href="services.html">Commercial &amp; Retail Design</a>
@@ -395,7 +397,7 @@
             </div>
 
             <div class="f-col contact-col">
-                <h4>Contact Us</h4>
+                <h4 aria-level="3">Contact Us</h4>
                 <p><i class="fa-solid fa-location-dot"></i> Sky City Mall, Gangarampur, WB</p>
                 <p><i class="fa-solid fa-phone"></i> +91 70030 71858</p>
                 <p><i class="fa-solid fa-envelope"></i> adscreativespace@gmail.com</p>
@@ -408,7 +410,7 @@
     </footer>
 
     <!-- WhatsApp Float Button -->
-    <a href="https://wa.me/917003071858?text=Hello%20ADS%20Creative%20Space%2C%20I%20am%20interested%20in%20your%20services%20(via%20website)." class="whatsapp-float" target="_blank">
+    <a href="https://wa.me/917003071858?text=Hello%20ADS%20Creative%20Space%2C%20I%20am%20interested%20in%20your%20services%20(via%20website)." class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 

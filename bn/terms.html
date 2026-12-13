@@ -49,9 +49,9 @@
         .legal-hero p{color:#555;max-width:760px;line-height:1.7}
         .legal-wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;max-width:1150px;margin:0 auto;padding:40px 5% 80px}
         .legal-toc{position:sticky;top:100px;align-self:start;font-size:.9rem;border-left:2px solid #C59D5F;padding-left:16px}
-        .legal-toc strong{display:block;margin-bottom:10px;font-size:.75rem;letter-spacing:2px;color:#777}
+        .legal-toc strong{display:block;margin-bottom:10px;font-size:.75rem;letter-spacing:2px;color:#6E6E6E}
         .legal-toc a{display:block;color:#444;text-decoration:none;padding:4px 0;line-height:1.35}
-        .legal-toc a:hover{color:#C59D5F}
+        .legal-toc a:hover{color:var(--gold-ink)}
         .legal-body{color:#333;line-height:1.8;font-size:1rem;max-width:780px}
         .legal-body h2{font-family:'Playfair Display','Noto Serif Bengali',serif;font-size:1.45rem;color:#111;margin:42px 0 10px;scroll-margin-top:100px}
         .legal-body h2:first-child{margin-top:0}
@@ -59,7 +59,7 @@
         .legal-body .note{background:#faf6ef;border-left:3px solid #C59D5F;padding:14px 18px;margin:18px 0;font-size:.95rem}
         .legal-body table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:.95rem}
         .legal-body th,.legal-body td{border-bottom:1px solid #eee;padding:9px 8px;text-align:left;vertical-align:top}
-        .legal-body th{color:#777;font-weight:600;font-size:.8rem;letter-spacing:1px;text-transform:uppercase}
+        .legal-body th{color:#6E6E6E;font-weight:600;font-size:.8rem;letter-spacing:1px;text-transform:uppercase}
         .legal-body a{color:#9a7a43}
         @media (max-width:860px){.legal-wrap{grid-template-columns:1fr;gap:20px}.legal-toc{position:static;border-left:0;padding:0;columns:2;column-gap:20px}}
         @media (max-width:520px){.legal-toc{columns:1}}
@@ -90,6 +90,7 @@
         <li><a href="terms.html" class="lang-switch" lang="en" hreflang="en">English</a></li>
     </ul>
 </nav>
+<main>
 
     <!-- Terms -->
     <section class="legal-hero">
@@ -172,6 +173,7 @@
         </article>
     </div>
 
+</main>
     <!-- Footer -->
     <footer class="advanced-footer">
         <div class="footer-grid">
@@ -180,21 +182,21 @@
                     <img src="logo.png" alt="ADS Creative Space"
                          style="height:48px; width:auto; margin-bottom:16px; filter:brightness(0) invert(1);">
                 </a>
-                <p>আর্কিটেকচার ও ইন্টেরিয়র ডিজাইন কনসাল্টেন্সি — এমন স্পেস গড়ি যা সময়ের সঙ্গে পুরনো হয় না।</p><p style="font-family:'Playfair Display','Noto Serif Bengali',Georgia,serif;font-style:italic;color:#C59D5F;margin-top:10px;">ভাবনায় দূরদৃষ্টি, কাজে নিখুঁততা।</p>
+                <p>আর্কিটেকচার ও ইন্টেরিয়র ডিজাইন কনসাল্টেন্সি — এমন স্পেস গড়ি যা সময়ের সঙ্গে পুরনো হয় না।</p><p style="font-family:'Playfair Display','Noto Serif Bengali',Georgia,serif;font-style:italic;color:var(--gold-ink);margin-top:10px;">ভাবনায় দূরদৃষ্টি, কাজে নিখুঁততা।</p>
                 <div class="socials" style="margin-top:16px;">
-                    <a href="https://www.facebook.com/adscreativespace" target="_blank">
+                    <a href="https://www.facebook.com/adscreativespace" target="_blank" aria-label="Facebook">
                         <i class="fa-brands fa-facebook-f"></i>
                     </a>
-                    <a href="https://www.instagram.com/adscreativespace" target="_blank">
+                    <a href="https://www.instagram.com/adscreativespace" target="_blank" aria-label="Instagram">
                         <i class="fa-brands fa-instagram"></i>
                     </a>
-                    <a href="https://in.pinterest.com/adscreativespace/" target="_blank">
+                    <a href="https://in.pinterest.com/adscreativespace/" target="_blank" aria-label="Pinterest">
                         <i class="fa-brands fa-pinterest-p"></i>
                     </a>
                 </div>
             </div>
             <div class="f-col">
-                <h4>দরকারি লিঙ্ক</h4>
+                <h4 aria-level="3">দরকারি লিঙ্ক</h4>
                 <a href="bn/index.html">হোম</a>
                 <a href="bn/projects.html">প্রজেক্ট</a>
                 <a href="bn/services.html">সার্ভিস</a>
@@ -204,7 +206,7 @@
                 <a href="bn/contact.html">যোগাযোগ</a>
             </div>
             <div class="f-col">
-                <h4>সার্ভিস</h4>
+                <h4 aria-level="3">সার্ভিস</h4>
                 <a href="bn/services.html">আর্কিটেকচারাল ডিজাইন</a>
                 <a href="bn/services.html">ইন্টেরিয়র ডিজাইন</a>
                 <a href="bn/services.html">কমার্শিয়াল ও রিটেল ডিজাইন</a>
@@ -213,7 +215,7 @@
                 <a href="bn/services.html">3D ভিজুয়ালাইজেশন</a>
             </div>
             <div class="f-col contact-col">
-    <h4>যোগাযোগ করুন</h4>
+    <h4 aria-level="3">যোগাযোগ করুন</h4>
     <p><i class="fa-solid fa-location-dot"></i> স্কাই সিটি মল, গঙ্গারামপুর, পশ্চিমবঙ্গ</p>
     <p><i class="fa-solid fa-phone"></i> +91 70030 71858</p>
     <p><i class="fa-solid fa-envelope"></i> adscreativespace@gmail.com</p>
@@ -227,7 +229,7 @@
 
     <!-- WhatsApp -->
     <a href="https://wa.me/917003071858?text=Hello%20ADS%20Creative%20Space%2C%20I%20am%20interested%20in%20your%20services%20(via%20website)."
-       class="whatsapp-float" target="_blank">
+       class="whatsapp-float" target="_blank" aria-label="WhatsApp-এ কথা বলুন">
        <i class="fa-brands fa-whatsapp"></i>
     </a>
 

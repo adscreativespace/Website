@@ -4,6 +4,8 @@
 
 :root {
     --gold: #C59D5F;
+    --gold-ink: #8A6832; /* gold for text on light backgrounds: readable (contrast 4.7:1) */
+    --gold-fill: #8A6832; /* gold behind white text on buttons and badges */
     --dark: #111111;
     --light-bg: #F8F6F2;
     --text: #444444;
@@ -83,7 +85,7 @@ p {
 }
 
 .subtitle {
-    color: var(--gold);
+    color: var(--gold-ink);
     font-size: 0.8rem;
     font-weight: 700;
     letter-spacing: 2px;
@@ -159,12 +161,12 @@ nav ul li a {
 }
 
 nav ul li a:hover {
-    color: #C59D5F;
+    color: var(--gold-ink);
     border-bottom: 2px solid #C59D5F;
 }
 
 nav ul li a.active {
-    color: #C59D5F;
+    color: var(--gold-ink);
     font-weight: 600;
     border-bottom: 2px solid #C59D5F;
 }
@@ -240,9 +242,9 @@ nav ul li a.active {
 .btn-view-all,
 .services-cta-right .btn-solid-gold,
 .cta-btn-gold {
-    background: var(--gold);
+    background: var(--gold-fill);
     color: var(--white);
-    border: 2px solid var(--gold);
+    border: 2px solid var(--gold-fill);
 }
 
 .btn-solid:hover,
@@ -252,7 +254,7 @@ nav ul li a.active {
 .services-cta-right .btn-solid-gold:hover,
 .cta-btn-gold:hover {
     background: transparent;
-    color: var(--gold);
+    color: var(--gold-ink);
 }
 
 .btn-outline {
@@ -263,7 +265,7 @@ nav ul li a.active {
 
 .btn-outline:hover {
     background: var(--white);
-    color: var(--gold);
+    color: var(--gold-ink);
 }
 
 .btn-submit {
@@ -275,8 +277,8 @@ nav ul li a.active {
 }
 
 .btn-submit:hover {
-    background: var(--gold);
-    border-color: var(--gold);
+    background: var(--gold-fill);
+    border-color: var(--gold-fill);
     color: #fff;
 }
 
@@ -307,7 +309,7 @@ nav ul li a.active {
     padding: 0;
     border: 0;
     background: transparent;
-    color: var(--gold);
+    color: var(--gold-ink);
 }
 
 .link-gold:hover,
@@ -498,7 +500,7 @@ footer,
 }
 
 .f-col a:hover {
-    color: var(--gold);
+    color: var(--gold-ink);
 }
 
 .footer-bottom {
@@ -531,7 +533,7 @@ footer,
 }
 
 .socials a:hover {
-    background: var(--gold);
+    background: var(--gold-fill);
     color: #fff;
 }
 
@@ -608,7 +610,7 @@ footer,
 }
 
 .info-text a {
-    color: var(--gold);
+    color: var(--gold-ink);
 }
 
 .info-text a:hover {
@@ -637,7 +639,7 @@ footer,
 }
 
 .social-links a:hover {
-    background: #C59D5F;
+    background: var(--gold-fill);
     color: #fff;
 }
 
@@ -821,14 +823,14 @@ footer,
 }
 
 .cta-btn-gold {
-    background: #C59D5F;
+    background: var(--gold-fill);
     color: #fff;
-    border: 1px solid #C59D5F;
+    border: 1px solid var(--gold-fill);
 }
 
 .cta-btn-gold:hover {
     background: transparent;
-    color: #C59D5F;
+    color: var(--gold-ink);
 }
 
 .cta-btn-outline {
@@ -930,7 +932,7 @@ footer,
 .proj-tag {
     display: inline-block;
     margin: 18px 20px 0;
-    color: #c59d5f;
+    color: var(--gold-ink);
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 1.5px;
@@ -988,8 +990,8 @@ footer,
 }
 
 .proj-arrow:hover {
-    background: #c59d5f;
-    border-color: #c59d5f;
+    background: var(--gold-fill);
+    border-color: var(--gold-fill);
     color: #fff;
 }
 
@@ -1027,8 +1029,8 @@ footer,
 
 .filter-btn:hover,
 .filter-btn.active {
-    background: #c59d5f;
-    border-color: #c59d5f;
+    background: var(--gold-fill);
+    border-color: var(--gold-fill);
     color: #fff;
 }
 
@@ -1161,7 +1163,7 @@ footer,
 }
 
 .srv-card-body .link-gold {
-    color: #C59D5F;
+    color: var(--gold-ink);
     font-size: 0.85rem;
     font-weight: 700;
     letter-spacing: 0.8px;
@@ -1329,8 +1331,8 @@ footer,
 
 .view-toggle:hover,
 .view-toggle.active {
-    background: #C59D5F;
-    border-color: #C59D5F;
+    background: var(--gold-fill);
+    border-color: var(--gold-fill);
     color: #fff;
 }
 
@@ -1516,7 +1518,7 @@ footer,
 
 .founder-sig p {
     font-size: 0.9rem;
-    color: #999;
+    color: #6E6E6E;
     margin: 0;
 }
 
@@ -1546,7 +1548,7 @@ footer,
 
 .phil-card p {
     font-size: 0.88rem;
-    color: #777;
+    color: #6E6E6E;
     line-height: 1.6;
 }
 
@@ -1575,7 +1577,7 @@ footer,
 }
 
 .founder-title {
-    color: #C59D5F;
+    color: var(--gold-ink);
     font-weight: 600;
     font-size: 1rem;
     margin-bottom: 20px;
@@ -1662,7 +1664,7 @@ footer,
 .timeline-marker {
     width: 80px;
     height: 80px;
-    background: #C59D5F;
+    background: var(--gold-fill);
     color: #fff;
     border-radius: 50%;
     display: flex;
@@ -1680,7 +1682,7 @@ footer,
 
 .timeline-content p {
     font-size: 0.85rem;
-    color: #777;
+    color: #6E6E6E;
     line-height: 1.5;
 }
 
@@ -1752,7 +1754,7 @@ footer,
 }
 
 .quote-text span {
-    color: #C59D5F;
+    color: var(--gold-ink);
     font-style: italic;
     display: block;
     margin-top: 10px;
@@ -1766,7 +1768,7 @@ footer,
 }
 
 .link-gold {
-    color: var(--gold);
+    color: var(--gold-ink);
     font-size: 0.85rem;
     font-weight: 700;
     text-decoration: none;
@@ -1846,9 +1848,9 @@ footer,
 }
 
 .service-card-home:hover .service-icon {
-    background: #C59D5F;
+    background: var(--gold-fill);
     color: #fff;
-    border-color: #C59D5F;
+    border-color: var(--gold-fill);
 }
 
 .service-card-home h4 {
@@ -2500,9 +2502,9 @@ nav ul li a.lang-switch {
     border: 1px solid #C59D5F;
     border-radius: 999px;
     padding: 4px 14px;
-    color: #C59D5F;
+    color: var(--gold-ink);
 }
-nav ul li a.lang-switch:hover { background: #C59D5F; color: #fff; }
+nav ul li a.lang-switch:hover { background: var(--gold-fill); color: #fff; }
 html[lang="bn"] body { font-family: 'Montserrat', 'Hind Siliguri', sans-serif; }
 html[lang="bn"] *:not(i):not(.fa):not([class*="fa-"]) { letter-spacing: 0 !important; }
 html[lang="bn"] h1, html[lang="bn"] h2, html[lang="bn"] h3 { line-height: 1.35 !important; }
@@ -2510,3 +2512,10 @@ html[lang="bn"] p, html[lang="bn"] li { line-height: 1.8; }
 @media (max-width: 768px) {
     nav ul li a.lang-switch { display: inline-block; padding: 6px 18px; margin: 12px 0 4px; border: 1px solid #C59D5F !important; }
 }
+
+
+/* Readability (14 Dec 2026): sections with a dark background or a photo keep the bright gold for text */
+footer, .advanced-footer, .card-dark, .section-dark, .services-cta, .about-quote, .bottom-cta,
+.confused-section, .fp-feature, .info-item-icon, .social-links { --gold-ink: #C59D5F; }
+.confused-section .confused-highlight { --gold-ink: #8A6832; }
+.footer-bottom p, .footer-bottom a { color: #9A9A9A; }

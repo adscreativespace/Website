@@ -41,7 +41,7 @@
     <link rel="stylesheet" href="style.css">
     <style>
         .gal-card img { cursor: zoom-in; }
-        .gal-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; font-family: 'Montserrat', 'Hind Siliguri', sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #c59d5f; text-decoration: none; transition: gap .25s ease, color .25s ease; }
+        .gal-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; font-family: 'Montserrat', 'Hind Siliguri', sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold-ink); text-decoration: none; transition: gap .25s ease, color .25s ease; }
         .gal-link:hover, .gal-link:focus-visible { gap: 12px; color: #111; }
         .lb { position: fixed; inset: 0; z-index: 10000; background: rgba(10,10,10,0.95); display: none; align-items: center; justify-content: center; flex-direction: column; touch-action: pan-y; }
         .lb.open { display: flex; }
@@ -49,7 +49,7 @@
         .lb-cap { color: #ddd; font-family: 'Montserrat', 'Hind Siliguri', sans-serif; font-size: 0.9rem; margin-top: 14px; text-align: center; max-width: 80vw; line-height: 1.5; }
         .lb-proj { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 10px 22px; border: 1px solid #c59d5f; border-radius: 30px; color: #fff; background: rgba(197,157,95,0.15); font-family: 'Montserrat', 'Hind Siliguri', sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; text-decoration: none; transition: background .2s; }
         .lb-proj:hover, .lb-proj:focus-visible { background: #c59d5f; outline: none; }
-        .lb-count { position: absolute; top: 22px; left: 24px; color: #aaa; font-family: 'Montserrat', 'Hind Siliguri', sans-serif; font-size: 0.8rem; letter-spacing: 1px; }
+        .lb-count { position: absolute; top: 22px; left: 24px; color: #6E6E6E; font-family: 'Montserrat', 'Hind Siliguri', sans-serif; font-size: 0.8rem; letter-spacing: 1px; }
         .lb-btn { position: absolute; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: #fff; width: 48px; height: 48px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .2s; }
         .lb-btn:hover, .lb-btn:focus-visible { background: rgba(196,155,92,0.85); outline: none; }
         .lb-close { top: 16px; right: 18px; }
@@ -87,6 +87,7 @@
         <li><a href="bn/gallery.html" class="lang-switch" lang="bn" hreflang="bn">বাংলা</a></li>
     </ul>
 </nav>
+<main>
 
     <!-- Gallery Hero -->
     <section class="gallery-hero">
@@ -124,7 +125,7 @@
             <span class="proj-tag">RETAIL</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>Rashtrapati Nilayam Souvenir Shop</h3>
+                    <h3 aria-level="2">Rashtrapati Nilayam Souvenir Shop</h3>
                     <p>RARE PLANET store, inaugurated by the President of India.</p>
                     <a href="projects/rashtrapati-nilayam-souvenir-shop-rare-planet.html" class="gal-link" aria-label="View Rashtrapati Nilayam Souvenir Shop project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -136,7 +137,7 @@
             <span class="proj-tag">RESIDENTIAL</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>Dey Sarkar Residence – Foyer</h3>
+                    <h3 aria-level="2">Dey Sarkar Residence – Foyer</h3>
                     <p>Water wall, vertical garden and timber arched portal.</p>
                     <a href="projects/dey-sarkar-residence-balurghat.html" class="gal-link" aria-label="View Dey Sarkar Residence project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -148,7 +149,7 @@
             <span class="proj-tag">HOSPITALITY</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>Rudrani Regency – Hotel Façade</h3>
+                    <h3 aria-level="2">Rudrani Regency – Hotel Façade</h3>
                     <p>Sculptural curved façade for a G+5 hotel in Gangarampur.</p>
                     <a href="projects/rudrani-regency.html" class="gal-link" aria-label="View Rudrani Regency project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -160,7 +161,7 @@
             <span class="proj-tag">RESIDENTIAL</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>Agarwal Residence – Living Room</h3>
+                    <h3 aria-level="2">Agarwal Residence – Living Room</h3>
                     <p>Brass lattice wall and aqua glass-block partition.</p>
                     <a href="projects/agarwal-residence-balurghat.html" class="gal-link" aria-label="View Agarwal Residence project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -172,7 +173,7 @@
             <span class="proj-tag">RESIDENTIAL</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>The Pastel Suite – Bedroom</h3>
+                    <h3 aria-level="2">The Pastel Suite – Bedroom</h3>
                     <p>Rose-gold fluted-glass partition zoning a bedroom suite.</p>
                     <a href="projects/pastel-suite-contemporary-bedroom-interior.html" class="gal-link" aria-label="View The Pastel Suite project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -184,7 +185,7 @@
             <span class="proj-tag">HOSPITALITY</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>Rudrani Regency – Reception</h3>
+                    <h3 aria-level="2">Rudrani Regency – Reception</h3>
                     <p>Curved ivory desk with wood slats and a signature brand wall.</p>
                     <a href="projects/rudrani-regency.html" class="gal-link" aria-label="View Rudrani Regency project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -196,7 +197,7 @@
             <span class="proj-tag">INTERIOR</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>Dey Sarkar Residence – Formal Living</h3>
+                    <h3 aria-level="2">Dey Sarkar Residence – Formal Living</h3>
                     <p>Curved sofa, damask wall and teal chandelier fan.</p>
                     <a href="projects/dey-sarkar-residence-balurghat.html" class="gal-link" aria-label="View Dey Sarkar Residence project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -208,7 +209,7 @@
             <span class="proj-tag">INTERIOR</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>Riyas Makeover – Parlour</h3>
+                    <h3 aria-level="2">Riyas Makeover – Parlour</h3>
                     <p>Arched styling mirrors with backlit product niches.</p>
                     <a href="projects/riyas-makeover-parlour-kaliaganj.html" class="gal-link" aria-label="View Riyas Makeover project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -220,7 +221,7 @@
             <span class="proj-tag">HOSPITALITY</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>Rudrani Regency – Banquet Hall</h3>
+                    <h3 aria-level="2">Rudrani Regency – Banquet Hall</h3>
                     <p>Backlit onyx columns and circular ceiling features.</p>
                     <a href="projects/rudrani-regency.html" class="gal-link" aria-label="View Rudrani Regency project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -232,7 +233,7 @@
             <span class="proj-tag">RESIDENTIAL</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>Dey Sarkar Residence – Master Bedroom</h3>
+                    <h3 aria-level="2">Dey Sarkar Residence – Master Bedroom</h3>
                     <p>Backlit relief wall under a walnut wave ceiling.</p>
                     <a href="projects/dey-sarkar-residence-balurghat.html" class="gal-link" aria-label="View Dey Sarkar Residence project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -244,7 +245,7 @@
             <span class="proj-tag">INTERIOR</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>The Pastel Suite – Lounge Nook</h3>
+                    <h3 aria-level="2">The Pastel Suite – Lounge Nook</h3>
                     <p>Bouclé loveseat under a backlit sculptural relief.</p>
                     <a href="projects/pastel-suite-contemporary-bedroom-interior.html" class="gal-link" aria-label="View The Pastel Suite project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -256,7 +257,7 @@
             <span class="proj-tag">HOSPITALITY</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>Hotel Delite – Entrance Staircase</h3>
+                    <h3 aria-level="2">Hotel Delite – Entrance Staircase</h3>
                     <p>Backlit textured wall with brass bird sculptures.</p>
                     <a href="projects/hotel-delite-restaurant-cum-bar-gangarampur.html" class="gal-link" aria-label="View Hotel Delite project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -268,7 +269,7 @@
             <span class="proj-tag">ARCHITECTURE</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>Shilbhadra Residence – Kishanganj</h3>
+                    <h3 aria-level="2">Shilbhadra Residence – Kishanganj</h3>
                     <p>G+2 home with rooftop lounge and second-floor pool.</p>
                     <a href="projects/shilbhadra-residence-kishanganj.html" class="gal-link" aria-label="View Shilbhadra Residence project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -280,7 +281,7 @@
             <span class="proj-tag">ARCHITECTURE</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>Chalantika Matri Mandir – Gangarampur</h3>
+                    <h3 aria-level="2">Chalantika Matri Mandir – Gangarampur</h3>
                     <p>Five gilded shikharas, twin stairs and pietra dura inlay.</p>
                     <a href="projects/chalantika-temple-gangarampur.html" class="gal-link" aria-label="View Chalantika Matri Mandir project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -292,7 +293,7 @@
             <span class="proj-tag">HOSPITALITY</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>Rudrani Regency – Restaurant</h3>
+                    <h3 aria-level="2">Rudrani Regency – Restaurant</h3>
                     <p>Geometric wood ceiling with warm, layered lighting.</p>
                     <a href="projects/rudrani-regency.html" class="gal-link" aria-label="View Rudrani Regency project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -304,7 +305,7 @@
             <span class="proj-tag">RESIDENTIAL</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>Agarwal Residence – Kids' Room</h3>
+                    <h3 aria-level="2">Agarwal Residence – Kids' Room</h3>
                     <p>Balloon wallpaper, backlit clouds and a moon panel.</p>
                     <a href="projects/agarwal-residence-balurghat.html" class="gal-link" aria-label="View Agarwal Residence project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -316,7 +317,7 @@
             <span class="proj-tag">INTERIOR</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>Riyas Makeover – Makeup Studio</h3>
+                    <h3 aria-level="2">Riyas Makeover – Makeup Studio</h3>
                     <p>Hollywood mirrors, velvet chairs and a peacock mural.</p>
                     <a href="projects/riyas-makeover-parlour-kaliaganj.html" class="gal-link" aria-label="View Riyas Makeover project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -328,7 +329,7 @@
             <span class="proj-tag">RETAIL</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>RARE PLANET – Mumbai Airport</h3>
+                    <h3 aria-level="2">RARE PLANET – Mumbai Airport</h3>
                     <p>Carved timber gateway kiosk with heritage display cabinets.</p>
                     <a href="projects/rashtrapati-nilayam-souvenir-shop-rare-planet.html" class="gal-link" aria-label="View RARE PLANET stores">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -340,7 +341,7 @@
             <span class="proj-tag">INTERIOR</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>The Pastel Suite – Dressing</h3>
+                    <h3 aria-level="2">The Pastel Suite – Dressing</h3>
                     <p>Organic mirror, curved vanity and fluted glass storage.</p>
                     <a href="projects/pastel-suite-contemporary-bedroom-interior.html" class="gal-link" aria-label="View The Pastel Suite project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -352,7 +353,7 @@
             <span class="proj-tag">RESIDENTIAL</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>Kardaha Residence – Dining</h3>
+                    <h3 aria-level="2">Kardaha Residence – Dining</h3>
                     <p>Teal glass chandelier over an open-plan dining area.</p>
                     <a href="projects/kardaha-residence-apartment-interior.html" class="gal-link" aria-label="View Kardaha Residence project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -364,7 +365,7 @@
             <span class="proj-tag">HOSPITALITY</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>Rudrani Regency – Rooftop Dining</h3>
+                    <h3 aria-level="2">Rudrani Regency – Rooftop Dining</h3>
                     <p>Timber pergolas, stone walls and laser-cut screens.</p>
                     <a href="projects/rudrani-regency.html" class="gal-link" aria-label="View Rudrani Regency project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -376,7 +377,7 @@
             <span class="proj-tag">RESIDENTIAL</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>Manna Residence – Sage Master Bedroom</h3>
+                    <h3 aria-level="2">Manna Residence – Sage Master Bedroom</h3>
                     <p>Peacock wallpaper, upholstered headboard and fitted wardrobe.</p>
                     <a href="projects/contemporary-master-bedroom-soft-sage-luxury-interior.html" class="gal-link" aria-label="View Manna Residence project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -388,7 +389,7 @@
             <span class="proj-tag">HEALTHCARE</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>Ghosh Healthcare – CT Scan Suite</h3>
+                    <h3 aria-level="2">Ghosh Healthcare – CT Scan Suite</h3>
                     <p>Patient-calming beach mural and control room viewing window.</p>
                     <a href="projects/ghosh-healthcare-ct-scan-suite-gangarampur.html" class="gal-link" aria-label="View CT Scan Suite project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -400,7 +401,7 @@
             <span class="proj-tag">INTERIOR</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>Shiva Temple – Luxury Home Temple</h3>
+                    <h3 aria-level="2">Shiva Temple – Luxury Home Temple</h3>
                     <p>Backlit blue onyx, travertine and a lotus cut-out door.</p>
                     <a href="projects/shiva-temple-luxury-home-temple-gangarampur.html" class="gal-link" aria-label="View Shiva Temple project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -412,7 +413,7 @@
             <span class="proj-tag">HOSPITALITY</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>Hotel Delite – Lobby</h3>
+                    <h3 aria-level="2">Hotel Delite – Lobby</h3>
                     <p>Rounded wood portal leading to the reception.</p>
                     <a href="projects/hotel-delite-restaurant-cum-bar-gangarampur.html" class="gal-link" aria-label="View Hotel Delite project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -424,7 +425,7 @@
             <span class="proj-tag">HOSPITALITY</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>Rudrani Regency – Suite Room</h3>
+                    <h3 aria-level="2">Rudrani Regency – Suite Room</h3>
                     <p>Dark wood framing, pendant lights and an accent wall.</p>
                     <a href="projects/rudrani-regency.html" class="gal-link" aria-label="View Rudrani Regency project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -436,7 +437,7 @@
             <span class="proj-tag">ARCHITECTURE</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>Saha Residence – Elevation</h3>
+                    <h3 aria-level="2">Saha Residence – Elevation</h3>
                     <p>Horizontal cladding, glazed stair core and steel pergola.</p>
                     <a href="projects/saha-residence-gangarampur.html" class="gal-link" aria-label="View Saha Residence project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -448,7 +449,7 @@
             <span class="proj-tag">ARCHITECTURE</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>Nandi Residence – Kaliaganj</h3>
+                    <h3 aria-level="2">Nandi Residence – Kaliaganj</h3>
                     <p>G+2 home: planning, structure and elevation concept.</p>
                     <a href="projects/nandi-residence-kaliaganj.html" class="gal-link" aria-label="View Nandi Residence project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -461,7 +462,7 @@
             <span class="proj-tag">RESIDENTIAL</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>Contemporary Living Room – Gangarampur</h3>
+                    <h3 aria-level="2">Contemporary Living Room – Gangarampur</h3>
                     <p>Chevron wood, marble walls and a backlit pooja niche.</p>
                     <a href="projects/living-room-niresh-paul-gangarampur.html" class="gal-link" aria-label="View living room project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -473,7 +474,7 @@
             <span class="proj-tag">RESIDENTIAL</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>Manna Residence – Blue Study Bedroom</h3>
+                    <h3 aria-level="2">Manna Residence – Blue Study Bedroom</h3>
                     <p>Gold leaf wall art, tufted headboard and built-in study.</p>
                     <a href="projects/contemporary-master-bedroom-soft-sage-luxury-interior.html" class="gal-link" aria-label="View Manna Residence project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -485,7 +486,7 @@
             <span class="proj-tag">OFFICE INTERIOR</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>Ghosh Healthcare – Executive Office</h3>
+                    <h3 aria-level="2">Ghosh Healthcare – Executive Office</h3>
                     <p>Consultation desk, lounge seating and track lighting.</p>
                     <a href="projects/executive-office-for-ghosh-diagnostics.html" class="gal-link" aria-label="View Ghosh Healthcare project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -497,7 +498,7 @@
             <span class="proj-tag">RESIDENTIAL</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>Banerjee Residence – Teal Study Bedroom</h3>
+                    <h3 aria-level="2">Banerjee Residence – Teal Study Bedroom</h3>
                     <p>Wall-to-wall headboard with built-in wardrobe and study.</p>
                     <a href="projects/banerjee-bedroom-sukdebpur.html" class="gal-link" aria-label="View Banerjee Residence project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -509,7 +510,7 @@
             <span class="proj-tag">RETAIL</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>RARE PLANET – Vijayawada Airport</h3>
+                    <h3 aria-level="2">RARE PLANET – Vijayawada Airport</h3>
                     <p>Brass jaali pillars and a single lit aisle.</p>
                     <a href="projects/rashtrapati-nilayam-souvenir-shop-rare-planet.html" class="gal-link" aria-label="View RARE PLANET stores">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -521,7 +522,7 @@
             <span class="proj-tag">HOSPITALITY</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>Bengali Babu Culture Café – Concept</h3>
+                    <h3 aria-level="2">Bengali Babu Culture Café – Concept</h3>
                     <p>Gramophone niche, old Calcutta photographs and folk mural.</p>
                     <a href="projects/bengali-babu-culture-themed-cafe-concept.html" class="gal-link" aria-label="View Babu Culture Café project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -533,7 +534,7 @@
             <span class="proj-tag">RETAIL</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>RARE PLANET – Ranchi Airport</h3>
+                    <h3 aria-level="2">RARE PLANET – Ranchi Airport</h3>
                     <p>Copper laser-cut jaali pillars framing the kiosk.</p>
                     <a href="projects/rashtrapati-nilayam-souvenir-shop-rare-planet.html" class="gal-link" aria-label="View RARE PLANET stores">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -545,7 +546,7 @@
             <span class="proj-tag">OFFICE INTERIOR</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>Ghosh Healthcare – Admin Workspace</h3>
+                    <h3 aria-level="2">Ghosh Healthcare – Admin Workspace</h3>
                     <p>Integrated file storage and display niches.</p>
                     <a href="projects/executive-office-for-ghosh-diagnostics.html" class="gal-link" aria-label="View Ghosh Healthcare project">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -557,7 +558,7 @@
             <span class="proj-tag">RETAIL</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>RARE PLANET – Pune Airport</h3>
+                    <h3 aria-level="2">RARE PLANET – Pune Airport</h3>
                     <p>Backlit timber fascia and timber jaali pillars.</p>
                     <a href="projects/rashtrapati-nilayam-souvenir-shop-rare-planet.html" class="gal-link" aria-label="View RARE PLANET stores">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -569,7 +570,7 @@
             <span class="proj-tag">RETAIL</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>RARE PLANET – Srinagar Airport</h3>
+                    <h3 aria-level="2">RARE PLANET – Srinagar Airport</h3>
                     <p>Blue portal with jaali pillars and lit timber shelving.</p>
                     <a href="projects/rashtrapati-nilayam-souvenir-shop-rare-planet.html" class="gal-link" aria-label="View RARE PLANET stores">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -581,7 +582,7 @@
             <span class="proj-tag">RETAIL</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>2M Minimart – Nagpur Airport</h3>
+                    <h3 aria-level="2">2M Minimart – Nagpur Airport</h3>
                     <p>Teal and white convenience store for RARE PLANET.</p>
                     <a href="projects/rashtrapati-nilayam-souvenir-shop-rare-planet.html" class="gal-link" aria-label="View RARE PLANET stores">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -593,7 +594,7 @@
             <span class="proj-tag">RETAIL</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>2M Minimart – Trivandrum Airport</h3>
+                    <h3 aria-level="2">2M Minimart – Trivandrum Airport</h3>
                     <p>Yellow portal, green shelving and a lightbox sign.</p>
                     <a href="projects/rashtrapati-nilayam-souvenir-shop-rare-planet.html" class="gal-link" aria-label="View RARE PLANET stores">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -605,7 +606,7 @@
             <span class="proj-tag">RETAIL</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>RARE PLANET – Varanasi Airport</h3>
+                    <h3 aria-level="2">RARE PLANET – Varanasi Airport</h3>
                     <p>Light oak shelving framed by copper jaali pillars.</p>
                     <a href="projects/rashtrapati-nilayam-souvenir-shop-rare-planet.html" class="gal-link" aria-label="View RARE PLANET stores">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -617,7 +618,7 @@
             <span class="proj-tag">RETAIL</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>RARE PLANET – Ayodhya Airport</h3>
+                    <h3 aria-level="2">RARE PLANET – Ayodhya Airport</h3>
                     <p>Themed kiosk with timber fascia and Lord Rama artwork.</p>
                     <a href="projects/rashtrapati-nilayam-souvenir-shop-rare-planet.html" class="gal-link" aria-label="View RARE PLANET stores">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -629,7 +630,7 @@
             <span class="proj-tag">RETAIL</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>RARE PLANET – Mangalore Airport</h3>
+                    <h3 aria-level="2">RARE PLANET – Mangalore Airport</h3>
                     <p>Copper jaali pillars and pale timber shelving.</p>
                     <a href="projects/rashtrapati-nilayam-souvenir-shop-rare-planet.html" class="gal-link" aria-label="View RARE PLANET stores">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -641,7 +642,7 @@
             <span class="proj-tag">RETAIL</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>RARE PLANET – Vizag Airport</h3>
+                    <h3 aria-level="2">RARE PLANET – Vizag Airport</h3>
                     <p>Copper jaali panels and a lit paisley back wall.</p>
                     <a href="projects/rashtrapati-nilayam-souvenir-shop-rare-planet.html" class="gal-link" aria-label="View RARE PLANET stores">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -653,7 +654,7 @@
             <span class="proj-tag">RETAIL</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>2M Minimart – Bhopal Airport</h3>
+                    <h3 aria-level="2">2M Minimart – Bhopal Airport</h3>
                     <p>Warm timber shelving with LED strips and a gondola.</p>
                     <a href="projects/rashtrapati-nilayam-souvenir-shop-rare-planet.html" class="gal-link" aria-label="View RARE PLANET stores">View Project <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -667,7 +668,7 @@
         <div class="gallery-cta-left">
             <i class="fa-regular fa-image fa-2x" style="color: var(--gold);"></i>
             <div>
-                <h3>Have a project in mind?</h3>
+                <h3 aria-level="2">Have a project in mind?</h3>
                 <p>Let's create something extraordinary together.</p>
             </div>
         </div>
@@ -681,6 +682,7 @@
         </div>
     </section>
 
+</main>
     <!-- Footer -->
     <footer class="advanced-footer">
     <div class="footer-grid">
@@ -689,21 +691,21 @@
                 <img src="logo.png" alt="ADS Creative Space"
                      style="height:48px; width:auto; margin-bottom:16px; filter:brightness(0) invert(1);">
             </a>
-            <p>Architecture and interior design consultancy creating timeless spaces that inspire.</p><p style="font-family:'Playfair Display','Noto Serif Bengali',Georgia,serif;font-style:italic;color:#C59D5F;margin-top:10px;">Driven by Vision. Defined by Precision.</p>
+            <p>Architecture and interior design consultancy creating timeless spaces that inspire.</p><p style="font-family:'Playfair Display','Noto Serif Bengali',Georgia,serif;font-style:italic;color:var(--gold-ink);margin-top:10px;">Driven by Vision. Defined by Precision.</p>
             <div class="socials" style="margin-top:16px;">
-                <a href="https://www.facebook.com/adscreativespace" target="_blank">
+                <a href="https://www.facebook.com/adscreativespace" target="_blank" aria-label="Facebook">
                     <i class="fa-brands fa-facebook-f"></i>
                 </a>
-                <a href="https://www.instagram.com/adscreativespace" target="_blank">
+                <a href="https://www.instagram.com/adscreativespace" target="_blank" aria-label="Instagram">
                     <i class="fa-brands fa-instagram"></i>
                 </a>
-                <a href="https://in.pinterest.com/adscreativespace/" target="_blank">
+                <a href="https://in.pinterest.com/adscreativespace/" target="_blank" aria-label="Pinterest">
                     <i class="fa-brands fa-pinterest-p"></i>
                 </a>
             </div>
         </div>
         <div class="f-col">
-            <h4>Quick Links</h4>
+            <h4 aria-level="3">Quick Links</h4>
             <a href="index.html">Home</a>
             <a href="projects.html">Projects</a>
             <a href="services.html">Services</a>
@@ -713,7 +715,7 @@
             <a href="contact.html">Contact</a>
         </div>
         <div class="f-col">
-            <h4>Services</h4>
+            <h4 aria-level="3">Services</h4>
             <a href="services.html">Architectural Design</a>
             <a href="services.html">Interior Design</a>
             <a href="services.html">Commercial &amp; Retail Design</a>
@@ -722,7 +724,7 @@
             <a href="services.html">3D Visualization</a>
         </div>
         <div class="f-col contact-col">
-            <h4>Contact Us</h4>
+            <h4 aria-level="3">Contact Us</h4>
             <p><i class="fa-solid fa-location-dot"></i> Sky City Mall, Gangarampur, WB</p>
             <p><i class="fa-solid fa-phone"></i> +91 70030 71858</p>
             <p><i class="fa-solid fa-envelope"></i> adscreativespace@gmail.com</p>
@@ -736,7 +738,7 @@
 
     <!-- WhatsApp Float -->
     <a href="https://wa.me/917003071858?text=Hello%20ADS%20Creative%20Space%2C%20I%20am%20interested%20in%20your%20services%20(via%20website)."
-   class="whatsapp-float" target="_blank">
+   class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
    <i class="fa-brands fa-whatsapp"></i>
 </a>
 

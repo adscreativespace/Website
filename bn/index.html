@@ -81,7 +81,7 @@
         }
 
         .gold-text {
-            color: #C59D5F;
+            color: var(--gold-ink);
         }
 
         .hero-image img {
@@ -181,7 +181,7 @@
         }
 
         .s-card:hover .s-card-icon {
-            background: #C59D5F;
+            background: var(--gold-fill);
             color: #fff;
         }
 
@@ -235,7 +235,7 @@
 
         .stat p {
             font-size: 0.82rem;
-            color: #999;
+            color: #6E6E6E;
             text-transform: uppercase;
             letter-spacing: 1.2px;
         }
@@ -301,7 +301,7 @@
 
         .work-card p {
             font-size: 0.85rem;
-            color: #888;
+            color: #6E6E6E;
         }
 
         /* ════════════════════════════════════════════════════════════════
@@ -374,15 +374,15 @@
         }
 
         .step:hover .step-icon {
-            background: #C59D5F;
-            border-color: #C59D5F;
+            background: var(--gold-fill);
+            border-color: var(--gold-fill);
             color: #fff;
         }
 
         .step-num {
             font-size: 0.75rem;
             font-weight: 700;
-            color: #C59D5F;
+            color: var(--gold-ink);
             letter-spacing: 1px;
             text-transform: uppercase;
             margin-bottom: 6px;
@@ -459,7 +459,7 @@
 
         .pack-card h4 {
             font-size: 0.85rem;
-            color: #888;
+            color: #6E6E6E;
             font-weight: 600;
             margin-bottom: 16px;
             text-transform: uppercase;
@@ -477,13 +477,13 @@
         .pack-price span {
             font-family: 'Montserrat', 'Hind Siliguri', sans-serif;
             font-size: 0.95rem;
-            color: #888;
+            color: #6E6E6E;
             font-weight: 400;
         }
 
         .pack-min {
             font-size: 0.83rem;
-            color: #999;
+            color: #6E6E6E;
             margin-bottom: 24px;
             margin-top: 4px;
         }
@@ -702,7 +702,7 @@
         .areas-served > .areas-inner > p { color: #666; line-height: 1.8; max-width: 760px; margin: 0 auto 36px; }
         .areas-groups { display: grid; grid-template-columns: 1.6fr 0.8fr 1.4fr; gap: 24px; text-align: left; }
         .areas-group { background: #fff; border: 1px solid #ece7df; border-radius: 10px; padding: 22px 24px; }
-        .areas-group h3 { font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase; color: #c59d5f; margin: 0 0 14px; }
+        .areas-group h3 { font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-ink); margin: 0 0 14px; }
         .areas-group ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
         .areas-group li { font-size: 0.85rem; color: #333; background: #F8F6F2; border-radius: 20px; padding: 6px 14px; }
         @media (max-width: 900px) { .areas-groups { grid-template-columns: 1fr; } .areas-served h2 { font-size: 1.6rem; } }
@@ -735,6 +735,7 @@
         <li><a href="index.html" class="lang-switch" lang="en" hreflang="en">English</a></li>
     </ul>
 </nav>
+<main>
 
     <!-- ════════════════════════════════════════════════════════════════
          HERO
@@ -742,7 +743,7 @@
     <header class="hero-advanced">
         <div class="hero-inner">
             <span class="subtitle">আর্কিটেকচার ও ইন্টেরিয়র ডিজাইন</span>
-            <p style="font-family:'Playfair Display','Noto Serif Bengali',Georgia,serif;font-style:italic;color:#C59D5F;font-size:18px;margin:0 0 14px;letter-spacing:.02em;">ভাবনায় দূরদৃষ্টি, কাজে নিখুঁততা।</p>
+            <p style="font-family:'Playfair Display','Noto Serif Bengali',Georgia,serif;font-style:italic;color:var(--gold-ink);font-size:18px;margin:0 0 14px;letter-spacing:.02em;">ভাবনায় দূরদৃষ্টি, কাজে নিখুঁততা।</p>
             <h1>আমরা গড়ি স্পেস,<br>সাজাই <span class="gold-text">জীবনযাত্রা।</span></h1>
             <p>বাড়ি, ভিলা ও কমার্শিয়াল স্পেসের জন্য প্রিমিয়াম আর্কিটেকচার ও ইন্টেরিয়র ডিজাইন — আপনার স্বপ্নকে ঘিরেই।</p>
             <div class="hero-buttons">
@@ -773,32 +774,32 @@
         <div class="services-cards-grid">
             <div class="s-card">
                 <div class="s-card-icon"><i class="fa-regular fa-building"></i></div>
-                <h4>আর্কিটেকচারাল ডিজাইন</h4>
+                <h4 aria-level="3">আর্কিটেকচারাল ডিজাইন</h4>
                 <p>ব্যবহার, আবহাওয়া আর নির্মাণযোগ্যতা মাথায় রেখে বিল্ডিং প্ল্যান।</p>
             </div>
             <div class="s-card">
                 <div class="s-card-icon"><i class="fa-solid fa-couch"></i></div>
-                <h4>ইন্টেরিয়র ডিজাইন</h4>
+                <h4 aria-level="3">ইন্টেরিয়র ডিজাইন</h4>
                 <p>সৌন্দর্য আর রোজকার সুবিধা — দুটোই মেলানো ইন্টেরিয়র।</p>
             </div>
             <div class="s-card">
                 <div class="s-card-icon"><i class="fa-solid fa-store"></i></div>
-                <h4>কমার্শিয়াল ও রিটেল ডিজাইন</h4>
+                <h4 aria-level="3">কমার্শিয়াল ও রিটেল ডিজাইন</h4>
                 <p>ব্র্যান্ড আর কাস্টমারের চলাচল ভেবে দোকান, হোটেল ও অফিস ডিজাইন।</p>
             </div>
             <div class="s-card">
                 <div class="s-card-icon"><i class="fa-solid fa-hospital"></i></div>
-                <h4>হেলথকেয়ার প্ল্যানিং</h4>
+                <h4 aria-level="3">হেলথকেয়ার প্ল্যানিং</h4>
                 <p>NABH মান অনুযায়ী হাসপাতাল, ক্লিনিক ও ডায়াগনস্টিক সেন্টার প্ল্যানিং।</p>
             </div>
             <div class="s-card">
                 <div class="s-card-icon"><i class="fa-solid fa-pen-ruler"></i></div>
-                <h4>ওয়ার্কিং ড্রয়িং</h4>
+                <h4 aria-level="3">ওয়ার্কিং ড্রয়িং</h4>
                 <p>নির্ভুল টেকনিক্যাল ড্রয়িং, যাতে সাইটে কাজ মসৃণভাবে হয়।</p>
             </div>
             <div class="s-card">
                 <div class="s-card-icon"><i class="fa-solid fa-cube"></i></div>
-                <h4>3D ভিজুয়ালাইজেশন</h4>
+                <h4 aria-level="3">3D ভিজুয়ালাইজেশন</h4>
                 <p>বাস্তবের মতো 3D ভিউতে আগেই দেখে নিন আপনার স্পেস।</p>
             </div>
         </div>
@@ -879,28 +880,28 @@
                 <div class="work-card-img">
                     <img src="images/uploads/rashtrapati-nilayam-souvenir-shop-shopfront-opening-day-card.jpg" alt="Rashtrapati Nilayam Souvenir Shop by RARE PLANET, Secunderabad" loading="lazy">
                 </div>
-                <h4>রাষ্ট্রপতি নিলয়ম সুভেনির শপ</h4>
+                <h4 aria-level="3">রাষ্ট্রপতি নিলয়ম সুভেনির শপ</h4>
                 <p>RARE PLANET · সেকেন্দ্রাবাদ</p>
             </a>
             <a href="bn/projects/rudrani-regency.html" class="work-card" style="display:block;color:inherit;text-decoration:none;">
                 <div class="work-card-img">
                     <img src="images/uploads/rudrani-regency-reception-desk-signage-wall-card.jpg" alt="Rudrani Regency hotel reception with a curved ivory desk" loading="lazy">
                 </div>
-                <h4>রুদ্রাণী রিজেন্সি</h4>
+                <h4 aria-level="3">রুদ্রাণী রিজেন্সি</h4>
                 <p>হোটেল · গঙ্গারামপুর</p>
             </a>
             <a href="bn/projects/dey-sarkar-residence-balurghat.html" class="work-card" style="display:block;color:inherit;text-decoration:none;">
                 <div class="work-card-img">
                     <img src="images/uploads/dey-sarkar-residence-foyer-water-wall-vertical-garden-timber-arch-card.jpg" alt="Dey Sarkar Residence foyer with a water wall, vertical garden and timber arch" loading="lazy">
                 </div>
-                <h4>দে সরকার রেসিডেন্স</h4>
+                <h4 aria-level="3">দে সরকার রেসিডেন্স</h4>
                 <p>3000 বর্গফুট বাড়ি · বালুরঘাট</p>
             </a>
             <a href="bn/projects/agarwal-residence-balurghat.html" class="work-card" style="display:block;color:inherit;text-decoration:none;">
                 <div class="work-card-img">
                     <img src="images/uploads/agarwal-residence-living-sofa-wall-brass-lattice-glass-blocks-card.jpg" alt="Agarwal Residence living room with a brass lattice feature wall" loading="lazy">
                 </div>
-                <h4>আগরওয়াল রেসিডেন্স</h4>
+                <h4 aria-level="3">আগরওয়াল রেসিডেন্স</h4>
                 <p>2500 বর্গফুট বাড়ি · বালুরঘাট</p>
             </a>
         </div>
@@ -920,27 +921,27 @@
             <div class="step">
                 <div class="step-icon"><i class="fa-regular fa-comments"></i></div>
                 <div class="step-num">ধাপ 01</div>
-                <h4>কনসাল্টেশন</h4>
+                <h4 aria-level="3">কনসাল্টেশন</h4>
             </div>
             <div class="step">
                 <div class="step-icon"><i class="fa-solid fa-compass-drafting"></i></div>
                 <div class="step-num">ধাপ 02</div>
-                <h4>কনসেপ্ট ডিজাইন</h4>
+                <h4 aria-level="3">কনসেপ্ট ডিজাইন</h4>
             </div>
             <div class="step">
                 <div class="step-icon"><i class="fa-solid fa-cube"></i></div>
                 <div class="step-num">ধাপ 03</div>
-                <h4>3D ভিজুয়ালাইজেশন</h4>
+                <h4 aria-level="3">3D ভিজুয়ালাইজেশন</h4>
             </div>
             <div class="step">
                 <div class="step-icon"><i class="fa-solid fa-ruler-combined"></i></div>
                 <div class="step-num">ধাপ 04</div>
-                <h4>টেকনিক্যাল ড্রয়িং</h4>
+                <h4 aria-level="3">টেকনিক্যাল ড্রয়িং</h4>
             </div>
             <div class="step">
                 <div class="step-icon"><i class="fa-solid fa-hammer"></i></div>
                 <div class="step-num">ধাপ 05</div>
-                <h4>এক্সিকিউশন সাপোর্ট</h4>
+                <h4 aria-level="3">এক্সিকিউশন সাপোর্ট</h4>
             </div>
         </div>
     </section>
@@ -960,7 +961,7 @@
 
             <a href="bn/packages.html#building-planning" class="pack-card">
                 <i class="fa-regular fa-building"></i>
-                <h4>Building Planning</h4>
+                <h4 aria-level="3">Building Planning</h4>
                 <div class="pack-price">₹20 <span>/বর্গফুট</span></div>
                 <p class="pack-min">ন্যূনতম ₹15,000</p>
                 <span class="pack-btn">বিস্তারিত দেখুন</span>
@@ -968,7 +969,7 @@
 
             <a href="bn/packages.html#essential" class="pack-card">
                 <i class="fa-solid fa-pen-nib"></i>
-                <h4>Essential</h4>
+                <h4 aria-level="3">Essential</h4>
                 <div class="pack-price">₹25 <span>/বর্গফুট</span></div>
                 <p class="pack-min">ন্যূনতম ₹20,000</p>
                 <span class="pack-btn">বিস্তারিত দেখুন</span>
@@ -977,7 +978,7 @@
             <a href="bn/packages.html#essential-plus" class="pack-card" style="position:relative;border-color:#C59D5F;">
                 <span style="position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#C59D5F;color:#fff;font-size:11px;letter-spacing:.5px;padding:3px 10px;border-radius:20px;white-space:nowrap;">সবচেয়ে জনপ্রিয়</span>
                 <i class="fa-solid fa-layer-group"></i>
-                <h4>Essential+</h4>
+                <h4 aria-level="3">Essential+</h4>
                 <div class="pack-price">₹32 <span>/বর্গফুট</span></div>
                 <p class="pack-min">ন্যূনতম ₹30,000</p>
                 <span class="pack-btn">বিস্তারিত দেখুন</span>
@@ -985,7 +986,7 @@
 
             <a href="bn/packages.html#signature" class="pack-card">
                 <i class="fa-regular fa-gem"></i>
-                <h4>Signature</h4>
+                <h4 aria-level="3">Signature</h4>
                 <div class="pack-price">₹70 <span>/বর্গফুট</span></div>
                 <p class="pack-min">ন্যূনতম ₹60,000</p>
                 <span class="pack-btn">বিস্তারিত দেখুন</span>
@@ -993,14 +994,14 @@
 
             <a href="bn/packages.html#complete" class="pack-card">
                 <i class="fa-solid fa-crown"></i>
-                <h4>Complete</h4>
+                <h4 aria-level="3">Complete</h4>
                 <div class="pack-price">₹110 <span>/বর্গফুট</span></div>
                 <p class="pack-min">ন্যূনতম ₹1,00,000</p>
                 <span class="pack-btn">বিস্তারিত দেখুন</span>
             </a>
 
         </div>
-        <p style="text-align:center;font-size:13px;color:#777;margin-top:18px;">মোট বিল্ট-আপ এরিয়ার উপর চার্জ · 2 বার রিভিশন ফ্রি · স্ট্রাকচারাল ড্রয়িং আলাদা · <a href="bn/packages.html" style="color:#C59D5F;">ফি-র সব শর্ত</a></p>
+        <p style="text-align:center;font-size:13px;color:#6E6E6E;margin-top:18px;">মোট বিল্ট-আপ এরিয়ার উপর চার্জ · 2 বার রিভিশন ফ্রি · স্ট্রাকচারাল ড্রয়িং আলাদা · <a href="bn/packages.html" style="color:var(--gold-ink);">ফি-র সব শর্ত</a></p>
     </section>
 
     <!-- ════════════════════════════════════════════════════════════════
@@ -1015,10 +1016,11 @@
                 <i class="fa-brands fa-whatsapp"></i> WhatsApp-এ কথা বলুন
             </a>
         </div>
-        <p style="margin:24px 0 0;font-size:15px;"><a href="https://www.google.com/maps?cid=979813903643040683" target="_blank" rel="noopener" style="color:#C59D5F;">গুগলে আমাদের রিভিউ পড়ুন</a></p>
-        <p style="margin:10px 0 0;font-size:15px;"><a href="bn/founder.html" style="color:#C59D5F;">ফাউন্ডার অতীশ দীপঙ্কর বসাকের সঙ্গে পরিচিত হোন</a></p>
+        <p style="margin:24px 0 0;font-size:15px;"><a href="https://www.google.com/maps?cid=979813903643040683" target="_blank" rel="noopener" style="color:var(--gold-ink);">গুগলে আমাদের রিভিউ পড়ুন</a></p>
+        <p style="margin:10px 0 0;font-size:15px;"><a href="bn/founder.html" style="color:var(--gold-ink);">ফাউন্ডার অতীশ দীপঙ্কর বসাকের সঙ্গে পরিচিত হোন</a></p>
     </section>
 
+</main>
        <!-- ════════════════════════════════════════════════════════════════
          FOOTER
     ════════════════════════════════════════════════════════════════ -->
@@ -1029,21 +1031,21 @@
                     <img src="logo.png" alt="ADS Creative Space"
                          style="height:48px; width:auto; margin-bottom:16px; filter:brightness(0) invert(1);">
                 </a>
-                <p>আর্কিটেকচার ও ইন্টেরিয়র ডিজাইন কনসাল্টেন্সি — এমন স্পেস গড়ি যা সময়ের সঙ্গে পুরনো হয় না।</p><p style="font-family:'Playfair Display','Noto Serif Bengali',Georgia,serif;font-style:italic;color:#C59D5F;margin-top:10px;">ভাবনায় দূরদৃষ্টি, কাজে নিখুঁততা।</p>
+                <p>আর্কিটেকচার ও ইন্টেরিয়র ডিজাইন কনসাল্টেন্সি — এমন স্পেস গড়ি যা সময়ের সঙ্গে পুরনো হয় না।</p><p style="font-family:'Playfair Display','Noto Serif Bengali',Georgia,serif;font-style:italic;color:var(--gold-ink);margin-top:10px;">ভাবনায় দূরদৃষ্টি, কাজে নিখুঁততা।</p>
                 <div class="socials" style="margin-top:16px;">
-                    <a href="https://www.facebook.com/adscreativespace" target="_blank">
+                    <a href="https://www.facebook.com/adscreativespace" target="_blank" aria-label="Facebook">
                         <i class="fa-brands fa-facebook-f"></i>
                     </a>
-                    <a href="https://www.instagram.com/adscreativespace" target="_blank">
+                    <a href="https://www.instagram.com/adscreativespace" target="_blank" aria-label="Instagram">
                         <i class="fa-brands fa-instagram"></i>
                     </a>
-                    <a href="https://in.pinterest.com/adscreativespace/" target="_blank">
+                    <a href="https://in.pinterest.com/adscreativespace/" target="_blank" aria-label="Pinterest">
                         <i class="fa-brands fa-pinterest-p"></i>
                     </a>
                 </div>
             </div>
             <div class="f-col">
-                <h4>দরকারি লিঙ্ক</h4>
+                <h4 aria-level="3">দরকারি লিঙ্ক</h4>
                 <a href="bn/index.html">হোম</a>
                 <a href="bn/projects.html">প্রজেক্ট</a>
                 <a href="bn/services.html">সার্ভিস</a>
@@ -1053,7 +1055,7 @@
                 <a href="bn/contact.html">যোগাযোগ</a>
             </div>
             <div class="f-col">
-                <h4>সার্ভিস</h4>
+                <h4 aria-level="3">সার্ভিস</h4>
                 <a href="bn/services.html">আর্কিটেকচারাল ডিজাইন</a>
                 <a href="bn/services.html">ইন্টেরিয়র ডিজাইন</a>
                 <a href="bn/services.html">কমার্শিয়াল ও রিটেল ডিজাইন</a>
@@ -1062,7 +1064,7 @@
                 <a href="bn/services.html">3D ভিজুয়ালাইজেশন</a>
             </div>
             <div class="f-col contact-col">
-                <h4>যোগাযোগ করুন</h4>
+                <h4 aria-level="3">যোগাযোগ করুন</h4>
                 <p><i class="fa-solid fa-location-dot"></i> স্কাই সিটি মল, গঙ্গারামপুর, পশ্চিমবঙ্গ</p>
                 <p><i class="fa-solid fa-phone"></i> +91 70030 71858</p>
                 <p><i class="fa-solid fa-envelope"></i> adscreativespace@gmail.com</p>
@@ -1076,7 +1078,7 @@
 
     <!-- WHATSAPP FLOAT -->
     <a href="https://wa.me/917003071858?text=Hello%20ADS%20Creative%20Space%2C%20I%20am%20interested%20in%20your%20services%20(via%20website)."
-       class="whatsapp-float" target="_blank">
+       class="whatsapp-float" target="_blank" aria-label="WhatsApp-এ কথা বলুন">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 <script>

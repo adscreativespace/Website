@@ -155,7 +155,7 @@
             top: -13px;
             left: 50%;
             transform: translateX(-50%);
-            background: #C59D5F;
+            background: var(--gold-fill);
             color: #fff;
             font-size: 0.7rem;
             font-weight: 700;
@@ -195,14 +195,14 @@
         .package-subtitle {
             text-align: center;
             font-size: 0.88rem;
-            color: #888;
+            color: #6E6E6E;
             margin-bottom: 16px;
         }
 
         .package-fee-label {
             text-align: center;
             font-size: 0.74rem;
-            color: #C59D5F;
+            color: var(--gold-ink);
             font-weight: 700;
             letter-spacing: 1px;
             text-transform: uppercase;
@@ -221,14 +221,14 @@
         .package-price-big span {
             font-family: 'Montserrat', 'Hind Siliguri', sans-serif;
             font-size: 0.9rem;
-            color: #888;
+            color: #6E6E6E;
             font-weight: 400;
         }
 
         .package-minimum {
             text-align: center;
             font-size: 0.84rem;
-            color: #888;
+            color: #6E6E6E;
             margin-bottom: 18px;
         }
 
@@ -280,8 +280,8 @@
 
         .pkg-enquire-btn:hover,
         .package-detail-card.featured .pkg-enquire-btn {
-            background: #C59D5F;
-            border-color: #C59D5F;
+            background: var(--gold-fill);
+            border-color: var(--gold-fill);
             color: #fff;
         }
 
@@ -353,12 +353,12 @@
         }
 
         .comparison-table td i.fa-check {
-            color: #C59D5F;
+            color: var(--gold-ink);
             font-size: 0.9rem;
         }
 
         .comparison-table td i.fa-minus {
-            color: #ccc;
+            color: #6E6E6E;
             font-size: 0.9rem;
         }
 
@@ -563,6 +563,7 @@
         <li><a href="packages.html" class="lang-switch" lang="en" hreflang="en">English</a></li>
     </ul>
 </nav>
+<main>
 
     <!-- HERO -->
     <section class="packages-page-hero">
@@ -684,11 +685,11 @@
                 <thead>
                     <tr>
                         <th>যা পাবেন</th>
-                        <th>Building Planning<br><span style="font-weight:400; color:#888;">₹20/বর্গফুট</span></th>
-                        <th>Essential<br><span style="font-weight:400; color:#888;">₹25/বর্গফুট</span></th>
-                        <th>Essential+<br><span style="font-weight:400; color:#C59D5F;">₹32/বর্গফুট</span></th>
-                        <th>Signature<br><span style="font-weight:400; color:#888;">₹70/বর্গফুট</span></th>
-                        <th>Complete<br><span style="font-weight:400; color:#888;">₹110/বর্গফুট</span></th>
+                        <th>Building Planning<br><span style="font-weight:400; color:#6E6E6E;">₹20/বর্গফুট</span></th>
+                        <th>Essential<br><span style="font-weight:400; color:#6E6E6E;">₹25/বর্গফুট</span></th>
+                        <th>Essential+<br><span style="font-weight:400; color:var(--gold-ink);">₹32/বর্গফুট</span></th>
+                        <th>Signature<br><span style="font-weight:400; color:#6E6E6E;">₹70/বর্গফুট</span></th>
+                        <th>Complete<br><span style="font-weight:400; color:#6E6E6E;">₹110/বর্গফুট</span></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -714,7 +715,7 @@
         </div>
 
         <div class="pkg-terms" style="margin:22px auto 0;max-width:1100px;padding:20px 24px;border:1px solid #e8e2d9;border-radius:10px;background:#faf8f4;font-size:14px;line-height:1.7;color:#444;">
-            <h4 style="margin:0 0 8px;font-size:16px;color:#222;">ফি-র শর্ত</h4>
+            <h4 style="margin:0 0 8px;font-size:16px;color:#222;" aria-level="3">ফি-র শর্ত</h4>
             <ul style="margin:0;padding-left:18px;">
                 <li>সব প্যাকেজের চার্জ হয় <strong>মোট বিল্ট-আপ এরিয়ার</strong> উপর। শুধু ইন্টেরিয়র ডিজাইনের কাজে চার্জ হয় <strong>কার্পেট এরিয়ার উপর</strong>.</li>
                 <li>প্রতিটি প্যাকেজে আছে <strong>2 বার রিভিশন</strong>। এর বেশি রিভিশনের জন্য আলাদা চার্জ।</li>
@@ -734,35 +735,35 @@
             <div class="package-benefit">
                 <i class="fa-solid fa-tags"></i>
                 <div>
-                    <h4>স্বচ্ছ মূল্য</h4>
+                    <h4 aria-level="3">স্বচ্ছ মূল্য</h4>
                     <p>কোনো লুকানো খরচ নেই। যা কথা দিই, তা-ই করি।</p>
                 </div>
             </div>
             <div class="package-benefit">
                 <i class="fa-regular fa-clock"></i>
                 <div>
-                    <h4>সময়মতো ডেলিভারি</h4>
+                    <h4 aria-level="3">সময়মতো ডেলিভারি</h4>
                     <p>আপনার সময়ের মূল্য দিই, কাজ দিই সময়মতো।</p>
                 </div>
             </div>
             <div class="package-benefit">
                 <i class="fa-solid fa-users"></i>
                 <div>
-                    <h4>ব্যক্তিগত মনোযোগ</h4>
+                    <h4 aria-level="3">ব্যক্তিগত মনোযোগ</h4>
                     <p>প্রতিটি প্রজেক্ট আলাদা, তাই প্রতিটিতে পুরো মনোযোগ।</p>
                 </div>
             </div>
             <div class="package-benefit">
                 <i class="fa-solid fa-shield-halved"></i>
                 <div>
-                    <h4>মানের নিশ্চয়তা</h4>
+                    <h4 aria-level="3">মানের নিশ্চয়তা</h4>
                     <p>ডিজাইন, ডকুমেন্টেশন ও সার্ভিসে উঁচু মান।</p>
                 </div>
             </div>
             <div class="package-benefit">
                 <i class="fa-solid fa-headset"></i>
                 <div>
-                    <h4>সবসময় পাশে</h4>
+                    <h4 aria-level="3">সবসময় পাশে</h4>
                     <p>কনসেপ্ট থেকে কাজ শেষ পর্যন্ত আমরা আপনার সঙ্গে।</p>
                 </div>
             </div>
@@ -785,6 +786,7 @@
         </div>
     </section>
 
+</main>
     <!-- FOOTER -->
     <footer class="advanced-footer">
         <div class="footer-grid">
@@ -793,15 +795,15 @@
                     <img src="logo.png" alt="ADS Creative Space"
                          style="height:48px; width:auto; margin-bottom:16px; filter:brightness(0) invert(1);">
                 </a>
-                <p>আর্কিটেকচার ও ইন্টেরিয়র ডিজাইন কনসাল্টেন্সি — এমন স্পেস গড়ি যা সময়ের সঙ্গে পুরনো হয় না।</p><p style="font-family:'Playfair Display','Noto Serif Bengali',Georgia,serif;font-style:italic;color:#C59D5F;margin-top:10px;">ভাবনায় দূরদৃষ্টি, কাজে নিখুঁততা।</p>
+                <p>আর্কিটেকচার ও ইন্টেরিয়র ডিজাইন কনসাল্টেন্সি — এমন স্পেস গড়ি যা সময়ের সঙ্গে পুরনো হয় না।</p><p style="font-family:'Playfair Display','Noto Serif Bengali',Georgia,serif;font-style:italic;color:var(--gold-ink);margin-top:10px;">ভাবনায় দূরদৃষ্টি, কাজে নিখুঁততা।</p>
                 <div class="socials" style="margin-top:16px;">
-                    <a href="https://www.facebook.com/adscreativespace" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="https://www.instagram.com/adscreativespace" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://in.pinterest.com/adscreativespace/" target="_blank"><i class="fa-brands fa-pinterest-p"></i></a>
+                    <a href="https://www.facebook.com/adscreativespace" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/adscreativespace" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://in.pinterest.com/adscreativespace/" target="_blank" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
                 </div>
             </div>
             <div class="f-col">
-                <h4>দরকারি লিঙ্ক</h4>
+                <h4 aria-level="3">দরকারি লিঙ্ক</h4>
                 <a href="bn/index.html">হোম</a>
                 <a href="bn/projects.html">প্রজেক্ট</a>
                 <a href="bn/services.html">সার্ভিস</a>
@@ -811,7 +813,7 @@
                 <a href="bn/contact.html">যোগাযোগ</a>
             </div>
             <div class="f-col">
-                <h4>সার্ভিস</h4>
+                <h4 aria-level="3">সার্ভিস</h4>
                 <a href="bn/services.html">আর্কিটেকচারাল ডিজাইন</a>
                 <a href="bn/services.html">ইন্টেরিয়র ডিজাইন</a>
                 <a href="bn/services.html">কমার্শিয়াল ও রিটেল ডিজাইন</a>
@@ -820,7 +822,7 @@
                 <a href="bn/services.html">3D ভিজুয়ালাইজেশন</a>
             </div>
             <div class="f-col contact-col">
-                <h4>যোগাযোগ করুন</h4>
+                <h4 aria-level="3">যোগাযোগ করুন</h4>
                 <p><i class="fa-solid fa-location-dot"></i> স্কাই সিটি মল, গঙ্গারামপুর, পশ্চিমবঙ্গ</p>
                 <p><i class="fa-solid fa-phone"></i> <a href="tel:+917003071858">+91 70030 71858</a></p>
                 <p><i class="fa-solid fa-envelope"></i> <a href="mailto:adscreativespace@gmail.com">adscreativespace@gmail.com</a></p>
@@ -834,7 +836,7 @@
 
     <!-- WHATSAPP FLOAT -->
     <a href="https://wa.me/917003071858?text=Hello%20ADS%20Creative%20Space%2C%20I%20am%20interested%20in%20your%20services%20(via%20website)."
-       class="whatsapp-float" target="_blank">
+       class="whatsapp-float" target="_blank" aria-label="WhatsApp-এ কথা বলুন">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 <script>

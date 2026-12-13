@@ -117,7 +117,7 @@
         }
         .phil-card p {
             font-size: 0.9rem;
-            color: #777;
+            color: #6E6E6E;
             line-height: 1.6;
         }
 
@@ -143,7 +143,7 @@
             margin-top: 10px;
         }
         .founder-content .founder-title {
-            color: #C59D5F;
+            color: var(--gold-ink);
             font-weight: 600;
             font-size: 1rem;
             margin-bottom: 20px;
@@ -221,7 +221,7 @@
         .timeline-marker {
             width: 80px;
             height: 80px;
-            background: #C59D5F;
+            background: var(--gold-fill);
             color: #fff;
             border-radius: 50%;
             display: flex;
@@ -237,7 +237,7 @@
         }
         .timeline-content p {
             font-size: 0.85rem;
-            color: #777;
+            color: #6E6E6E;
             line-height: 1.5;
         }
 
@@ -299,7 +299,7 @@
             margin-bottom: 10px;
         }
         .quote-text span {
-            color: #C59D5F;
+            color: var(--gold-ink);
             font-style: italic;
             display: block;
             margin-top: 10px;
@@ -376,22 +376,22 @@
         .about-reviews h2 { font-family: 'Playfair Display', 'Noto Serif Bengali', serif; font-size: 2rem; color: #222; margin: 0 0 10px; }
         .review-summary { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; color: #555; margin-bottom: 30px; }
         .review-summary strong { font-family: 'Playfair Display', 'Noto Serif Bengali', serif; font-size: 2rem; color: #222; }
-        .review-stars { color: #c59d5f; letter-spacing: 2px; }
+        .review-stars { color: var(--gold-ink); letter-spacing: 2px; }
         .review-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1200px; margin: 0 auto 30px; text-align: left; }
         .review-card { background: #fff; border-top: 3px solid #c59d5f; padding: 24px 22px; margin: 0; box-shadow: 0 4px 14px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
         .review-card blockquote { margin: 12px 0 18px; font-size: 0.98rem; line-height: 1.6; color: #333; flex: 1; }
         .review-card figcaption { font-weight: 600; color: #222; }
-        .review-card figcaption span { display: block; font-weight: 400; font-size: 0.85rem; color: #888; }
+        .review-card figcaption span { display: block; font-weight: 400; font-size: 0.85rem; color: #6E6E6E; }
         .about-reviews .selected-all { margin-top: 10px; }
         @media (max-width: 1000px) { .review-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 560px) { .review-grid { grid-template-columns: 1fr; } }
         .founder-note { font-size: 0.9rem; color: #555; border-left: 2px solid #c59d5f; padding-left: 14px; }
         .about-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 32px; padding-top: 26px; border-top: 1px solid #e4ddd2; }
-        .about-stats strong { display: block; font-family: 'Playfair Display', 'Noto Serif Bengali', serif; font-size: 1.8rem; color: #c59d5f; line-height: 1.1; }
-        .about-stats span { display: block; font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; color: #777; margin-top: 6px; }
+        .about-stats strong { display: block; font-family: 'Playfair Display', 'Noto Serif Bengali', serif; font-size: 1.8rem; color: var(--gold-ink); line-height: 1.1; }
+        .about-stats span { display: block; font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; color: #6E6E6E; margin-top: 6px; }
         a.process-card { display: block; text-decoration: none; }
-        .process-card h4 span { display: block; font-weight: 500; font-size: 0.72rem; letter-spacing: 1.2px; text-transform: uppercase; color: #c59d5f; margin-top: 4px; }
-        .selected-all { display: inline-flex; align-items: center; gap: 8px; margin-top: 36px; font-size: 0.8rem; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #c59d5f; text-decoration: none; transition: gap .25s; }
+        .process-card h4 span { display: block; font-weight: 500; font-size: 0.72rem; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold-ink); margin-top: 4px; }
+        .selected-all { display: inline-flex; align-items: center; gap: 8px; margin-top: 36px; font-size: 0.8rem; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold-ink); text-decoration: none; transition: gap .25s; }
         .selected-all:hover { gap: 12px; color: #111; }
         @media (max-width: 480px) { .about-stats { grid-template-columns: repeat(2, 1fr); row-gap: 20px; } }
     </style>
@@ -421,6 +421,7 @@
         <li><a href="bn/about.html" class="lang-switch" lang="bn" hreflang="bn">বাংলা</a></li>
     </ul>
 </nav>
+<main>
 
     <!-- Hero -->
     <section class="about-hero">
@@ -451,22 +452,22 @@
         <div class="philosophy-right">
             <div class="phil-card">
                 <i class="fa-regular fa-user"></i>
-                <h4>Personally Overseen</h4>
+                <h4 aria-level="3">Personally Overseen</h4>
                 <p>Every project is led by the founder, from the first meeting to the final handover.</p>
             </div>
             <div class="phil-card">
                 <i class="fa-solid fa-helmet-safety"></i>
-                <h4>Architect + Engineer</h4>
+                <h4 aria-level="3">Architect + Engineer</h4>
                 <p>Design and structural thinking under one roof, so ideas stay buildable.</p>
             </div>
             <div class="phil-card">
                 <i class="fa-solid fa-pen-ruler"></i>
-                <h4>Execution-Ready Drawings</h4>
+                <h4 aria-level="3">Execution-Ready Drawings</h4>
                 <p>Detailed working drawings that contractors can build from without guesswork.</p>
             </div>
             <div class="phil-card">
                 <i class="fa-solid fa-leaf"></i>
-                <h4>Climate & Context</h4>
+                <h4 aria-level="3">Climate & Context</h4>
                 <p>Materials and planning suited to local weather, budgets and maintenance.</p>
             </div>
         </div>
@@ -474,7 +475,7 @@
 
     <!-- Founder link -->
     <section class="founder-teaser">
-        <p>Founded in 2020, Atish Dipankar'S Creative Space (ADS Creative Space) is led on every project by <a href="founder.html" style="color:#C59D5F;text-decoration:none;">Atish Dipankar Basak, Founder &amp; Principal Consultant</a>.</p>
+        <p>Founded in 2020, Atish Dipankar'S Creative Space (ADS Creative Space) is led on every project by <a href="founder.html" style="color:var(--gold-ink);text-decoration:none;">Atish Dipankar Basak, Founder &amp; Principal Consultant</a>.</p>
         <a href="founder.html" class="selected-all">Meet the founder <i class="fa-solid fa-arrow-right"></i></a>
     </section>
 
@@ -486,35 +487,35 @@
             <div class="timeline-item">
                 <div class="timeline-marker"><i class="fa-solid fa-flag"></i></div>
                 <div class="timeline-content">
-                    <h4>2019</h4>
+                    <h4 aria-level="3">2019</h4>
                     <p>Started practice as a freelance designer</p>
                 </div>
             </div>
             <div class="timeline-item">
                 <div class="timeline-marker"><i class="fa-solid fa-building"></i></div>
                 <div class="timeline-content">
-                    <h4>2020</h4>
+                    <h4 aria-level="3">2020</h4>
                     <p>Founded Atish Dipankar'S Creative Space (ADS Creative Space) as a home studio in Gangarampur</p>
                 </div>
             </div>
             <div class="timeline-item">
                 <div class="timeline-marker"><i class="fa-solid fa-plane"></i></div>
                 <div class="timeline-content">
-                    <h4>2021</h4>
+                    <h4 aria-level="3">2021</h4>
                     <p>Moved the studio to Sky City Mall; first airport retail store for RARE PLANET</p>
                 </div>
             </div>
             <div class="timeline-item">
                 <div class="timeline-marker"><i class="fa-solid fa-landmark"></i></div>
                 <div class="timeline-content">
-                    <h4>2024</h4>
+                    <h4 aria-level="3">2024</h4>
                     <p>Rashtrapati Nilayam Souvenir Shop, Secunderabad</p>
                 </div>
             </div>
             <div class="timeline-item">
                 <div class="timeline-marker"><i class="fa-solid fa-globe"></i></div>
                 <div class="timeline-content">
-                    <h4>Today</h4>
+                    <h4 aria-level="3">Today</h4>
                     <p>75+ projects across homes, hotels, healthcare, temples and retail</p>
                 </div>
             </div>
@@ -528,27 +529,27 @@
         <div class="process-grid">
             <a class="process-card" href="projects.html">
                 <img src="images/uploads/dey-sarkar-residence-foyer-water-wall-vertical-garden-timber-arch-web.jpg" alt="Residential Architecture" loading="lazy">
-                <h4>Residential Architecture<span>Homes and apartments</span></h4>
+                <h4 aria-level="3">Residential Architecture<span>Homes and apartments</span></h4>
             </a>
             <a class="process-card" href="projects.html">
                 <img src="images/uploads/chatterjee-residence-study-bedroom-arched-leaf-headboard-desk-web.jpg" alt="Interior Design" loading="lazy">
-                <h4>Interior Design<span>Homes, offices and shops</span></h4>
+                <h4 aria-level="3">Interior Design<span>Homes, offices and shops</span></h4>
             </a>
             <a class="process-card" href="projects.html">
                 <img src="images/uploads/hotel-delite-arched-signage-entry-web.jpg" alt="Hospitality" loading="lazy">
-                <h4>Hospitality<span>Hotels, restaurants and bars</span></h4>
+                <h4 aria-level="3">Hospitality<span>Hotels, restaurants and bars</span></h4>
             </a>
             <a class="process-card" href="projects.html">
                 <img src="images/uploads/ghosh-healthcare-ct-scan-room-three-quarter-view-control-window-web.jpg" alt="Healthcare Planning" loading="lazy">
-                <h4>Healthcare Planning<span>Hospitals and diagnostic centres</span></h4>
+                <h4 aria-level="3">Healthcare Planning<span>Hospitals and diagnostic centres</span></h4>
             </a>
             <a class="process-card" href="projects.html">
                 <img src="images/uploads/rare-planet-luxe-bangalore-airport-t2-store-front-gold-signage.jpg" alt="RARE PLANET Luxe store at Kempegowda International Airport Terminal 2, Bengaluru, designed by ADS Creative Space" loading="lazy">
-                <h4>Retail Design<span>Shops and 30+ airport stores</span></h4>
+                <h4 aria-level="3">Retail Design<span>Shops and 30+ airport stores</span></h4>
             </a>
             <a class="process-card" href="projects.html">
                 <img src="images/uploads/chalantika-temple-gangarampur-three-quarter-view-shikhara-tower.jpg" alt="Temple Design" loading="lazy">
-                <h4>Temple Design<span>Temples and home temples</span></h4>
+                <h4 aria-level="3">Temple Design<span>Temples and home temples</span></h4>
             </a>
         </div>
         <a href="projects.html" class="selected-all">View All Projects <i class="fa-solid fa-arrow-right"></i></a>
@@ -599,6 +600,7 @@
         </div>
     </section>
 
+</main>
     <!-- Footer -->
     <footer class="advanced-footer">
         <div class="footer-grid">
@@ -607,21 +609,21 @@
                     <img src="logo.png" alt="ADS Creative Space"
                          style="height:48px; width:auto; margin-bottom:16px; filter:brightness(0) invert(1);">
                 </a>
-                <p>Architecture and interior design consultancy creating timeless spaces that inspire.</p><p style="font-family:'Playfair Display','Noto Serif Bengali',Georgia,serif;font-style:italic;color:#C59D5F;margin-top:10px;">Driven by Vision. Defined by Precision.</p>
+                <p>Architecture and interior design consultancy creating timeless spaces that inspire.</p><p style="font-family:'Playfair Display','Noto Serif Bengali',Georgia,serif;font-style:italic;color:var(--gold-ink);margin-top:10px;">Driven by Vision. Defined by Precision.</p>
                 <div class="socials" style="margin-top:16px;">
-                    <a href="https://www.facebook.com/adscreativespace" target="_blank">
+                    <a href="https://www.facebook.com/adscreativespace" target="_blank" aria-label="Facebook">
                         <i class="fa-brands fa-facebook-f"></i>
                     </a>
-                    <a href="https://www.instagram.com/adscreativespace" target="_blank">
+                    <a href="https://www.instagram.com/adscreativespace" target="_blank" aria-label="Instagram">
                         <i class="fa-brands fa-instagram"></i>
                     </a>
-                    <a href="https://in.pinterest.com/adscreativespace/" target="_blank">
+                    <a href="https://in.pinterest.com/adscreativespace/" target="_blank" aria-label="Pinterest">
                         <i class="fa-brands fa-pinterest-p"></i>
                     </a>
                 </div>
             </div>
             <div class="f-col">
-                <h4>Quick Links</h4>
+                <h4 aria-level="3">Quick Links</h4>
                 <a href="index.html">Home</a>
                 <a href="projects.html">Projects</a>
                 <a href="services.html">Services</a>
@@ -631,7 +633,7 @@
                 <a href="contact.html">Contact</a>
             </div>
             <div class="f-col">
-                <h4>Services</h4>
+                <h4 aria-level="3">Services</h4>
                 <a href="services.html">Architectural Design</a>
                 <a href="services.html">Interior Design</a>
                 <a href="services.html">Commercial &amp; Retail Design</a>
@@ -640,7 +642,7 @@
                 <a href="services.html">3D Visualization</a>
             </div>
             <div class="f-col contact-col">
-    <h4>Contact Us</h4>
+    <h4 aria-level="3">Contact Us</h4>
     <p><i class="fa-solid fa-location-dot"></i> Sky City Mall, Gangarampur, WB</p>
     <p><i class="fa-solid fa-phone"></i> +91 70030 71858</p>
     <p><i class="fa-solid fa-envelope"></i> adscreativespace@gmail.com</p>
@@ -654,7 +656,7 @@
 
     <!-- WhatsApp -->
     <a href="https://wa.me/917003071858?text=Hello%20ADS%20Creative%20Space%2C%20I%20am%20interested%20in%20your%20services%20(via%20website)."
-       class="whatsapp-float" target="_blank">
+       class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
        <i class="fa-brands fa-whatsapp"></i>
     </a>
 

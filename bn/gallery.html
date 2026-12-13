@@ -43,7 +43,7 @@
     <link rel="stylesheet" href="style.css">
     <style>
         .gal-card img { cursor: zoom-in; }
-        .gal-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; font-family: 'Montserrat', 'Hind Siliguri', sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #c59d5f; text-decoration: none; transition: gap .25s ease, color .25s ease; }
+        .gal-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; font-family: 'Montserrat', 'Hind Siliguri', sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold-ink); text-decoration: none; transition: gap .25s ease, color .25s ease; }
         .gal-link:hover, .gal-link:focus-visible { gap: 12px; color: #111; }
         .lb { position: fixed; inset: 0; z-index: 10000; background: rgba(10,10,10,0.95); display: none; align-items: center; justify-content: center; flex-direction: column; touch-action: pan-y; }
         .lb.open { display: flex; }
@@ -51,7 +51,7 @@
         .lb-cap { color: #ddd; font-family: 'Montserrat', 'Hind Siliguri', sans-serif; font-size: 0.9rem; margin-top: 14px; text-align: center; max-width: 80vw; line-height: 1.5; }
         .lb-proj { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 10px 22px; border: 1px solid #c59d5f; border-radius: 30px; color: #fff; background: rgba(197,157,95,0.15); font-family: 'Montserrat', 'Hind Siliguri', sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; text-decoration: none; transition: background .2s; }
         .lb-proj:hover, .lb-proj:focus-visible { background: #c59d5f; outline: none; }
-        .lb-count { position: absolute; top: 22px; left: 24px; color: #aaa; font-family: 'Montserrat', 'Hind Siliguri', sans-serif; font-size: 0.8rem; letter-spacing: 1px; }
+        .lb-count { position: absolute; top: 22px; left: 24px; color: #6E6E6E; font-family: 'Montserrat', 'Hind Siliguri', sans-serif; font-size: 0.8rem; letter-spacing: 1px; }
         .lb-btn { position: absolute; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: #fff; width: 48px; height: 48px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .2s; }
         .lb-btn:hover, .lb-btn:focus-visible { background: rgba(196,155,92,0.85); outline: none; }
         .lb-close { top: 16px; right: 18px; }
@@ -89,6 +89,7 @@
         <li><a href="gallery.html" class="lang-switch" lang="en" hreflang="en">English</a></li>
     </ul>
 </nav>
+<main>
 
     <!-- Gallery Hero -->
     <section class="gallery-hero">
@@ -126,7 +127,7 @@
             <span class="proj-tag">রিটেল</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>রাষ্ট্রপতি নিলয়ম সুভেনির শপ</h3>
+                    <h3 aria-level="2">রাষ্ট্রপতি নিলয়ম সুভেনির শপ</h3>
                     <p>ভারতের রাষ্ট্রপতি উদ্বোধন করেছেন এই RARE PLANET স্টোর।</p>
                     <a href="bn/projects/rashtrapati-nilayam-souvenir-shop-rare-planet.html" class="gal-link" aria-label="রাষ্ট্রপতি নিলয়ম সুভেনির শপ প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -138,7 +139,7 @@
             <span class="proj-tag">রেসিডেন্সিয়াল</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>দে সরকার রেসিডেন্স – ফয়ার</h3>
+                    <h3 aria-level="2">দে সরকার রেসিডেন্স – ফয়ার</h3>
                     <p>ওয়াটার ওয়াল, ভার্টিক্যাল গার্ডেন ও কাঠের আর্চ।</p>
                     <a href="bn/projects/dey-sarkar-residence-balurghat.html" class="gal-link" aria-label="দে সরকার রেসিডেন্স প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -150,7 +151,7 @@
             <span class="proj-tag">হসপিটালিটি</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>রুদ্রাণী রিজেন্সি – হোটেলের ফ্যাসাড</h3>
+                    <h3 aria-level="2">রুদ্রাণী রিজেন্সি – হোটেলের ফ্যাসাড</h3>
                     <p>গঙ্গারামপুরে G+5 হোটেলের বাঁকানো ভাস্কর্যধর্মী ফ্যাসাড।</p>
                     <a href="bn/projects/rudrani-regency.html" class="gal-link" aria-label="রুদ্রাণী রিজেন্সি প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -162,7 +163,7 @@
             <span class="proj-tag">রেসিডেন্সিয়াল</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>আগরওয়াল রেসিডেন্স – লিভিং রুম</h3>
+                    <h3 aria-level="2">আগরওয়াল রেসিডেন্স – লিভিং রুম</h3>
                     <p>পিতলের জালির দেওয়াল ও অ্যাকোয়া গ্লাস-ব্লকের পার্টিশন।</p>
                     <a href="bn/projects/agarwal-residence-balurghat.html" class="gal-link" aria-label="আগরওয়াল রেসিডেন্স প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -174,7 +175,7 @@
             <span class="proj-tag">রেসিডেন্সিয়াল</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>দ্য প্যাস্টেল স্যুট – বেডরুম</h3>
+                    <h3 aria-level="2">দ্য প্যাস্টেল স্যুট – বেডরুম</h3>
                     <p>রোজ-গোল্ড ফ্লুটেড গ্লাসের পার্টিশনে ভাগ করা বেডরুম স্যুট।</p>
                     <a href="bn/projects/pastel-suite-contemporary-bedroom-interior.html" class="gal-link" aria-label="দ্য প্যাস্টেল স্যুট প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -186,7 +187,7 @@
             <span class="proj-tag">হসপিটালিটি</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>রুদ্রাণী রিজেন্সি – রিসেপশন</h3>
+                    <h3 aria-level="2">রুদ্রাণী রিজেন্সি – রিসেপশন</h3>
                     <p>কাঠের স্ল্যাটসহ বাঁকানো আইভরি ডেস্ক ও সিগনেচার ব্র্যান্ড ওয়াল।</p>
                     <a href="bn/projects/rudrani-regency.html" class="gal-link" aria-label="রুদ্রাণী রিজেন্সি প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -198,7 +199,7 @@
             <span class="proj-tag">ইন্টেরিয়র</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>দে সরকার রেসিডেন্স – ফর্মাল লিভিং</h3>
+                    <h3 aria-level="2">দে সরকার রেসিডেন্স – ফর্মাল লিভিং</h3>
                     <p>বাঁকানো সোফা, ড্যামাস্ক ওয়াল ও টিল রঙের ঝাড়বাতি-ফ্যান।</p>
                     <a href="bn/projects/dey-sarkar-residence-balurghat.html" class="gal-link" aria-label="দে সরকার রেসিডেন্স প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -210,7 +211,7 @@
             <span class="proj-tag">ইন্টেরিয়র</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>রিয়াস মেকওভার – পার্লার</h3>
+                    <h3 aria-level="2">রিয়াস মেকওভার – পার্লার</h3>
                     <p>আর্চ আকারের আয়না ও ব্যাকলিট প্রোডাক্ট তাক।</p>
                     <a href="bn/projects/riyas-makeover-parlour-kaliaganj.html" class="gal-link" aria-label="রিয়াস মেকওভার প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -222,7 +223,7 @@
             <span class="proj-tag">হসপিটালিটি</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>রুদ্রাণী রিজেন্সি – ব্যাঙ্কোয়েট হল</h3>
+                    <h3 aria-level="2">রুদ্রাণী রিজেন্সি – ব্যাঙ্কোয়েট হল</h3>
                     <p>ব্যাকলিট অনিক্স কলাম ও গোলাকার সিলিং ডিজাইন।</p>
                     <a href="bn/projects/rudrani-regency.html" class="gal-link" aria-label="রুদ্রাণী রিজেন্সি প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -234,7 +235,7 @@
             <span class="proj-tag">রেসিডেন্সিয়াল</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>দে সরকার রেসিডেন্স – মাস্টার বেডরুম</h3>
+                    <h3 aria-level="2">দে সরকার রেসিডেন্স – মাস্টার বেডরুম</h3>
                     <p>ওয়ালনাট কাঠের ঢেউ-খেলানো সিলিংয়ের নিচে ব্যাকলিট রিলিফ ওয়াল।</p>
                     <a href="bn/projects/dey-sarkar-residence-balurghat.html" class="gal-link" aria-label="দে সরকার রেসিডেন্স প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -246,7 +247,7 @@
             <span class="proj-tag">ইন্টেরিয়র</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>দ্য প্যাস্টেল স্যুট – লাউঞ্জ কর্নার</h3>
+                    <h3 aria-level="2">দ্য প্যাস্টেল স্যুট – লাউঞ্জ কর্নার</h3>
                     <p>ব্যাকলিট ভাস্কর্য-রিলিফের নিচে বুকলে লাভসিট।</p>
                     <a href="bn/projects/pastel-suite-contemporary-bedroom-interior.html" class="gal-link" aria-label="দ্য প্যাস্টেল স্যুট প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -258,7 +259,7 @@
             <span class="proj-tag">হসপিটালিটি</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>হোটেল ডিলাইট – প্রবেশের সিঁড়ি</h3>
+                    <h3 aria-level="2">হোটেল ডিলাইট – প্রবেশের সিঁড়ি</h3>
                     <p>পিতলের পাখির ভাস্কর্যসহ ব্যাকলিট টেক্সচার্ড ওয়াল।</p>
                     <a href="bn/projects/hotel-delite-restaurant-cum-bar-gangarampur.html" class="gal-link" aria-label="হোটেল ডিলাইট প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -270,7 +271,7 @@
             <span class="proj-tag">আর্কিটেকচার</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>শিলভদ্র রেসিডেন্স – কিষাণগঞ্জ</h3>
+                    <h3 aria-level="2">শিলভদ্র রেসিডেন্স – কিষাণগঞ্জ</h3>
                     <p>রুফটপ লাউঞ্জ ও দোতলায় সুইমিং পুলসহ G+2 বাড়ি।</p>
                     <a href="bn/projects/shilbhadra-residence-kishanganj.html" class="gal-link" aria-label="শিলভদ্র রেসিডেন্স প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -282,7 +283,7 @@
             <span class="proj-tag">আর্কিটেকচার</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>চলন্তিকা মাতৃমন্দির – গঙ্গারামপুর</h3>
+                    <h3 aria-level="2">চলন্তিকা মাতৃমন্দির – গঙ্গারামপুর</h3>
                     <p>পাঁচটি সোনালি শিখর, জোড়া সিঁড়ি ও পিয়েত্রা দুরা কারুকাজ।</p>
                     <a href="bn/projects/chalantika-temple-gangarampur.html" class="gal-link" aria-label="চলন্তিকা মাতৃমন্দির প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -294,7 +295,7 @@
             <span class="proj-tag">হসপিটালিটি</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>রুদ্রাণী রিজেন্সি – রেস্টুরেন্ট</h3>
+                    <h3 aria-level="2">রুদ্রাণী রিজেন্সি – রেস্টুরেন্ট</h3>
                     <p>জ্যামিতিক কাঠের সিলিং ও উষ্ণ স্তরে-স্তরে আলো।</p>
                     <a href="bn/projects/rudrani-regency.html" class="gal-link" aria-label="রুদ্রাণী রিজেন্সি প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -306,7 +307,7 @@
             <span class="proj-tag">রেসিডেন্সিয়াল</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>আগরওয়াল রেসিডেন্স – বাচ্চাদের ঘর</h3>
+                    <h3 aria-level="2">আগরওয়াল রেসিডেন্স – বাচ্চাদের ঘর</h3>
                     <p>বেলুনের ওয়ালপেপার, ব্যাকলিট মেঘ ও চাঁদের প্যানেল।</p>
                     <a href="bn/projects/agarwal-residence-balurghat.html" class="gal-link" aria-label="আগরওয়াল রেসিডেন্স প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -318,7 +319,7 @@
             <span class="proj-tag">ইন্টেরিয়র</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>রিয়াস মেকওভার – মেকআপ স্টুডিও</h3>
+                    <h3 aria-level="2">রিয়াস মেকওভার – মেকআপ স্টুডিও</h3>
                     <p>হলিউড আয়না, ভেলভেট চেয়ার ও ময়ূরের মুরাল।</p>
                     <a href="bn/projects/riyas-makeover-parlour-kaliaganj.html" class="gal-link" aria-label="রিয়াস মেকওভার প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -330,7 +331,7 @@
             <span class="proj-tag">রিটেল</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>RARE PLANET – মুম্বাই এয়ারপোর্ট</h3>
+                    <h3 aria-level="2">RARE PLANET – মুম্বাই এয়ারপোর্ট</h3>
                     <p>হেরিটেজ ডিসপ্লে ক্যাবিনেটসহ খোদাই করা কাঠের গেটওয়ে কিয়স্ক।</p>
                     <a href="bn/projects/rashtrapati-nilayam-souvenir-shop-rare-planet.html" class="gal-link" aria-label="RARE PLANET স্টোরগুলো দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -342,7 +343,7 @@
             <span class="proj-tag">ইন্টেরিয়র</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>দ্য প্যাস্টেল স্যুট – ড্রেসিং</h3>
+                    <h3 aria-level="2">দ্য প্যাস্টেল স্যুট – ড্রেসিং</h3>
                     <p>অর্গানিক আকারের আয়না, বাঁকানো ভ্যানিটি ও ফ্লুটেড গ্লাস স্টোরেজ।</p>
                     <a href="bn/projects/pastel-suite-contemporary-bedroom-interior.html" class="gal-link" aria-label="দ্য প্যাস্টেল স্যুট প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -354,7 +355,7 @@
             <span class="proj-tag">রেসিডেন্সিয়াল</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>কড়দহ রেসিডেন্স – ডাইনিং</h3>
+                    <h3 aria-level="2">কড়দহ রেসিডেন্স – ডাইনিং</h3>
                     <p>ওপেন-প্ল্যান ডাইনিংয়ের উপর টিল রঙের কাচের ঝাড়বাতি।</p>
                     <a href="bn/projects/kardaha-residence-apartment-interior.html" class="gal-link" aria-label="কড়দহ রেসিডেন্স প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -366,7 +367,7 @@
             <span class="proj-tag">হসপিটালিটি</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>রুদ্রাণী রিজেন্সি – রুফটপ ডাইনিং</h3>
+                    <h3 aria-level="2">রুদ্রাণী রিজেন্সি – রুফটপ ডাইনিং</h3>
                     <p>কাঠের পারগোলা, পাথরের দেওয়াল ও লেজার-কাট স্ক্রিন।</p>
                     <a href="bn/projects/rudrani-regency.html" class="gal-link" aria-label="রুদ্রাণী রিজেন্সি প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -378,7 +379,7 @@
             <span class="proj-tag">রেসিডেন্সিয়াল</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>মান্না রেসিডেন্স – সেজ মাস্টার বেডরুম</h3>
+                    <h3 aria-level="2">মান্না রেসিডেন্স – সেজ মাস্টার বেডরুম</h3>
                     <p>ময়ূরের ওয়ালপেপার, গদি-মোড়া হেডবোর্ড ও ফিটেড ওয়ার্ডরোব।</p>
                     <a href="bn/projects/contemporary-master-bedroom-soft-sage-luxury-interior.html" class="gal-link" aria-label="মান্না রেসিডেন্স প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -390,7 +391,7 @@
             <span class="proj-tag">হেলথকেয়ার</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>ঘোষ হেলথকেয়ার – CT স্ক্যান স্যুট</h3>
+                    <h3 aria-level="2">ঘোষ হেলথকেয়ার – CT স্ক্যান স্যুট</h3>
                     <p>রোগীকে শান্ত রাখতে সমুদ্রতটের মুরাল ও কন্ট্রোল রুমের দেখার জানালা।</p>
                     <a href="bn/projects/ghosh-healthcare-ct-scan-suite-gangarampur.html" class="gal-link" aria-label="CT স্ক্যান স্যুট প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -402,7 +403,7 @@
             <span class="proj-tag">ইন্টেরিয়র</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>শিব মন্দির – বাড়ির বিলাসবহুল ঠাকুরঘর</h3>
+                    <h3 aria-level="2">শিব মন্দির – বাড়ির বিলাসবহুল ঠাকুরঘর</h3>
                     <p>ব্যাকলিট নীল অনিক্স, ট্র্যাভারটাইন ও পদ্ম-কাটা দরজা।</p>
                     <a href="bn/projects/shiva-temple-luxury-home-temple-gangarampur.html" class="gal-link" aria-label="শিব মন্দির প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -414,7 +415,7 @@
             <span class="proj-tag">হসপিটালিটি</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>হোটেল ডিলাইট – লবি</h3>
+                    <h3 aria-level="2">হোটেল ডিলাইট – লবি</h3>
                     <p>রিসেপশনের দিকে যাওয়া গোলাকার কাঠের প্রবেশপথ।</p>
                     <a href="bn/projects/hotel-delite-restaurant-cum-bar-gangarampur.html" class="gal-link" aria-label="হোটেল ডিলাইট প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -426,7 +427,7 @@
             <span class="proj-tag">হসপিটালিটি</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>রুদ্রাণী রিজেন্সি – স্যুট রুম</h3>
+                    <h3 aria-level="2">রুদ্রাণী রিজেন্সি – স্যুট রুম</h3>
                     <p>গাঢ় কাঠের ফ্রেমিং, পেনডেন্ট লাইট ও অ্যাকসেন্ট ওয়াল।</p>
                     <a href="bn/projects/rudrani-regency.html" class="gal-link" aria-label="রুদ্রাণী রিজেন্সি প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -438,7 +439,7 @@
             <span class="proj-tag">আর্কিটেকচার</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>সাহা রেসিডেন্স – এলিভেশন</h3>
+                    <h3 aria-level="2">সাহা রেসিডেন্স – এলিভেশন</h3>
                     <p>আনুভূমিক ক্ল্যাডিং, কাচে ঘেরা সিঁড়ি ও স্টিলের পারগোলা।</p>
                     <a href="bn/projects/saha-residence-gangarampur.html" class="gal-link" aria-label="সাহা রেসিডেন্স প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -450,7 +451,7 @@
             <span class="proj-tag">আর্কিটেকচার</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>নন্দী রেসিডেন্স – কালিয়াগঞ্জ</h3>
+                    <h3 aria-level="2">নন্দী রেসিডেন্স – কালিয়াগঞ্জ</h3>
                     <p>G+2 বাড়ি: প্ল্যানিং, স্ট্রাকচার ও এলিভেশন কনসেপ্ট।</p>
                     <a href="bn/projects/nandi-residence-kaliaganj.html" class="gal-link" aria-label="নন্দী রেসিডেন্স প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -463,7 +464,7 @@
             <span class="proj-tag">রেসিডেন্সিয়াল</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>আধুনিক লিভিং রুম – গঙ্গারামপুর</h3>
+                    <h3 aria-level="2">আধুনিক লিভিং রুম – গঙ্গারামপুর</h3>
                     <p>শেভরন কাঠ, মার্বেলের দেওয়াল ও ব্যাকলিট ঠাকুরের তাক।</p>
                     <a href="bn/projects/living-room-niresh-paul-gangarampur.html" class="gal-link" aria-label="লিভিং রুম প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -475,7 +476,7 @@
             <span class="proj-tag">রেসিডেন্সিয়াল</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>মান্না রেসিডেন্স – নীল স্টাডি বেডরুম</h3>
+                    <h3 aria-level="2">মান্না রেসিডেন্স – নীল স্টাডি বেডরুম</h3>
                     <p>সোনালি পাতার ওয়াল আর্ট, টাফটেড হেডবোর্ড ও বিল্ট-ইন স্টাডি।</p>
                     <a href="bn/projects/contemporary-master-bedroom-soft-sage-luxury-interior.html" class="gal-link" aria-label="মান্না রেসিডেন্স প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -487,7 +488,7 @@
             <span class="proj-tag">অফিস ইন্টেরিয়র</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>ঘোষ হেলথকেয়ার – এক্সিকিউটিভ অফিস</h3>
+                    <h3 aria-level="2">ঘোষ হেলথকেয়ার – এক্সিকিউটিভ অফিস</h3>
                     <p>কনসাল্টেশন ডেস্ক, লাউঞ্জ বসার জায়গা ও ট্র্যাক লাইটিং।</p>
                     <a href="bn/projects/executive-office-for-ghosh-diagnostics.html" class="gal-link" aria-label="ঘোষ হেলথকেয়ার প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -499,7 +500,7 @@
             <span class="proj-tag">রেসিডেন্সিয়াল</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>ব্যানার্জি রেসিডেন্স – টিল স্টাডি বেডরুম</h3>
+                    <h3 aria-level="2">ব্যানার্জি রেসিডেন্স – টিল স্টাডি বেডরুম</h3>
                     <p>দেওয়াল জোড়া হেডবোর্ড, বিল্ট-ইন ওয়ার্ডরোব ও স্টাডি।</p>
                     <a href="bn/projects/banerjee-bedroom-sukdebpur.html" class="gal-link" aria-label="ব্যানার্জি রেসিডেন্স প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -511,7 +512,7 @@
             <span class="proj-tag">রিটেল</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>RARE PLANET – বিজয়ওয়াড়া এয়ারপোর্ট</h3>
+                    <h3 aria-level="2">RARE PLANET – বিজয়ওয়াড়া এয়ারপোর্ট</h3>
                     <p>পিতলের জালির পিলার ও একটি আলোকিত আইল।</p>
                     <a href="bn/projects/rashtrapati-nilayam-souvenir-shop-rare-planet.html" class="gal-link" aria-label="RARE PLANET স্টোরগুলো দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -523,7 +524,7 @@
             <span class="proj-tag">হসপিটালিটি</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>বাঙালি বাবু কালচার ক্যাফে – কনসেপ্ট</h3>
+                    <h3 aria-level="2">বাঙালি বাবু কালচার ক্যাফে – কনসেপ্ট</h3>
                     <p>গ্রামোফোনের তাক, পুরনো কলকাতার ছবি ও লোকশিল্পের মুরাল।</p>
                     <a href="bn/projects/bengali-babu-culture-themed-cafe-concept.html" class="gal-link" aria-label="বাবু কালচার ক্যাফে প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -535,7 +536,7 @@
             <span class="proj-tag">রিটেল</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>RARE PLANET – রাঁচি এয়ারপোর্ট</h3>
+                    <h3 aria-level="2">RARE PLANET – রাঁচি এয়ারপোর্ট</h3>
                     <p>কিয়স্ক ঘিরে তামার লেজার-কাট জালির পিলার।</p>
                     <a href="bn/projects/rashtrapati-nilayam-souvenir-shop-rare-planet.html" class="gal-link" aria-label="RARE PLANET স্টোরগুলো দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -547,7 +548,7 @@
             <span class="proj-tag">অফিস ইন্টেরিয়র</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>ঘোষ হেলথকেয়ার – অ্যাডমিন ওয়ার্কস্পেস</h3>
+                    <h3 aria-level="2">ঘোষ হেলথকেয়ার – অ্যাডমিন ওয়ার্কস্পেস</h3>
                     <p>ফাইল রাখার জায়গা ও ডিসপ্লে তাক একসঙ্গে।</p>
                     <a href="bn/projects/executive-office-for-ghosh-diagnostics.html" class="gal-link" aria-label="ঘোষ হেলথকেয়ার প্রজেক্ট দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -559,7 +560,7 @@
             <span class="proj-tag">রিটেল</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>RARE PLANET – পুনে এয়ারপোর্ট</h3>
+                    <h3 aria-level="2">RARE PLANET – পুনে এয়ারপোর্ট</h3>
                     <p>ব্যাকলিট কাঠের ফ্যাসিয়া ও কাঠের জালির পিলার।</p>
                     <a href="bn/projects/rashtrapati-nilayam-souvenir-shop-rare-planet.html" class="gal-link" aria-label="RARE PLANET স্টোরগুলো দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -571,7 +572,7 @@
             <span class="proj-tag">রিটেল</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>RARE PLANET – শ্রীনগর এয়ারপোর্ট</h3>
+                    <h3 aria-level="2">RARE PLANET – শ্রীনগর এয়ারপোর্ট</h3>
                     <p>জালির পিলারসহ নীল প্রবেশপথ ও আলোকিত কাঠের তাক।</p>
                     <a href="bn/projects/rashtrapati-nilayam-souvenir-shop-rare-planet.html" class="gal-link" aria-label="RARE PLANET স্টোরগুলো দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -583,7 +584,7 @@
             <span class="proj-tag">রিটেল</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>2M Minimart – নাগপুর এয়ারপোর্ট</h3>
+                    <h3 aria-level="2">2M Minimart – নাগপুর এয়ারপোর্ট</h3>
                     <p>RARE PLANET-এর জন্য টিল ও সাদা রঙের কনভিনিয়েন্স স্টোর।</p>
                     <a href="bn/projects/rashtrapati-nilayam-souvenir-shop-rare-planet.html" class="gal-link" aria-label="RARE PLANET স্টোরগুলো দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -595,7 +596,7 @@
             <span class="proj-tag">রিটেল</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>2M Minimart – তিরুবনন্তপুরম এয়ারপোর্ট</h3>
+                    <h3 aria-level="2">2M Minimart – তিরুবনন্তপুরম এয়ারপোর্ট</h3>
                     <p>হলুদ প্রবেশপথ, সবুজ তাক ও লাইটবক্স সাইন।</p>
                     <a href="bn/projects/rashtrapati-nilayam-souvenir-shop-rare-planet.html" class="gal-link" aria-label="RARE PLANET স্টোরগুলো দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -607,7 +608,7 @@
             <span class="proj-tag">রিটেল</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>RARE PLANET – বারাণসী এয়ারপোর্ট</h3>
+                    <h3 aria-level="2">RARE PLANET – বারাণসী এয়ারপোর্ট</h3>
                     <p>তামার জালির পিলারে ঘেরা হালকা ওক কাঠের তাক।</p>
                     <a href="bn/projects/rashtrapati-nilayam-souvenir-shop-rare-planet.html" class="gal-link" aria-label="RARE PLANET স্টোরগুলো দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -619,7 +620,7 @@
             <span class="proj-tag">রিটেল</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>RARE PLANET – অযোধ্যা এয়ারপোর্ট</h3>
+                    <h3 aria-level="2">RARE PLANET – অযোধ্যা এয়ারপোর্ট</h3>
                     <p>কাঠের ফ্যাসিয়া ও শ্রীরামের ছবিসহ থিম-ভিত্তিক কিয়স্ক।</p>
                     <a href="bn/projects/rashtrapati-nilayam-souvenir-shop-rare-planet.html" class="gal-link" aria-label="RARE PLANET স্টোরগুলো দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -631,7 +632,7 @@
             <span class="proj-tag">রিটেল</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>RARE PLANET – ম্যাঙ্গালোর এয়ারপোর্ট</h3>
+                    <h3 aria-level="2">RARE PLANET – ম্যাঙ্গালোর এয়ারপোর্ট</h3>
                     <p>তামার জালির পিলার ও হালকা রঙের কাঠের তাক।</p>
                     <a href="bn/projects/rashtrapati-nilayam-souvenir-shop-rare-planet.html" class="gal-link" aria-label="RARE PLANET স্টোরগুলো দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -643,7 +644,7 @@
             <span class="proj-tag">রিটেল</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>RARE PLANET – বিশাখাপত্তনম এয়ারপোর্ট</h3>
+                    <h3 aria-level="2">RARE PLANET – বিশাখাপত্তনম এয়ারপোর্ট</h3>
                     <p>তামার জালি প্যানেল ও আলোকিত পেইসলি নকশার পিছনের দেওয়াল।</p>
                     <a href="bn/projects/rashtrapati-nilayam-souvenir-shop-rare-planet.html" class="gal-link" aria-label="RARE PLANET স্টোরগুলো দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -655,7 +656,7 @@
             <span class="proj-tag">রিটেল</span>
             <div class="gal-info">
                 <div class="gal-text">
-                    <h3>2M Minimart – ভোপাল এয়ারপোর্ট</h3>
+                    <h3 aria-level="2">2M Minimart – ভোপাল এয়ারপোর্ট</h3>
                     <p>LED স্ট্রিপসহ উষ্ণ কাঠের তাক ও একটি গন্ডোলা।</p>
                     <a href="bn/projects/rashtrapati-nilayam-souvenir-shop-rare-planet.html" class="gal-link" aria-label="RARE PLANET স্টোরগুলো দেখুন">প্রজেক্ট দেখুন <i class="fa-solid fa-arrow-right"></i></a>
                 </div>
@@ -669,7 +670,7 @@
         <div class="gallery-cta-left">
             <i class="fa-regular fa-image fa-2x" style="color: var(--gold);"></i>
             <div>
-                <h3>মাথায় কোনো প্রজেক্ট আছে?</h3>
+                <h3 aria-level="2">মাথায় কোনো প্রজেক্ট আছে?</h3>
                 <p>চলুন, একসঙ্গে অসাধারণ কিছু তৈরি করি।</p>
             </div>
         </div>
@@ -683,6 +684,7 @@
         </div>
     </section>
 
+</main>
     <!-- Footer -->
     <footer class="advanced-footer">
     <div class="footer-grid">
@@ -691,21 +693,21 @@
                 <img src="logo.png" alt="ADS Creative Space"
                      style="height:48px; width:auto; margin-bottom:16px; filter:brightness(0) invert(1);">
             </a>
-            <p>আর্কিটেকচার ও ইন্টেরিয়র ডিজাইন কনসাল্টেন্সি — এমন স্পেস গড়ি যা সময়ের সঙ্গে পুরনো হয় না।</p><p style="font-family:'Playfair Display','Noto Serif Bengali',Georgia,serif;font-style:italic;color:#C59D5F;margin-top:10px;">ভাবনায় দূরদৃষ্টি, কাজে নিখুঁততা।</p>
+            <p>আর্কিটেকচার ও ইন্টেরিয়র ডিজাইন কনসাল্টেন্সি — এমন স্পেস গড়ি যা সময়ের সঙ্গে পুরনো হয় না।</p><p style="font-family:'Playfair Display','Noto Serif Bengali',Georgia,serif;font-style:italic;color:var(--gold-ink);margin-top:10px;">ভাবনায় দূরদৃষ্টি, কাজে নিখুঁততা।</p>
             <div class="socials" style="margin-top:16px;">
-                <a href="https://www.facebook.com/adscreativespace" target="_blank">
+                <a href="https://www.facebook.com/adscreativespace" target="_blank" aria-label="Facebook">
                     <i class="fa-brands fa-facebook-f"></i>
                 </a>
-                <a href="https://www.instagram.com/adscreativespace" target="_blank">
+                <a href="https://www.instagram.com/adscreativespace" target="_blank" aria-label="Instagram">
                     <i class="fa-brands fa-instagram"></i>
                 </a>
-                <a href="https://in.pinterest.com/adscreativespace/" target="_blank">
+                <a href="https://in.pinterest.com/adscreativespace/" target="_blank" aria-label="Pinterest">
                     <i class="fa-brands fa-pinterest-p"></i>
                 </a>
             </div>
         </div>
         <div class="f-col">
-            <h4>দরকারি লিঙ্ক</h4>
+            <h4 aria-level="3">দরকারি লিঙ্ক</h4>
             <a href="bn/index.html">হোম</a>
             <a href="bn/projects.html">প্রজেক্ট</a>
             <a href="bn/services.html">সার্ভিস</a>
@@ -715,7 +717,7 @@
             <a href="bn/contact.html">যোগাযোগ</a>
         </div>
         <div class="f-col">
-            <h4>সার্ভিস</h4>
+            <h4 aria-level="3">সার্ভিস</h4>
             <a href="bn/services.html">আর্কিটেকচারাল ডিজাইন</a>
             <a href="bn/services.html">ইন্টেরিয়র ডিজাইন</a>
             <a href="bn/services.html">কমার্শিয়াল ও রিটেল ডিজাইন</a>
@@ -724,7 +726,7 @@
             <a href="bn/services.html">3D ভিজুয়ালাইজেশন</a>
         </div>
         <div class="f-col contact-col">
-            <h4>যোগাযোগ করুন</h4>
+            <h4 aria-level="3">যোগাযোগ করুন</h4>
             <p><i class="fa-solid fa-location-dot"></i> স্কাই সিটি মল, গঙ্গারামপুর, পশ্চিমবঙ্গ</p>
             <p><i class="fa-solid fa-phone"></i> +91 70030 71858</p>
             <p><i class="fa-solid fa-envelope"></i> adscreativespace@gmail.com</p>
@@ -738,7 +740,7 @@
 
     <!-- WhatsApp Float -->
     <a href="https://wa.me/917003071858?text=Hello%20ADS%20Creative%20Space%2C%20I%20am%20interested%20in%20your%20services%20(via%20website)."
-   class="whatsapp-float" target="_blank">
+   class="whatsapp-float" target="_blank" aria-label="WhatsApp-এ কথা বলুন">
    <i class="fa-brands fa-whatsapp"></i>
 </a>
 

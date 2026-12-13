@@ -79,7 +79,7 @@
         }
 
         .gold-text {
-            color: #C59D5F;
+            color: var(--gold-ink);
         }
 
         .hero-image img {
@@ -179,7 +179,7 @@
         }
 
         .s-card:hover .s-card-icon {
-            background: #C59D5F;
+            background: var(--gold-fill);
             color: #fff;
         }
 
@@ -233,7 +233,7 @@
 
         .stat p {
             font-size: 0.82rem;
-            color: #999;
+            color: #6E6E6E;
             text-transform: uppercase;
             letter-spacing: 1.2px;
         }
@@ -299,7 +299,7 @@
 
         .work-card p {
             font-size: 0.85rem;
-            color: #888;
+            color: #6E6E6E;
         }
 
         /* ════════════════════════════════════════════════════════════════
@@ -372,15 +372,15 @@
         }
 
         .step:hover .step-icon {
-            background: #C59D5F;
-            border-color: #C59D5F;
+            background: var(--gold-fill);
+            border-color: var(--gold-fill);
             color: #fff;
         }
 
         .step-num {
             font-size: 0.75rem;
             font-weight: 700;
-            color: #C59D5F;
+            color: var(--gold-ink);
             letter-spacing: 1px;
             text-transform: uppercase;
             margin-bottom: 6px;
@@ -457,7 +457,7 @@
 
         .pack-card h4 {
             font-size: 0.85rem;
-            color: #888;
+            color: #6E6E6E;
             font-weight: 600;
             margin-bottom: 16px;
             text-transform: uppercase;
@@ -475,13 +475,13 @@
         .pack-price span {
             font-family: 'Montserrat', 'Hind Siliguri', sans-serif;
             font-size: 0.95rem;
-            color: #888;
+            color: #6E6E6E;
             font-weight: 400;
         }
 
         .pack-min {
             font-size: 0.83rem;
-            color: #999;
+            color: #6E6E6E;
             margin-bottom: 24px;
             margin-top: 4px;
         }
@@ -700,7 +700,7 @@
         .areas-served > .areas-inner > p { color: #666; line-height: 1.8; max-width: 760px; margin: 0 auto 36px; }
         .areas-groups { display: grid; grid-template-columns: 1.6fr 0.8fr 1.4fr; gap: 24px; text-align: left; }
         .areas-group { background: #fff; border: 1px solid #ece7df; border-radius: 10px; padding: 22px 24px; }
-        .areas-group h3 { font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase; color: #c59d5f; margin: 0 0 14px; }
+        .areas-group h3 { font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-ink); margin: 0 0 14px; }
         .areas-group ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
         .areas-group li { font-size: 0.85rem; color: #333; background: #F8F6F2; border-radius: 20px; padding: 6px 14px; }
         @media (max-width: 900px) { .areas-groups { grid-template-columns: 1fr; } .areas-served h2 { font-size: 1.6rem; } }
@@ -733,6 +733,7 @@
         <li><a href="bn/index.html" class="lang-switch" lang="bn" hreflang="bn">বাংলা</a></li>
     </ul>
 </nav>
+<main>
 
     <!-- ════════════════════════════════════════════════════════════════
          HERO
@@ -740,7 +741,7 @@
     <header class="hero-advanced">
         <div class="hero-inner">
             <span class="subtitle">ARCHITECTURE & INTERIOR DESIGN</span>
-            <p style="font-family:'Playfair Display','Noto Serif Bengali',Georgia,serif;font-style:italic;color:#C59D5F;font-size:18px;margin:0 0 14px;letter-spacing:.02em;">Driven by Vision. Defined by Precision.</p>
+            <p style="font-family:'Playfair Display','Noto Serif Bengali',Georgia,serif;font-style:italic;color:var(--gold-ink);font-size:18px;margin:0 0 14px;letter-spacing:.02em;">Driven by Vision. Defined by Precision.</p>
             <h1>Designing Spaces,<br>Defining <span class="gold-text">Lifestyles.</span></h1>
             <p>Luxury architecture and interior design for homes, villas and commercial spaces — built around your vision.</p>
             <div class="hero-buttons">
@@ -771,32 +772,32 @@
         <div class="services-cards-grid">
             <div class="s-card">
                 <div class="s-card-icon"><i class="fa-regular fa-building"></i></div>
-                <h4>Architectural Design</h4>
+                <h4 aria-level="3">Architectural Design</h4>
                 <p>Buildings planned for function, climate and buildability.</p>
             </div>
             <div class="s-card">
                 <div class="s-card-icon"><i class="fa-solid fa-couch"></i></div>
-                <h4>Interior Design</h4>
+                <h4 aria-level="3">Interior Design</h4>
                 <p>Interiors that blend aesthetics with everyday function.</p>
             </div>
             <div class="s-card">
                 <div class="s-card-icon"><i class="fa-solid fa-store"></i></div>
-                <h4>Commercial &amp; Retail Design</h4>
+                <h4 aria-level="3">Commercial &amp; Retail Design</h4>
                 <p>Stores, hotels and offices designed around brand and flow.</p>
             </div>
             <div class="s-card">
                 <div class="s-card-icon"><i class="fa-solid fa-hospital"></i></div>
-                <h4>Healthcare Planning</h4>
+                <h4 aria-level="3">Healthcare Planning</h4>
                 <p>Hospitals, clinics and diagnostics planned to NABH standards.</p>
             </div>
             <div class="s-card">
                 <div class="s-card-icon"><i class="fa-solid fa-pen-ruler"></i></div>
-                <h4>Working Drawings</h4>
+                <h4 aria-level="3">Working Drawings</h4>
                 <p>Accurate technical drawings for smooth execution.</p>
             </div>
             <div class="s-card">
                 <div class="s-card-icon"><i class="fa-solid fa-cube"></i></div>
-                <h4>3D Visualization</h4>
+                <h4 aria-level="3">3D Visualization</h4>
                 <p>Realistic 3D views to bring your space to life.</p>
             </div>
         </div>
@@ -877,28 +878,28 @@
                 <div class="work-card-img">
                     <img src="images/uploads/rashtrapati-nilayam-souvenir-shop-shopfront-opening-day-card.jpg" alt="Rashtrapati Nilayam Souvenir Shop by RARE PLANET, Secunderabad" loading="lazy">
                 </div>
-                <h4>Rashtrapati Nilayam Souvenir Shop</h4>
+                <h4 aria-level="3">Rashtrapati Nilayam Souvenir Shop</h4>
                 <p>RARE PLANET · Secunderabad</p>
             </a>
             <a href="projects/rudrani-regency.html" class="work-card" style="display:block;color:inherit;text-decoration:none;">
                 <div class="work-card-img">
                     <img src="images/uploads/rudrani-regency-reception-desk-signage-wall-card.jpg" alt="Rudrani Regency hotel reception with a curved ivory desk" loading="lazy">
                 </div>
-                <h4>Rudrani Regency</h4>
+                <h4 aria-level="3">Rudrani Regency</h4>
                 <p>Hotel · Gangarampur</p>
             </a>
             <a href="projects/dey-sarkar-residence-balurghat.html" class="work-card" style="display:block;color:inherit;text-decoration:none;">
                 <div class="work-card-img">
                     <img src="images/uploads/dey-sarkar-residence-foyer-water-wall-vertical-garden-timber-arch-card.jpg" alt="Dey Sarkar Residence foyer with a water wall, vertical garden and timber arch" loading="lazy">
                 </div>
-                <h4>Dey Sarkar Residence</h4>
+                <h4 aria-level="3">Dey Sarkar Residence</h4>
                 <p>3000 sq.ft. Home · Balurghat</p>
             </a>
             <a href="projects/agarwal-residence-balurghat.html" class="work-card" style="display:block;color:inherit;text-decoration:none;">
                 <div class="work-card-img">
                     <img src="images/uploads/agarwal-residence-living-sofa-wall-brass-lattice-glass-blocks-card.jpg" alt="Agarwal Residence living room with a brass lattice feature wall" loading="lazy">
                 </div>
-                <h4>Agarwal Residence</h4>
+                <h4 aria-level="3">Agarwal Residence</h4>
                 <p>2500 sq.ft. Home · Balurghat</p>
             </a>
         </div>
@@ -918,27 +919,27 @@
             <div class="step">
                 <div class="step-icon"><i class="fa-regular fa-comments"></i></div>
                 <div class="step-num">Step 01</div>
-                <h4>Consultation</h4>
+                <h4 aria-level="3">Consultation</h4>
             </div>
             <div class="step">
                 <div class="step-icon"><i class="fa-solid fa-compass-drafting"></i></div>
                 <div class="step-num">Step 02</div>
-                <h4>Concept Design</h4>
+                <h4 aria-level="3">Concept Design</h4>
             </div>
             <div class="step">
                 <div class="step-icon"><i class="fa-solid fa-cube"></i></div>
                 <div class="step-num">Step 03</div>
-                <h4>3D Visualization</h4>
+                <h4 aria-level="3">3D Visualization</h4>
             </div>
             <div class="step">
                 <div class="step-icon"><i class="fa-solid fa-ruler-combined"></i></div>
                 <div class="step-num">Step 04</div>
-                <h4>Technical Drawings</h4>
+                <h4 aria-level="3">Technical Drawings</h4>
             </div>
             <div class="step">
                 <div class="step-icon"><i class="fa-solid fa-hammer"></i></div>
                 <div class="step-num">Step 05</div>
-                <h4>Execution Support</h4>
+                <h4 aria-level="3">Execution Support</h4>
             </div>
         </div>
     </section>
@@ -958,7 +959,7 @@
 
             <a href="packages.html#building-planning" class="pack-card">
                 <i class="fa-regular fa-building"></i>
-                <h4>Building Planning</h4>
+                <h4 aria-level="3">Building Planning</h4>
                 <div class="pack-price">₹20 <span>/sq.ft</span></div>
                 <p class="pack-min">Min. ₹15,000</p>
                 <span class="pack-btn">View Details</span>
@@ -966,7 +967,7 @@
 
             <a href="packages.html#essential" class="pack-card">
                 <i class="fa-solid fa-pen-nib"></i>
-                <h4>Essential</h4>
+                <h4 aria-level="3">Essential</h4>
                 <div class="pack-price">₹25 <span>/sq.ft</span></div>
                 <p class="pack-min">Min. ₹20,000</p>
                 <span class="pack-btn">View Details</span>
@@ -975,7 +976,7 @@
             <a href="packages.html#essential-plus" class="pack-card" style="position:relative;border-color:#C59D5F;">
                 <span style="position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#C59D5F;color:#fff;font-size:11px;letter-spacing:.5px;padding:3px 10px;border-radius:20px;white-space:nowrap;">Most Popular</span>
                 <i class="fa-solid fa-layer-group"></i>
-                <h4>Essential+</h4>
+                <h4 aria-level="3">Essential+</h4>
                 <div class="pack-price">₹32 <span>/sq.ft</span></div>
                 <p class="pack-min">Min. ₹30,000</p>
                 <span class="pack-btn">View Details</span>
@@ -983,7 +984,7 @@
 
             <a href="packages.html#signature" class="pack-card">
                 <i class="fa-regular fa-gem"></i>
-                <h4>Signature</h4>
+                <h4 aria-level="3">Signature</h4>
                 <div class="pack-price">₹70 <span>/sq.ft</span></div>
                 <p class="pack-min">Min. ₹60,000</p>
                 <span class="pack-btn">View Details</span>
@@ -991,14 +992,14 @@
 
             <a href="packages.html#complete" class="pack-card">
                 <i class="fa-solid fa-crown"></i>
-                <h4>Complete</h4>
+                <h4 aria-level="3">Complete</h4>
                 <div class="pack-price">₹110 <span>/sq.ft</span></div>
                 <p class="pack-min">Min. ₹1,00,000</p>
                 <span class="pack-btn">View Details</span>
             </a>
 
         </div>
-        <p style="text-align:center;font-size:13px;color:#777;margin-top:18px;">Charged on total built-up area · 2 revisions included · Structural drawings extra · <a href="packages.html" style="color:#C59D5F;">Full fee terms</a></p>
+        <p style="text-align:center;font-size:13px;color:#6E6E6E;margin-top:18px;">Charged on total built-up area · 2 revisions included · Structural drawings extra · <a href="packages.html" style="color:var(--gold-ink);">Full fee terms</a></p>
     </section>
 
     <!-- ════════════════════════════════════════════════════════════════
@@ -1013,10 +1014,11 @@
                 <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
             </a>
         </div>
-        <p style="margin:24px 0 0;font-size:15px;"><a href="https://www.google.com/maps?cid=979813903643040683" target="_blank" rel="noopener" style="color:#C59D5F;">Read our Google reviews</a></p>
-        <p style="margin:10px 0 0;font-size:15px;"><a href="founder.html" style="color:#C59D5F;">Meet the founder, Atish Dipankar Basak</a></p>
+        <p style="margin:24px 0 0;font-size:15px;"><a href="https://www.google.com/maps?cid=979813903643040683" target="_blank" rel="noopener" style="color:var(--gold-ink);">Read our Google reviews</a></p>
+        <p style="margin:10px 0 0;font-size:15px;"><a href="founder.html" style="color:var(--gold-ink);">Meet the founder, Atish Dipankar Basak</a></p>
     </section>
 
+</main>
        <!-- ════════════════════════════════════════════════════════════════
          FOOTER
     ════════════════════════════════════════════════════════════════ -->
@@ -1027,21 +1029,21 @@
                     <img src="logo.png" alt="ADS Creative Space"
                          style="height:48px; width:auto; margin-bottom:16px; filter:brightness(0) invert(1);">
                 </a>
-                <p>Architecture and interior design consultancy creating timeless spaces that inspire.</p><p style="font-family:'Playfair Display','Noto Serif Bengali',Georgia,serif;font-style:italic;color:#C59D5F;margin-top:10px;">Driven by Vision. Defined by Precision.</p>
+                <p>Architecture and interior design consultancy creating timeless spaces that inspire.</p><p style="font-family:'Playfair Display','Noto Serif Bengali',Georgia,serif;font-style:italic;color:var(--gold-ink);margin-top:10px;">Driven by Vision. Defined by Precision.</p>
                 <div class="socials" style="margin-top:16px;">
-                    <a href="https://www.facebook.com/adscreativespace" target="_blank">
+                    <a href="https://www.facebook.com/adscreativespace" target="_blank" aria-label="Facebook">
                         <i class="fa-brands fa-facebook-f"></i>
                     </a>
-                    <a href="https://www.instagram.com/adscreativespace" target="_blank">
+                    <a href="https://www.instagram.com/adscreativespace" target="_blank" aria-label="Instagram">
                         <i class="fa-brands fa-instagram"></i>
                     </a>
-                    <a href="https://in.pinterest.com/adscreativespace/" target="_blank">
+                    <a href="https://in.pinterest.com/adscreativespace/" target="_blank" aria-label="Pinterest">
                         <i class="fa-brands fa-pinterest-p"></i>
                     </a>
                 </div>
             </div>
             <div class="f-col">
-                <h4>Quick Links</h4>
+                <h4 aria-level="3">Quick Links</h4>
                 <a href="index.html">Home</a>
                 <a href="projects.html">Projects</a>
                 <a href="services.html">Services</a>
@@ -1051,7 +1053,7 @@
                 <a href="contact.html">Contact</a>
             </div>
             <div class="f-col">
-                <h4>Services</h4>
+                <h4 aria-level="3">Services</h4>
                 <a href="services.html">Architectural Design</a>
                 <a href="services.html">Interior Design</a>
                 <a href="services.html">Commercial &amp; Retail Design</a>
@@ -1060,7 +1062,7 @@
                 <a href="services.html">3D Visualization</a>
             </div>
             <div class="f-col contact-col">
-                <h4>Contact Us</h4>
+                <h4 aria-level="3">Contact Us</h4>
                 <p><i class="fa-solid fa-location-dot"></i> Sky City Mall, Gangarampur, WB</p>
                 <p><i class="fa-solid fa-phone"></i> +91 70030 71858</p>
                 <p><i class="fa-solid fa-envelope"></i> adscreativespace@gmail.com</p>
@@ -1074,7 +1076,7 @@
 
     <!-- WHATSAPP FLOAT -->
     <a href="https://wa.me/917003071858?text=Hello%20ADS%20Creative%20Space%2C%20I%20am%20interested%20in%20your%20services%20(via%20website)."
-       class="whatsapp-float" target="_blank">
+       class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 <script>
