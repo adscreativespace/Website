@@ -3,8 +3,8 @@ title: Nandi Residence
 subtitle: G+2 Residential Building – Planning, Structure & Elevation
 description: A G+2 family home in Kaliaganj for Pratik Nandi, designed from floor planning through structural layouts
   to the elevation, with an efficient three-bedroom floor plate and a contemporary façade. Currently under construction.
-thumbnail: /images/uploads/nandi-residence-kaliaganj-exterior-elevation-design-concept-web.jpg
-hero_image: /images/uploads/nandi-residence-kaliaganj-exterior-elevation-design-concept.jpg
+thumbnail: /images/uploads/nandi-residence-kaliaganj-exterior-elevation-3d-visualisation-web.jpg
+hero_image: /images/uploads/nandi-residence-kaliaganj-exterior-elevation-3d-visualisation.jpg
 order: 12
 category: Residential Architecture
 location: Kaliaganj, West Bengal
@@ -27,12 +27,13 @@ features:
     from, issued alongside the architectural plans.'
   image: /images/uploads/nandi-residence-kaliaganj-structural-drawings-foundation-column-tie-beam.jpg
   alt: Foundation, column and tie beam layouts for the Nandi Residence on a 12-column grid
-- title: Contemporary Elevation – Design Concept
-  text: The proposed elevation layers recessed balconies with glass railings and planters, a full-height perforated
-    timber screen and warm timber louvres against a light textured façade, with covered parking at ground level.
-    This image is a design concept for the elevation.
-  image: /images/uploads/nandi-residence-kaliaganj-exterior-elevation-design-concept.jpg
-  alt: Design concept for the contemporary G+2 elevation of the Nandi Residence
+- title: Contemporary Elevation – 3D Visualisation
+  text: A full-height glazed staircase tower, framed by timber louvres and capped with a sloping canopy, rises on one
+    side of a light textured façade. A deep grey frame projects around the first-floor balcony, with a glass railing
+    and timber fins, and the ground floor holds a garage behind a rolling shutter beside a carved jaali entrance door.
+    This image is a 3D visualisation of the proposed elevation.
+  image: /images/uploads/nandi-residence-kaliaganj-exterior-elevation-3d-visualisation.jpg
+  alt: 3D visualisation of the Nandi Residence elevation with a glazed staircase tower, grey balcony frame and timber louvres
 highlights:
 - title: Complete Drawing Set
   text: Architectural plans plus foundation, column and tie beam layouts.
@@ -47,8 +48,10 @@ highlights:
 - title: Under Construction
   text: Currently being built from these drawings.
 gallery:
-- image: /images/uploads/nandi-residence-kaliaganj-exterior-elevation-design-concept.jpg
-  alt: Nandi Residence elevation, design concept
+- image: /images/uploads/nandi-residence-kaliaganj-exterior-elevation-3d-visualisation.jpg
+  alt: Nandi Residence elevation, 3D visualisation in street context
+- image: /images/uploads/nandi-residence-kaliaganj-exterior-3d-model-view.jpg
+  alt: Nandi Residence three-quarter view of the 3D model showing the staircase tower and side elevation
 - image: /images/uploads/nandi-residence-kaliaganj-first-floor-plan.jpg
   alt: Nandi Residence first floor plan
 - image: /images/uploads/nandi-residence-kaliaganj-structural-drawings-foundation-column-tie-beam.jpg

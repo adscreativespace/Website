@@ -3,8 +3,8 @@ title: Executive Office for Ghosh Diagnostics
 subtitle: Executive Consultation & Administrative Office
 description: An executive consultation and administrative workspace designed for Ghosh Diagnostics, balancing
   professional meetings, operational efficiency and a refined corporate healthcare identity.
-thumbnail: /images/uploads/ghosh-diagnostics-office-consultation-desk-lounge-seating.jpg
-hero_image: /images/uploads/ghosh-diagnostics-office-consultation-desk-lounge-seating.jpg
+thumbnail: /images/uploads/ghosh-healthcare-executive-office-site-photo-desk-logo-wall.jpg
+hero_image: /images/uploads/ghosh-healthcare-executive-office-site-photo-desk-logo-wall.jpg
 order: 15
 category: Office Interior
 location: Gangarampur, West Bengal, India
@@ -44,6 +44,10 @@ highlights:
   text: Layered lighting enhances visual comfort throughout the workspace while highlighting architectural
     elements and improving the overall working environment.
 gallery:
+- image: /images/uploads/ghosh-healthcare-executive-office-site-photo-desk-logo-wall.jpg
+  alt: Completed executive office on site, with the executive desk, lit display shelving and Ghosh Health Care logo wall
+- image: /images/uploads/ghosh-healthcare-executive-office-site-photo-lounge-sofa.jpg
+  alt: Completed executive office on site, lounge sofa and fluted coffee table by the window
 - image: /images/uploads/ghosh-diagnostics-office-consultation-desk-lounge-seating.jpg
   alt: Consultation desk with visitor chairs and a lounge sofa under black track lighting
 - image: /images/uploads/ghosh-diagnostics-executive-office-backlit-logo-wall.jpg
