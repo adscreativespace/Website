@@ -75,9 +75,8 @@ gallery:
   - image: /images/uploads/hotel-delite-reception-globe-pendant-signage.jpg
     alt: Brass globe pendant above the reception with wood-and-white panelling and brass lettering
 seo:
-  meta_title: Hotel Delite Interior, Gangarampur | ADS Creative Space
-  meta_description: Entrance, reception and lobby interior for Hotel Delite restaurant cum bar in
-    Gangarampur, with illuminated arches, wood portals and brass details.
+  meta_title: 'Hotel Delite Gangarampur: Interior Photos | ADS Creative Space'
+  meta_description: 'Photos of Hotel Delite restaurant cum bar, Gangarampur: entrance, reception and lobby with lit arches and brass details. Interior by ADS Creative Space.'
 ---
 Hotel Delite needed an entrance and lobby that would make a strong first impression within a compact 750 sq.ft. footprint. The design treats the journey from street to reception as one continuous sequence: a sculptural staircase, an illuminated arched entry and a wood-framed lobby that draws guests toward the reception desk.
 

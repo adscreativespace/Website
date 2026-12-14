@@ -103,9 +103,8 @@ gallery:
 - image: /images/uploads/rudrani-regency-hotel-room-bed-work-desk.jpg
   alt: Guest room with an upholstered headboard, built-in work desk and full-height window
 seo:
-  meta_title: Rudrani Regency Hotel, Gangarampur | ADS Creative Space
-  meta_description: 'G+5 hotel in Gangarampur: façade, banquet, restaurant, rooftop dining, reception
-    and suites designed by ADS Creative Space.'
+  meta_title: 'Rudrani Regency, Gangarampur: Photos | ADS Creative Space'
+  meta_description: 'Photos of Rudrani Regency hotel, Gangarampur: façade, banquet, restaurant, rooftop dining and suites of this G+5 hotel, designed by ADS Creative Space.'
 ---
 Rudrani Regency is a G+5 hospitality project in Gangarampur, West Bengal, developed by ADS Creative Space from an existing structural framework. The scope covered floor planning, exterior façade design and complete interior design, transforming the unfinished structure into a cohesive hospitality destination.
 
