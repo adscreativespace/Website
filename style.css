@@ -2535,3 +2535,5 @@ footer, .advanced-footer, .card-dark, .section-dark, .services-cta, .about-quote
 @media (max-width: 1000px) { .review-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .review-grid { grid-template-columns: 1fr; } }
 .about-reviews .review-summary span:last-child { color: #555; }
+.review-card--featured { grid-column: 1 / -1; }
+.review-card--featured blockquote { font-size: 1.02rem; }
