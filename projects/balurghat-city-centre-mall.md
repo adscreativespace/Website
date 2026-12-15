@@ -5,7 +5,7 @@ description: Design work for the client at City Centre, Balurghat, a mall that b
   cinema and a hotel under one roof, including The Royal Inn Hotels & Banquet and a mild steel (MS) structure for
   the restaurant outside the mall.
 thumbnail: /images/uploads/balurghat-city-centre-mall-front-royal-inn-web.jpg
-hero_image: /images/uploads/balurghat-city-centre-mall-front-royal-inn.jpg
+hero_image: /images/uploads/balurghat-city-centre-mall-front-royal-inn-hero.jpg
 order: 3
 category: Hospitality
 location: City Centre, Balurghat, Dakshin Dinajpur, West Bengal
