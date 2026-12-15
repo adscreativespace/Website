@@ -7,7 +7,7 @@ description: The first project Atish Dipankar designed as an independent designe
   storage and lit niche shelving.
 thumbnail: /images/uploads/first-project-dining-slatted-partition-pendant-living-beyond-web.jpg
 hero_image: /images/uploads/first-project-dining-slatted-partition-pendant-living-beyond-hero.jpg
-order: 21
+order: 22
 category: Residential Interior
 location: Gangarampur, West Bengal
 area: 3,200 sq.ft. residence (selected rooms)

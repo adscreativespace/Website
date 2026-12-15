@@ -6,7 +6,7 @@ description: 'A twin-sanctum community temple on High Road, Gangarampur: a G+1 m
   and India, with pietra dura inlay and twin approach staircases.'
 thumbnail: /images/uploads/chalantika-temple-gangarampur-front-elevation-twin-stairs-pietra-dura-web.jpg
 hero_image: /images/uploads/chalantika-temple-gangarampur-front-elevation-twin-stairs-pietra-dura-hero.jpg
-order: 8
+order: 9
 category: Religious Architecture
 location: High Road, Gangarampur, West Bengal
 area: Approx. 2,500 sq.ft. footprint (50' × 50')

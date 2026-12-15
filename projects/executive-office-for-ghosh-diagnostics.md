@@ -5,7 +5,7 @@ description: An executive consultation and administrative workspace designed for
   professional meetings, operational efficiency and a refined corporate healthcare identity.
 thumbnail: /images/uploads/ghosh-healthcare-executive-office-site-photo-desk-logo-wall.jpg
 hero_image: /images/uploads/ghosh-healthcare-executive-office-site-photo-desk-logo-wall.jpg
-order: 15
+order: 16
 category: Office Interior
 location: Gangarampur, West Bengal, India
 area: Approx. 320 sq.ft.

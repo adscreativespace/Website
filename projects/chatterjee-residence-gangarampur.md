@@ -6,7 +6,7 @@ description: A 2,500 sq.ft. first-floor home interior in Gangarampur, from a car
   bedrooms, each with its own palette and a signature backlit feature wall.
 thumbnail: /images/uploads/chatterjee-residence-study-bedroom-arched-leaf-headboard-desk-web.jpg
 hero_image: /images/uploads/chatterjee-residence-study-bedroom-arched-leaf-headboard-desk-hero.jpg
-order: 10
+order: 11
 category: Residential Interior
 location: Indranarayanpur Colony, Gangarampur, West Bengal
 area: Approx. 2,500 sq.ft.
