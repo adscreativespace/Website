@@ -1,5 +1,5 @@
 import json, re, html, sys
-from tok import units, PAGES, HERE, ROOT, path
+from tok import units, PAGES, HERE, ROOT, path, LOCAL
 W=ROOT
 SITE='https://adscreativespace.com/'
 # global dictionary
@@ -8,9 +8,12 @@ for p in PAGES:
     src=json.load(open(f'{HERE}/strings/src_{p}.json')); tr=json.load(open(f'{HERE}/strings/tr_{p}.json'))
     assert len(src)==len(tr),p
     for a,b in zip(src,tr): D[a]=b
+import os
+if os.path.exists(f'{HERE}/strings/extra.json'):   # strings added to existing pages later (en, bn pairs)
+    for a,b in json.load(open(f'{HERE}/strings/extra.json')): D[a]=b
 BN=str.maketrans('০১২৩৪৫৬৭৮৯','0123456789')
 D={k:v.translate(BN) for k,v in D.items()}
-FOLDER={'execution':'interior-design-execution/'}
+FOLDER={'execution':'interior-design-execution/', **LOCAL}
 def rel(p): return FOLDER.get(p, p+'.html')   # site-relative address of the English page
 def url(p): return SITE if p=='index' else SITE+rel(p)
 def burl(p): return SITE+'bn/'+('' if p=='index' else rel(p))
@@ -79,7 +82,7 @@ def build(p):
     if '<base href="/">' not in h: h=h.replace('<meta charset="UTF-8">','<meta charset="UTF-8">\n    <base href="/">',1)
     # page links -> bn/
     h=re.sub(r'(href=")'+PAGE_RE, r'\1bn/\2.html', h)
-    h=re.sub(r'(href=")(interior-design-execution/)', r'\1bn/\2', h)
+    h=re.sub(r'(href=")(interior-design-execution/|service-areas/)', r'\1bn/\2', h)
     h=re.sub(r'(href=")#', r'\1bn/'+rel(p)+'#', h)
     h=h.replace('href="bn/'+rel(p)+'#"','href="#"')  # keep bare "#" placeholders
     h=re.sub(r'(["`\'])project\.html\?slug=', r'\1bn/project.html?slug=', h)
@@ -98,8 +101,8 @@ def build(p):
     FONT='<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">\n    '
     h,n=re.subn(r'(<link rel="stylesheet" href="style\.css">)', lambda m:FONT+m.group(1), h, count=1); assert n==1,p
     # language switch: link back to English page
-    h,n=re.subn(r'<li><a href="bn/(?:[a-z]+\.html|[a-z-]+/)" class="lang-switch" lang="bn" hreflang="bn">বাংলা</a></li>', lang_li(rel(p),'English','en'), h); assert n==1,p
-    if p=='execution': h=bn_page_ld(h)
+    h,n=re.subn(r'<li><a href="bn/(?:[a-z]+\.html|[a-z/-]+/)" class="lang-switch" lang="bn" hreflang="bn">বাংলা</a></li>', lang_li(rel(p),'English','en'), h); assert n==1,p
+    if p=='execution' or p in LOCAL: h=bn_page_ld(h)
     if p in ('terms','privacy'):
         note='<p class="legal-note" style="font-size:.9rem;color:#7a6a4f;background:#faf6ef;border-left:3px solid #C59D5F;padding:10px 14px;margin:14px 0 0;">এটি ইংরেজি সংস্করণের অনুবাদ। কোনো অর্থগত পার্থক্য হলে <a href="'+p+'.html" lang="en">ইংরেজি সংস্করণ</a>ই চূড়ান্ত বলে গণ্য হবে।</p>'
         h,n=re.subn(r'(<h1>[^<]*</h1>\s*<p>.*?</p>)', lambda m:m.group(1)+'\n        '+note, h, count=1, flags=re.S); assert n==1,p

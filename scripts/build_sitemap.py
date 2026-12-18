@@ -5,6 +5,11 @@ today = datetime.date.today().isoformat()
 static = [("", "1.0", "weekly"), ("projects.html", "0.9", "weekly"), ("services.html", "0.9", "monthly"),
           ("about.html", "0.8", "monthly"), ("founder.html", "0.8", "monthly"), ("gallery.html", "0.8", "weekly"), ("packages.html", "0.8", "monthly"),
           ("interior-design-execution/", "0.9", "monthly"),
+          ("interior-design-execution/false-ceiling/", "0.8", "monthly"), ("interior-design-execution/marble-tiles/", "0.8", "monthly"),
+          ("interior-design-execution/carpentry-furniture/", "0.8", "monthly"), ("interior-design-execution/painting/", "0.8", "monthly"),
+          ("interior-design-execution/electrical-plumbing/", "0.8", "monthly"),
+          ("service-areas/", "0.8", "monthly"), ("service-areas/gangarampur/", "0.8", "monthly"),
+          ("service-areas/balurghat/", "0.8", "monthly"), ("service-areas/kaliaganj/", "0.8", "monthly"),
           ("contact.html", "0.8", "yearly"), ("consultation.html", "0.7", "yearly"),
           ("terms.html", "0.3", "yearly"), ("privacy.html", "0.3", "yearly")]
 urls = [(SITE + p, pr, cf) for p, pr, cf in static]

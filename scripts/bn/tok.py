@@ -1,8 +1,12 @@
 import re, json, sys, html, os
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.abspath(HERE+'/../..')
 PAGES="index about services packages consultation contact gallery projects project terms privacy founder execution".split()
+# trade and town pages made by scripts/local/build_pages.py
+LOCAL={'false_ceiling': 'interior-design-execution/false-ceiling/', 'marble_tiles': 'interior-design-execution/marble-tiles/', 'carpentry': 'interior-design-execution/carpentry-furniture/', 'painting': 'interior-design-execution/painting/', 'electrical_plumbing': 'interior-design-execution/electrical-plumbing/', 'area_gangarampur': 'service-areas/gangarampur/', 'area_balurghat': 'service-areas/balurghat/', 'area_kaliaganj': 'service-areas/kaliaganj/', 'areas': 'service-areas/'}
+PAGES+=list(LOCAL)
 # pages that live in a folder (pretty URL) instead of <name>.html
 PATH={"execution":"interior-design-execution/index"}
+PATH.update({k:v+"index" for k,v in LOCAL.items()})
 def path(p): return PATH.get(p,p)
 # tokens: comments, script/style blocks, tags, text
 TOK=re.compile(r'(<!--.*?-->|<script\b.*?</script>|<style\b.*?</style>|<[^>]+>)', re.S|re.I)
