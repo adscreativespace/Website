@@ -2537,3 +2537,18 @@ footer, .advanced-footer, .card-dark, .section-dark, .services-cta, .about-quote
 .about-reviews .review-summary span:last-child { color: #555; }
 .review-card--featured { grid-column: 1 / -1; }
 .review-card--featured blockquote { font-size: 1.02rem; }
+
+/* Menu fit on laptops and tablets (8 menu items incl. "Our Execution Team") */
+@media (min-width: 769px) { nav ul li a { white-space: nowrap; } }
+@media (min-width: 769px) and (max-width: 1240px) {
+    nav ul { gap: 18px; }
+    nav ul li a { font-size: 0.82rem; letter-spacing: 0; }
+    nav .logo img { height: 44px; }
+}
+@media (min-width: 769px) and (max-width: 940px) {
+    nav { padding: 12px 3%; }
+    nav ul { gap: 11px; }
+    nav ul li a { font-size: 0.74rem; }
+    nav ul li a.lang-switch { padding: 3px 10px; }
+    nav .logo img { height: 38px; }
+}

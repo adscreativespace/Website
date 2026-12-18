@@ -1,6 +1,9 @@
 import re, json, sys, html, os
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.abspath(HERE+'/../..')
-PAGES="index about services packages consultation contact gallery projects project terms privacy founder".split()
+PAGES="index about services packages consultation contact gallery projects project terms privacy founder execution".split()
+# pages that live in a folder (pretty URL) instead of <name>.html
+PATH={"execution":"interior-design-execution/index"}
+def path(p): return PATH.get(p,p)
 # tokens: comments, script/style blocks, tags, text
 TOK=re.compile(r'(<!--.*?-->|<script\b.*?</script>|<style\b.*?</style>|<[^>]+>)', re.S|re.I)
 ATTRS=['placeholder','aria-label','title','data-label']
@@ -38,7 +41,7 @@ def units(src):
 if __name__=='__main__':
     allu={}
     for p in PAGES:
-        src=open(f'{ROOT}/{p}.html',encoding='utf-8').read()
+        src=open(f'{ROOT}/{path(p)}.html',encoding='utf-8').read()
         for k,s,e,t in units(src):
             allu.setdefault(t,[]).append(p)
     json.dump(allu,open(HERE+'/strings/all.json','w'),ensure_ascii=False,indent=0)
